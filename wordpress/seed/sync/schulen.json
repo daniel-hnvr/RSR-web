@@ -1,0 +1,18 @@
+[
+  { "rsr_id": "s-001", "name": "Muster-Gymnasium Linden", "schulform": "Gymnasium", "ort": "Hannover", "ortsteil": "Linden-Mitte", "lat": 52.3655, "lng": 9.7195, "delegierte_gemeldet": true },
+  { "rsr_id": "s-002", "name": "Muster-IGS List", "schulform": "Integrierte Gesamtschule", "ort": "Hannover", "ortsteil": "List", "lat": 52.3940, "lng": 9.7520, "delegierte_gemeldet": true },
+  { "rsr_id": "s-003", "name": "Muster-Oberschule Vahrenwald", "schulform": "Oberschule", "ort": "Hannover", "ortsteil": "Vahrenwald", "lat": 52.3990, "lng": 9.7400, "delegierte_gemeldet": false },
+  { "rsr_id": "s-004", "name": "Muster-BBS Ahlem", "schulform": "Berufsbildende Schule", "ort": "Hannover", "ortsteil": "Ahlem", "lat": 52.3780, "lng": 9.6830, "delegierte_gemeldet": true },
+  { "rsr_id": "s-005", "name": "Muster-Gymnasium Langenhagen", "schulform": "Gymnasium", "ort": "Langenhagen", "lat": 52.4400, "lng": 9.7380, "delegierte_gemeldet": true },
+  { "rsr_id": "s-006", "name": "Muster-KGS Garbsen", "schulform": "Kooperative Gesamtschule", "ort": "Garbsen", "lat": 52.4180, "lng": 9.5980, "delegierte_gemeldet": true },
+  { "rsr_id": "s-007", "name": "Muster-Realschule Laatzen", "schulform": "Realschule", "ort": "Laatzen", "lat": 52.3150, "lng": 9.8000, "delegierte_gemeldet": false },
+  { "rsr_id": "s-008", "name": "Muster-IGS Lehrte", "schulform": "Integrierte Gesamtschule", "ort": "Lehrte", "lat": 52.3730, "lng": 9.9770, "delegierte_gemeldet": true },
+  { "rsr_id": "s-009", "name": "Muster-Gymnasium Burgdorf", "schulform": "Gymnasium", "ort": "Burgdorf", "lat": 52.4460, "lng": 10.0060, "delegierte_gemeldet": true },
+  { "rsr_id": "s-010", "name": "Muster-Oberschule Neustadt", "schulform": "Oberschule", "ort": "Neustadt am Rübenberge", "lat": 52.5050, "lng": 9.4600, "delegierte_gemeldet": false },
+  { "rsr_id": "s-011", "name": "Muster-BBS Wunstorf", "schulform": "Berufsbildende Schule", "ort": "Wunstorf", "lat": 52.4270, "lng": 9.4350, "delegierte_gemeldet": true },
+  { "rsr_id": "s-012", "name": "Muster-KGS Springe", "schulform": "Kooperative Gesamtschule", "ort": "Springe", "lat": 52.2080, "lng": 9.5540, "delegierte_gemeldet": true },
+  { "rsr_id": "s-013", "name": "Muster-Förderschule Barsinghausen", "schulform": "Förderschule", "ort": "Barsinghausen", "lat": 52.3020, "lng": 9.4600, "delegierte_gemeldet": false },
+  { "rsr_id": "s-014", "name": "Muster-Gymnasium Isernhagen", "schulform": "Gymnasium", "ort": "Isernhagen", "lat": 52.4650, "lng": 9.8550, "delegierte_gemeldet": true },
+  { "rsr_id": "s-015", "name": "Muster-IGS Sehnde", "schulform": "Integrierte Gesamtschule", "ort": "Sehnde", "lat": 52.3150, "lng": 9.9640, "delegierte_gemeldet": true },
+  { "rsr_id": "s-016", "name": "Muster-Hauptschule Seelze", "schulform": "Hauptschule", "ort": "Seelze", "lat": 52.3960, "lng": 9.5960, "delegierte_gemeldet": false }
+]

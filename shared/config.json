@@ -1,0 +1,20 @@
+{
+  "name": "Regionsschülerrat Hannover",
+  "kurzname": "RSR",
+  "domain": "regionsschuelerrat.de",
+  "homepage_url": "https://regionsschuelerrat.de",
+  "portal_url": "https://portal.regionsschuelerrat.de/rsr-portal",
+  "system_login_url": "https://portal.regionsschuelerrat.de/",
+  "mail": {
+    "allgemein": "info@regionsschuelerrat.de",
+    "vorstand": "vorstand@regionsschuelerrat.de",
+    "presse": "presse@regionsschuelerrat.de",
+    "datenschutz": "datenschutz@regionsschuelerrat.de",
+    "schulen": "schulen@regionsschuelerrat.de"
+  },
+  "anschrift": ["Regionsschülerrat Hannover", "c/o Region Hannover", "Hildesheimer Straße 20", "30169 Hannover"],
+  "social": [
+    { "name": "Instagram", "url": "https://www.instagram.com/[instagram-handle]/", "icon": "instagram" }
+  ],
+  "wahlperiode": { "id": "wp-2026", "bezeichnung": "2026/2027", "von": "2026-08-01", "bis": "2027-07-31" }
+}

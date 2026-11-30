@@ -1,0 +1,6 @@
+node_modules/
+.env
+wordpress/secrets/*
+!wordpress/secrets/README.md
+*.log
+.DS_Store

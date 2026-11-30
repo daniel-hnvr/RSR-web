@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schulverzeichnis – Regionsschülerrat Hannover</title>
+<meta name="description" content="Alle weiterführenden Schulen in der Region Hannover sind Mitglied im RSR. Hier sehen Sie, welche Schulen für die laufende Wahlperiode schon Delegierte gemeldet haben.">
+<link rel="icon" href="assets/logo/rsr-logo-navy.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/rsr.css">
+<script src="js/rsr.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="rsr-header">
+  <div class="prototyp-hinweis"><div class="wrap"><strong>Prototyp mit Beispieldaten.</strong> Schulen, Personen und Meldungen sind erfunden. In WordPress kommen die Daten aus dem RSR-System.</div></div>
+  <div class="rsr-header__meta"><div class="wrap">
+    <nav aria-label="Schnellzugriff"><ul style="list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap"><li style="margin:0"><a href="leichte-sprache.html">Leichte Sprache</a></li><li style="margin:0"><a href="en.html" lang="en" hreflang="en">English</a></li><li style="margin:0"><a href="presse.html">Presse</a></li><li style="margin:0"><a href="schul-eintragung.html">Für Schulen</a></li></ul></nav>
+  </div></div>
+  <div class="wrap rsr-header__bar">
+    <a class="rsr-brand" href="index.html">
+      <img src="assets/logo/rsr-logo-navy.svg" alt="" width="80" height="60">
+      <span>Regionsschülerrat<small>Hannover</small></span>
+      <span class="sr-only">Regionsschülerrat Hannover, zur Startseite</span>
+    </a>
+    <nav class="rsr-nav" id="rsr-hauptnavigation" aria-label="Hauptmenü">
+      <ul><li><a href="ueber-uns.html">Über uns</a></li><li><a href="vorstand.html">Vorstand</a></li><li><a href="schulen.html" aria-current="page">Schulen</a></li><li><a href="mitmachen.html">Mitmachen</a></li><li><a href="sitzungen.html">Termine</a></li><li><a href="aktuelles.html">Aktuelles</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+    </nav>
+    <div class="rsr-header__actions">
+      <a class="btn btn--rahmen btn--klein btn--suche" href="suche.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg><span class="lang">Suche</span><span class="sr-only">Suche</span></a>
+      <a class="btn btn--klein btn--portal" href="https://portal.regionsschuelerrat.de/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4h9v16h-9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 12h11M10 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="lang">Für Delegierte</span><span class="sr-only">Login für Delegierte (RSR-System)</span></a>
+      <button class="btn btn--rahmen btn--klein rsr-nav-toggle" type="button" aria-expanded="false" aria-controls="rsr-hauptnavigation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg><span>Menü</span></button>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<div class="seitenkopf"><div class="wrap">
+  <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><span aria-current="page">Schulverzeichnis</span></li></ol></nav>
+  <p class="kicker">Mitgliedsschulen</p>
+  <h1>Schulverzeichnis</h1>
+  <p class="lead">Alle weiterführenden Schulen in der Region Hannover sind Mitglied im RSR. Hier sehen Sie, welche Schulen für die laufende Wahlperiode schon Delegierte gemeldet haben.</p>
+</div></div>
+<div class="section"><div class="wrap">
+
+<form class="filter" data-rsr-schulfilter method="get" role="search" aria-label="Schulen filtern">
+  <div class="feld"><label for="sv-q">Schule oder Ort suchen</label><input type="search" id="sv-q" name="q" autocomplete="off"></div>
+  <div class="feld"><label for="sv-ort">Ort</label><select id="sv-ort" name="ort"><option value="">Alle Orte</option><option>Barsinghausen</option><option>Burgdorf</option><option>Garbsen</option><option>Hannover</option><option>Isernhagen</option><option>Laatzen</option><option>Langenhagen</option><option>Lehrte</option><option>Neustadt am Rübenberge</option><option>Seelze</option><option>Sehnde</option><option>Springe</option><option>Wunstorf</option></select></div>
+  <div class="feld"><label for="sv-form">Schulform</label><select id="sv-form" name="schulform"><option value="">Alle Schulformen</option><option>Berufsbildende Schule</option><option>Förderschule</option><option>Gymnasium</option><option>Hauptschule</option><option>Integrierte Gesamtschule</option><option>Kooperative Gesamtschule</option><option>Oberschule</option><option>Realschule</option></select></div>
+  <div class="btn-reihe"><button class="btn" type="submit">Filtern</button><button class="btn btn--rahmen" type="reset">Zurücksetzen</button></div>
+</form>
+<div class="karte" data-rsr-karte hidden data-vendor="vendor/leaflet/" data-schulen="[{&quot;name&quot;:&quot;Muster-Förderschule Barsinghausen&quot;,&quot;schulform&quot;:&quot;Förderschule&quot;,&quot;ort&quot;:&quot;Barsinghausen&quot;,&quot;lat&quot;:52.302,&quot;lng&quot;:9.46,&quot;delegierte_gemeldet&quot;:false},{&quot;name&quot;:&quot;Muster-Gymnasium Burgdorf&quot;,&quot;schulform&quot;:&quot;Gymnasium&quot;,&quot;ort&quot;:&quot;Burgdorf&quot;,&quot;lat&quot;:52.446,&quot;lng&quot;:10.006,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-KGS Garbsen&quot;,&quot;schulform&quot;:&quot;Kooperative Gesamtschule&quot;,&quot;ort&quot;:&quot;Garbsen&quot;,&quot;lat&quot;:52.418,&quot;lng&quot;:9.598,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-BBS Ahlem&quot;,&quot;schulform&quot;:&quot;Berufsbildende Schule&quot;,&quot;ort&quot;:&quot;Hannover&quot;,&quot;ortsteil&quot;:&quot;Ahlem&quot;,&quot;lat&quot;:52.378,&quot;lng&quot;:9.683,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-Gymnasium Linden&quot;,&quot;schulform&quot;:&quot;Gymnasium&quot;,&quot;ort&quot;:&quot;Hannover&quot;,&quot;ortsteil&quot;:&quot;Linden-Mitte&quot;,&quot;lat&quot;:52.3655,&quot;lng&quot;:9.7195,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-IGS List&quot;,&quot;schulform&quot;:&quot;Integrierte Gesamtschule&quot;,&quot;ort&quot;:&quot;Hannover&quot;,&quot;ortsteil&quot;:&quot;List&quot;,&quot;lat&quot;:52.394,&quot;lng&quot;:9.752,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-Oberschule Vahrenwald&quot;,&quot;schulform&quot;:&quot;Oberschule&quot;,&quot;ort&quot;:&quot;Hannover&quot;,&quot;ortsteil&quot;:&quot;Vahrenwald&quot;,&quot;lat&quot;:52.399,&quot;lng&quot;:9.74,&quot;delegierte_gemeldet&quot;:false},{&quot;name&quot;:&quot;Muster-Gymnasium Isernhagen&quot;,&quot;schulform&quot;:&quot;Gymnasium&quot;,&quot;ort&quot;:&quot;Isernhagen&quot;,&quot;lat&quot;:52.465,&quot;lng&quot;:9.855,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-Realschule Laatzen&quot;,&quot;schulform&quot;:&quot;Realschule&quot;,&quot;ort&quot;:&quot;Laatzen&quot;,&quot;lat&quot;:52.315,&quot;lng&quot;:9.8,&quot;delegierte_gemeldet&quot;:false},{&quot;name&quot;:&quot;Muster-Gymnasium Langenhagen&quot;,&quot;schulform&quot;:&quot;Gymnasium&quot;,&quot;ort&quot;:&quot;Langenhagen&quot;,&quot;lat&quot;:52.44,&quot;lng&quot;:9.738,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-IGS Lehrte&quot;,&quot;schulform&quot;:&quot;Integrierte Gesamtschule&quot;,&quot;ort&quot;:&quot;Lehrte&quot;,&quot;lat&quot;:52.373,&quot;lng&quot;:9.977,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-Oberschule Neustadt&quot;,&quot;schulform&quot;:&quot;Oberschule&quot;,&quot;ort&quot;:&quot;Neustadt am Rübenberge&quot;,&quot;lat&quot;:52.505,&quot;lng&quot;:9.46,&quot;delegierte_gemeldet&quot;:false},{&quot;name&quot;:&quot;Muster-Hauptschule Seelze&quot;,&quot;schulform&quot;:&quot;Hauptschule&quot;,&quot;ort&quot;:&quot;Seelze&quot;,&quot;lat&quot;:52.396,&quot;lng&quot;:9.596,&quot;delegierte_gemeldet&quot;:false},{&quot;name&quot;:&quot;Muster-IGS Sehnde&quot;,&quot;schulform&quot;:&quot;Integrierte Gesamtschule&quot;,&quot;ort&quot;:&quot;Sehnde&quot;,&quot;lat&quot;:52.315,&quot;lng&quot;:9.964,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-KGS Springe&quot;,&quot;schulform&quot;:&quot;Kooperative Gesamtschule&quot;,&quot;ort&quot;:&quot;Springe&quot;,&quot;lat&quot;:52.208,&quot;lng&quot;:9.554,&quot;delegierte_gemeldet&quot;:true},{&quot;name&quot;:&quot;Muster-BBS Wunstorf&quot;,&quot;schulform&quot;:&quot;Berufsbildende Schule&quot;,&quot;ort&quot;:&quot;Wunstorf&quot;,&quot;lat&quot;:52.427,&quot;lng&quot;:9.435,&quot;delegierte_gemeldet&quot;:true}]">
+  <div class="karte__platzhalter">
+    <h2 class="h3" style="margin:0">Karte der Mitgliedsschulen</h2>
+    <p>Die Karte nutzt OpenStreetMap. Erst wenn Sie auf „Karte laden“ klicken, lädt Ihr Browser Kartenbilder von dort; dabei wird Ihre IP-Adresse übertragen. Die Tabelle enthält alle Angaben auch ohne Karte.</p>
+    <button type="button" class="btn" data-rsr-karte-laden>Karte laden</button>
+  </div>
+</div>
+<p class="ergebnis-info" data-rsr-ergebnis aria-live="polite">16 Schulen gefunden</p>
+<div class="tabelle-scroll" tabindex="0" role="region" aria-label="Tabelle der Mitgliedsschulen">
+<table class="tabelle--stapel">
+  <caption class="sr-only">Mitgliedsschulen des Regionsschülerrats Hannover</caption>
+  <thead><tr><th scope="col">Schule</th><th scope="col">Schulform</th><th scope="col">Ort</th><th scope="col">Delegierte 2026/2027</th></tr></thead>
+  <tbody>
+  <tr data-rsr-schule data-ort="Barsinghausen" data-schulform="Förderschule" data-suche="Muster-Förderschule Barsinghausen Barsinghausen Förderschule">
+    <th scope="row">Muster-Förderschule Barsinghausen</th><td data-label="Schulform">Förderschule</td><td data-label="Ort">Barsinghausen</td>
+    <td data-label="Delegierte"><span class="status status--nein">Noch nicht gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Burgdorf" data-schulform="Gymnasium" data-suche="Muster-Gymnasium Burgdorf Burgdorf Gymnasium">
+    <th scope="row">Muster-Gymnasium Burgdorf</th><td data-label="Schulform">Gymnasium</td><td data-label="Ort">Burgdorf</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Garbsen" data-schulform="Kooperative Gesamtschule" data-suche="Muster-KGS Garbsen Garbsen Kooperative Gesamtschule">
+    <th scope="row">Muster-KGS Garbsen</th><td data-label="Schulform">Kooperative Gesamtschule</td><td data-label="Ort">Garbsen</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Hannover" data-schulform="Berufsbildende Schule" data-suche="Muster-BBS Ahlem Hannover Ahlem Berufsbildende Schule">
+    <th scope="row">Muster-BBS Ahlem</th><td data-label="Schulform">Berufsbildende Schule</td><td data-label="Ort">Hannover<br><span class="klein">Ahlem</span></td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Hannover" data-schulform="Gymnasium" data-suche="Muster-Gymnasium Linden Hannover Linden-Mitte Gymnasium">
+    <th scope="row">Muster-Gymnasium Linden</th><td data-label="Schulform">Gymnasium</td><td data-label="Ort">Hannover<br><span class="klein">Linden-Mitte</span></td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Hannover" data-schulform="Integrierte Gesamtschule" data-suche="Muster-IGS List Hannover List Integrierte Gesamtschule">
+    <th scope="row">Muster-IGS List</th><td data-label="Schulform">Integrierte Gesamtschule</td><td data-label="Ort">Hannover<br><span class="klein">List</span></td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Hannover" data-schulform="Oberschule" data-suche="Muster-Oberschule Vahrenwald Hannover Vahrenwald Oberschule">
+    <th scope="row">Muster-Oberschule Vahrenwald</th><td data-label="Schulform">Oberschule</td><td data-label="Ort">Hannover<br><span class="klein">Vahrenwald</span></td>
+    <td data-label="Delegierte"><span class="status status--nein">Noch nicht gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Isernhagen" data-schulform="Gymnasium" data-suche="Muster-Gymnasium Isernhagen Isernhagen Gymnasium">
+    <th scope="row">Muster-Gymnasium Isernhagen</th><td data-label="Schulform">Gymnasium</td><td data-label="Ort">Isernhagen</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Laatzen" data-schulform="Realschule" data-suche="Muster-Realschule Laatzen Laatzen Realschule">
+    <th scope="row">Muster-Realschule Laatzen</th><td data-label="Schulform">Realschule</td><td data-label="Ort">Laatzen</td>
+    <td data-label="Delegierte"><span class="status status--nein">Noch nicht gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Langenhagen" data-schulform="Gymnasium" data-suche="Muster-Gymnasium Langenhagen Langenhagen Gymnasium">
+    <th scope="row">Muster-Gymnasium Langenhagen</th><td data-label="Schulform">Gymnasium</td><td data-label="Ort">Langenhagen</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Lehrte" data-schulform="Integrierte Gesamtschule" data-suche="Muster-IGS Lehrte Lehrte Integrierte Gesamtschule">
+    <th scope="row">Muster-IGS Lehrte</th><td data-label="Schulform">Integrierte Gesamtschule</td><td data-label="Ort">Lehrte</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Neustadt am Rübenberge" data-schulform="Oberschule" data-suche="Muster-Oberschule Neustadt Neustadt am Rübenberge Oberschule">
+    <th scope="row">Muster-Oberschule Neustadt</th><td data-label="Schulform">Oberschule</td><td data-label="Ort">Neustadt am Rübenberge</td>
+    <td data-label="Delegierte"><span class="status status--nein">Noch nicht gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Seelze" data-schulform="Hauptschule" data-suche="Muster-Hauptschule Seelze Seelze Hauptschule">
+    <th scope="row">Muster-Hauptschule Seelze</th><td data-label="Schulform">Hauptschule</td><td data-label="Ort">Seelze</td>
+    <td data-label="Delegierte"><span class="status status--nein">Noch nicht gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Sehnde" data-schulform="Integrierte Gesamtschule" data-suche="Muster-IGS Sehnde Sehnde Integrierte Gesamtschule">
+    <th scope="row">Muster-IGS Sehnde</th><td data-label="Schulform">Integrierte Gesamtschule</td><td data-label="Ort">Sehnde</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Springe" data-schulform="Kooperative Gesamtschule" data-suche="Muster-KGS Springe Springe Kooperative Gesamtschule">
+    <th scope="row">Muster-KGS Springe</th><td data-label="Schulform">Kooperative Gesamtschule</td><td data-label="Ort">Springe</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  <tr data-rsr-schule data-ort="Wunstorf" data-schulform="Berufsbildende Schule" data-suche="Muster-BBS Wunstorf Wunstorf Berufsbildende Schule">
+    <th scope="row">Muster-BBS Wunstorf</th><td data-label="Schulform">Berufsbildende Schule</td><td data-label="Ort">Wunstorf</td>
+    <td data-label="Delegierte"><span class="status status--ja">Gemeldet</span></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+<p class="klein" style="margin-top:24px">Die Angaben kommen automatisch aus dem RSR-System und werden bei jeder Änderung aktualisiert. Fehlt Ihre Schule oder stimmt etwas nicht? Schreiben Sie an <a href="mailto:schulen@regionsschuelerrat.de">schulen@regionsschuelerrat.de</a>.</p>
+<p style="margin-top:24px"><a href="wer-vertritt-meine-schule.html">Wer vertritt meine Schule?</a> (folgt mit Ausbaustufe 2)</p>
+</div></div>
+</main>
+<footer class="rsr-footer">
+  <div class="wrap">
+    <div class="rsr-footer__grid">
+      <div>
+        <img class="rsr-footer__logo" src="assets/logo/rsr-logo-weiss.svg" alt="Regionsschülerrat Hannover" width="120" height="90">
+        <p>Regionsschülerrat Hannover<br>c/o Region Hannover<br>Hildesheimer Straße 20<br>30169 Hannover</p>
+        <p><a href="mailto:info@regionsschuelerrat.de">info@regionsschuelerrat.de</a></p>
+        <div class="social"><a href="https://www.instagram.com/[instagram-handle]/" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span class="sr-only">Instagram</span></a></div>
+      </div>
+      <nav aria-label="Mitmachen"><h2>Mitmachen</h2><ul><li><a href="mitmachen.html">Wege in den RSR</a></li><li><a href="anliegen.html">Anliegen einreichen</a></li><li><a href="veranstaltungen.html">Veranstaltungen</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="wissen.html">Wissen für SVen</a></li></ul></nav>
+      <nav aria-label="Service"><h2>Service</h2><ul><li><a href="https://portal.regionsschuelerrat.de/rsr-portal">Selbstservice-Portal</a></li><li><a href="schul-eintragung.html">Schul-Eintragung</a></li><li><a href="check-in.html">Check-in zur Sitzung</a></li><li><a href="abstimmungen.html">Abstimmungen</a></li><li><a href="https://portal.regionsschuelerrat.de/">Login für Delegierte</a></li></ul></nav>
+      <nav aria-label="Rechtliches"><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="barrierefreiheit.html">Barrierefreiheit</a></li><li><a href="leichte-sprache.html">Leichte Sprache</a></li><li><a href="suche.html">Suche</a></li></ul></nav>
+    </div>
+    <div class="rsr-footer__unten">
+      <p>© 2026 Regionsschülerrat Hannover · Ohne Tracking, ohne Cookies.</p>
+      <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="barrierefreiheit.html">Barrierefreiheit</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
