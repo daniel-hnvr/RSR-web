@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "gradients": [],
+      "palette": [
+        { "slug": "navy", "name": "Navy", "color": "#203864" },
+        { "slug": "navy-tief", "name": "Navy tief", "color": "#142645" },
+        { "slug": "blau", "name": "Blau", "color": "#2E5FA8" },
+        { "slug": "himmel", "name": "Himmel", "color": "#DCE6F5" },
+        { "slug": "gelb", "name": "Gelb (nur Akzent)", "color": "#FFC62B" },
+        { "slug": "gelb-hell", "name": "Gelb hell", "color": "#FFF1C7" },
+        { "slug": "weiss", "name": "Weiß", "color": "#FFFFFF" },
+        { "slug": "flaeche", "name": "Fläche", "color": "#F3F5F9" },
+        { "slug": "tinte", "name": "Tinte", "color": "#1A2233" },
+        { "slug": "grau", "name": "Grau", "color": "#5A6475" }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "dropCap": false,
+      "fontStyle": false,
+      "letterSpacing": false,
+      "textDecoration": false,
+      "fontFamilies": [
+        { "slug": "sans", "name": "Barlow", "fontFamily": "Barlow, Arial, \"Liberation Sans\", sans-serif",
+          "fontFace": [
+            { "fontFamily": "Barlow", "fontWeight": "400", "fontStyle": "normal", "src": ["file:./shared/assets/fonts/barlow-latin-400-normal.woff2"] },
+            { "fontFamily": "Barlow", "fontWeight": "500", "fontStyle": "normal", "src": ["file:./shared/assets/fonts/barlow-latin-500-normal.woff2"] },
+            { "fontFamily": "Barlow", "fontWeight": "700", "fontStyle": "normal", "src": ["file:./shared/assets/fonts/barlow-latin-700-normal.woff2"] }
+          ] },
+        { "slug": "display", "name": "Barlow Condensed", "fontFamily": "\"Barlow Condensed\", \"Arial Narrow\", Arial, sans-serif",
+          "fontFace": [
+            { "fontFamily": "Barlow Condensed", "fontWeight": "700", "fontStyle": "normal", "src": ["file:./shared/assets/fonts/barlow-condensed-latin-700-normal.woff2"] },
+            { "fontFamily": "Barlow Condensed", "fontWeight": "800", "fontStyle": "normal", "src": ["file:./shared/assets/fonts/barlow-condensed-latin-800-normal.woff2"] }
+          ] }
+      ],
+      "fontSizes": [
+        { "slug": "klein", "name": "Klein", "size": "12px" },
+        { "slug": "body", "name": "Text", "size": "16px" },
+        { "slug": "lead", "name": "Vorspann", "size": "18px" },
+        { "slug": "h2", "name": "Überschrift 2", "size": "20px" },
+        { "slug": "h1", "name": "Überschrift 1", "size": "28px" }
+      ]
+    },
+    "layout": { "contentSize": "720px", "wideSize": "1200px" },
+    "spacing": {
+      "customSpacingSize": false,
+      "spacingSizes": [
+        { "slug": "2", "name": "8", "size": "8px" },
+        { "slug": "4", "name": "16", "size": "16px" },
+        { "slug": "6", "name": "24", "size": "24px" },
+        { "slug": "8", "name": "32", "size": "32px" },
+        { "slug": "12", "name": "48", "size": "48px" }
+      ]
+    },
+    "border": { "radius": false, "color": false, "style": false, "width": false },
+    "shadow": { "defaultPresets": false, "presets": [] }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--weiss)", "text": "var(--wp--preset--color--tinte)" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "16px", "lineHeight": "1.5" },
+    "elements": {
+      "link": { "color": { "text": "var(--wp--preset--color--blau)" } },
+      "heading": { "color": { "text": "var(--wp--preset--color--navy)" } }
+    }
+  }
+}

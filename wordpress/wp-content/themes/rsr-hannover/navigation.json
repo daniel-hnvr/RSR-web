@@ -1,0 +1,129 @@
+{
+  "navigation": [
+    {
+      "slug": "ueber-uns",
+      "titel": "Über uns"
+    },
+    {
+      "slug": "vorstand",
+      "titel": "Vorstand"
+    },
+    {
+      "slug": "schulen",
+      "titel": "Schulen"
+    },
+    {
+      "slug": "mitmachen",
+      "titel": "Mitmachen"
+    },
+    {
+      "slug": "sitzungen",
+      "titel": "Termine"
+    },
+    {
+      "slug": "aktuelles",
+      "titel": "Aktuelles"
+    },
+    {
+      "slug": "kontakt",
+      "titel": "Kontakt"
+    }
+  ],
+  "metanavigation": [
+    {
+      "slug": "leichte-sprache",
+      "titel": "Leichte Sprache",
+      "lang": "de"
+    },
+    {
+      "slug": "en",
+      "titel": "English",
+      "lang": "en"
+    },
+    {
+      "slug": "presse",
+      "titel": "Presse"
+    },
+    {
+      "slug": "schul-eintragung",
+      "titel": "Für Schulen"
+    }
+  ],
+  "fussnavigation": [
+    {
+      "titel": "Mitmachen",
+      "links": [
+        [
+          "mitmachen",
+          "Wege in den RSR"
+        ],
+        [
+          "anliegen",
+          "Anliegen einreichen"
+        ],
+        [
+          "veranstaltungen",
+          "Veranstaltungen"
+        ],
+        [
+          "newsletter",
+          "Newsletter"
+        ],
+        [
+          "wissen",
+          "Wissen für SVen"
+        ]
+      ]
+    },
+    {
+      "titel": "Service",
+      "links": [
+        [
+          "@portal",
+          "Selbstservice-Portal"
+        ],
+        [
+          "schul-eintragung",
+          "Schul-Eintragung"
+        ],
+        [
+          "check-in",
+          "Check-in zur Sitzung"
+        ],
+        [
+          "abstimmungen",
+          "Abstimmungen"
+        ],
+        [
+          "@login",
+          "Login für Delegierte"
+        ]
+      ]
+    },
+    {
+      "titel": "Rechtliches",
+      "links": [
+        [
+          "impressum",
+          "Impressum"
+        ],
+        [
+          "datenschutz",
+          "Datenschutz"
+        ],
+        [
+          "barrierefreiheit",
+          "Barrierefreiheit"
+        ],
+        [
+          "leichte-sprache",
+          "Leichte Sprache"
+        ],
+        [
+          "suche",
+          "Suche"
+        ]
+      ]
+    }
+  ]
+}

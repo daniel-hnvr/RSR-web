@@ -1,0 +1,11 @@
+/*
+Theme Name: RSR Hannover
+Theme URI: https://regionsschuelerrat.de
+Description: Theme des Regionsschülerrats Hannover nach dem RSR-Designsystem. Die eigentlichen Styles liegen in shared/css/rsr.css (gemeinsam mit dem Prototyp, erzeugt von tools/build.mjs).
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 8.1
+Author: Regionsschülerrat Hannover
+License: GPL-2.0-or-later
+Text Domain: rsr-hannover
+*/

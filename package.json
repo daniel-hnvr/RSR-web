@@ -1,0 +1,15 @@
+{
+  "name": "rsr-web",
+  "private": true,
+  "description": "Homepage des Regionsschülerrats Hannover: Prototyp und WordPress",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test:prototyp": "node tools/build.mjs && node tools/prototyp-pruefen.mjs",
+    "test:wordpress": "wordpress/bin/pruefen.sh"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.49.1"
+  }
+}

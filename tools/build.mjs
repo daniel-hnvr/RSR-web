@@ -221,7 +221,7 @@ function layout({ titel, beschreibung, slug, lang = 'de', main }) {
 <header class="rsr-header">
   <div class="prototyp-hinweis"><div class="wrap"><strong>Prototyp mit Beispieldaten.</strong> Schulen, Personen und Meldungen sind erfunden. In WordPress kommen die Daten aus dem RSR-System.</div></div>
   <div class="rsr-header__meta"><div class="wrap">
-    <nav aria-label="Schnellzugriff"><ul style="list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap">${metanavigation.map((m) => `<li style="margin:0"><a href="${protoHref(zuUrl(m.slug))}"${m.lang && m.lang !== 'de' ? ` lang="${m.lang}" hreflang="${m.lang}"` : ''}${aktiv(m.slug)}>${esc(m.titel)}</a></li>`).join('')}</ul></nav>
+    <nav aria-label="Schnellzugriff" class="rsr-meta-nav"><ul>${metanavigation.map((m) => `<li><a href="${protoHref(zuUrl(m.slug))}"${m.lang && m.lang !== 'de' ? ` lang="${m.lang}" hreflang="${m.lang}"` : ''}${aktiv(m.slug)}>${esc(m.titel)}</a></li>`).join('')}</ul></nav>
   </div></div>
   <div class="wrap rsr-header__bar">
     <a class="rsr-brand" href="index.html"${slug === 'startseite' ? ' aria-current="page"' : ''}>
@@ -328,7 +328,10 @@ if (existsSync(THEME)) {
     rmSync(join(THEME, 'shared', d), { recursive: true, force: true });
     cpSync(join(SHARED, d), join(THEME, 'shared', d), { recursive: true });
   }
+  writeFileSync(join(THEME, 'navigation.json'), JSON.stringify({ navigation, metanavigation, fussnavigation }, null, 2));
 }
+const PLUGIN = join(ROOT, 'wordpress/wp-content/plugins/rsr-sync');
+if (existsSync(PLUGIN)) cpSync(join(SHARED, 'config.json'), join(PLUGIN, 'config.json'));
 mkdirSync(SEED, { recursive: true });
 const wpBlock = (html) => `<!-- wp:html -->\n${html.trim()}\n<!-- /wp:html -->`;
 writeFileSync(join(SEED, 'seiten.json'), JSON.stringify(seiten.map((s) => ({

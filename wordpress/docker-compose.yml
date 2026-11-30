@@ -1,0 +1,88 @@
+# RSR-Homepage (WordPress) – lokal und als Vorlage für den Betrieb.
+# WordPress läuft getrennt vom RSR-System: eigener Container, eigenes Netz,
+# eigene Datenbank. Es gibt keinen Netzweg von hier ins RSR-System; das
+# RSR-System schickt Daten per HTTPS-Push an die REST-API.
+#
+#   bin/einrichten.sh   startet alles, legt Seiten an und spielt Beispieldaten ein
+#   bin/pruefen.sh      prüft die Abnahmekriterien automatisch
+
+name: rsr-homepage
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD_FILE: /run/secrets/db_passwort
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    secrets: [db_passwort]
+    volumes: [db:/var/lib/mysql]
+    networks: [intern]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["${RSR_PORT:-8080}:80"]
+    environment: &wp-env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_PASSWORD_FILE: /run/secrets/db_passwort
+      WP_ENVIRONMENT_TYPE: ${WP_ENVIRONMENT_TYPE:-production}
+      RSR_PORTAL_URL: ${RSR_PORTAL_URL:-https://portal.regionsschuelerrat.de/rsr-portal}
+      RSR_LOGIN_URL: ${RSR_LOGIN_URL:-https://portal.regionsschuelerrat.de/}
+      RSR_MAIL_DOMAIN: ${RSR_MAIL_DOMAIN:-regionsschuelerrat.de}
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'WP_ENVIRONMENT_TYPE', getenv( 'WP_ENVIRONMENT_TYPE' ) ?: 'production' );
+        define( 'DISALLOW_FILE_EDIT', true );
+        define( 'WP_AUTO_UPDATE_CORE', 'minor' );
+        define( 'WP_POST_REVISIONS', 10 );
+        define( 'RSR_PORTAL_URL', getenv( 'RSR_PORTAL_URL' ) );
+        define( 'RSR_LOGIN_URL', getenv( 'RSR_LOGIN_URL' ) );
+        define( 'RSR_MAIL_DOMAIN', getenv( 'RSR_MAIL_DOMAIN' ) );
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 'https' === $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) { $$_SERVER['HTTPS'] = 'on'; }
+    secrets: [db_passwort]
+    volumes: &wp-volumes
+      - wp:/var/www/html
+      - ./wp-content/themes/rsr-hannover:/var/www/html/wp-content/themes/rsr-hannover:ro
+      - ./wp-content/plugins/rsr-sync:/var/www/html/wp-content/plugins/rsr-sync:ro
+      - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+    networks: [intern]
+
+  # Werkzeug für Einrichtung und Wartung: docker compose run --rm wpcli wp …
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: [werkzeug]
+    user: "33:33"
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      <<: *wp-env
+      HOME: /tmp
+    secrets: [db_passwort]
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/themes/rsr-hannover:/var/www/html/wp-content/themes/rsr-hannover:ro
+      - ./wp-content/plugins/rsr-sync:/var/www/html/wp-content/plugins/rsr-sync:ro
+      - ./wp-content/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./seed:/seed:ro
+    networks: [intern]
+
+secrets:
+  db_passwort:
+    file: ./secrets/db_passwort.txt
+
+volumes:
+  db:
+  wp:
+
+networks:
+  intern:
