@@ -25,5 +25,5 @@
   }
   var q = new URLSearchParams(location.search).get('q') || '';
   form.elements.q.value = q; suchen(q);
-  form.addEventListener('submit', function (e) { e.preventDefault(); var v = form.elements.q.value; history.replaceState(null, '', '?q=' + encodeURIComponent(v)); suchen(v); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); var v = form.elements.q.value; try { history.replaceState(null, '', '?q=' + encodeURIComponent(v)); } catch (err) { /* z. B. in eingebetteten Vorschauen */ } suchen(v); });
 })();
