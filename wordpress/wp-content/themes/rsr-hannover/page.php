@@ -20,7 +20,7 @@ while ( have_posts() ) :
 			$eltern[ get_permalink( $id ) ] = get_the_title( $id );
 		}
 		echo '<div' . $lang . '>'; // phpcs:ignore
-		rsr_seitenkopf( get_the_title(), (string) get_post_meta( get_the_ID(), 'rsr_kicker', true ), (string) get_post_meta( get_the_ID(), 'rsr_lead', true ), $eltern, (string) get_post_meta( get_the_ID(), 'rsr_foto', true ) );
+		rsr_seitenkopf( get_the_title(), (string) get_post_meta( get_the_ID(), 'rsr_kicker', true ), (string) get_post_meta( get_the_ID(), 'rsr_lead', true ), $eltern, rsr_seitenfoto( get_the_ID() ) );
 		echo '<div class="section"><div class="wrap">';
 		echo 'breit' === $layout ? '<div>' : '<div class="prose' . ( $klasse ? ' ' . esc_attr( $klasse ) : '' ) . '">';
 		the_content();

@@ -273,14 +273,26 @@ function fuss() {
 </footer>`;
 }
 
-/* Foto mit Bildnachweis. Lizenzhinweis ist Pflicht bei CC BY / CC BY-SA. */
+/* Foto mit Bildrechte-Knopf („©“). Der Nachweis ist Pflicht bei CC BY / CC BY-SA;
+   bei CC0 / Public Domain entfällt der Knopf. Markup identisch mit dem WordPress-Theme. */
+let bildrechteNr = 0; // laufende Nummer je Seite, wird in seiteRendern/meldungRendern zurückgesetzt
+function bildrechteHtml(f) {
+  if (/^(cc0|public domain)/i.test(f.lizenz || '')) return '';
+  const id = `bildrechte-${++bildrechteNr}`;
+  const lizenz = f.lizenz_url ? `<a href="${esc(f.lizenz_url)}" rel="license">${esc(f.lizenz)}</a>` : esc(f.lizenz);
+  return `<div class="bildrechte">
+  <button type="button" class="bildrechte__knopf" aria-expanded="false" aria-controls="${id}"><span aria-hidden="true">©</span><span class="sr-only">Bildrechte anzeigen</span></button>
+  <div class="bildrechte__text" id="${id}"><p>Foto: <a href="${esc(f.quelle)}">${esc(f.titel)}</a> · ${esc(f.autor)} · ${lizenz}</p></div>
+</div>`;
+}
+
 function fotoHtml(name, klasse = '', laden = 'lazy') {
   const f = fotos[name];
   if (!f) return '';
-  const frei = /^(cc0|public domain)/i.test(f.lizenz);
-  return `<figure class="foto ${esc(klasse)}">
-  <img src="assets/fotos/${f.datei}" srcset="assets/fotos/${f.datei_klein} 800w, assets/fotos/${f.datei} 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="${f.breite}" height="${f.hoehe}" alt="${esc(f.alt)}" loading="${laden}" decoding="async" style="object-position:${esc(f.fokus)}">
-  <figcaption class="foto__nachweis">Foto: ${esc(f.autor)}${frei ? '' : `, ${esc(f.lizenz)}`}</figcaption>
+  const voll = /\bhero__foto\b/.test(klasse);
+  return `<figure class="foto${klasse ? ' ' + esc(klasse) : ''}">
+  <img src="assets/fotos/${f.datei}" srcset="assets/fotos/${f.datei_klein} 800w, assets/fotos/${f.datei} 1600w" sizes="${voll ? '100vw' : '(min-width: 900px) 50vw, 100vw'}" width="${f.breite}" height="${f.hoehe}" alt="${esc(f.alt)}" loading="${laden}" decoding="async" style="object-position:${esc(f.fokus)}">
+  ${bildrechteHtml(f)}
 </figure>`;
 }
 
@@ -294,6 +306,7 @@ function seitenkopf({ titel, kicker, lead, foto, brotkrumen = [] }) {
 }
 
 function seiteRendern(s) {
+  bildrechteNr = 0;
   const lead = s.lead ? shortcodes(s.lead) : '';
   let main;
   if (s.layout === 'voll') main = shortcodes(s.inhalt);
@@ -305,6 +318,7 @@ function seiteRendern(s) {
 }
 
 function meldungRendern(m) {
+  bildrechteNr = 0;
   const main = `${seitenkopf({ titel: m.titel, kicker: m.typ === 'presse' ? 'Pressemitteilung' : 'Aktuelles', brotkrumen: [[m.typ === 'presse' ? '/presse/' : '/aktuelles/', m.typ === 'presse' ? 'Presse' : 'Aktuelles']] })}
 <div class="section"><div class="wrap"><article class="prose">
   <p class="meta meldung__meta"><time datetime="${m.datum}">${datumLang(m.datum)}</time></p>

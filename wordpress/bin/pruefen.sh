@@ -44,7 +44,7 @@ pruefe "Sync-Routen stehen nicht im öffentlichen REST-Index" '! grep -q "rsr/v1
 
 echo "== Betrieb und Sicherheit"
 pruefe "Startseite setzt keine Cookies (kein Cookie-Banner nötig)" '! grep -qi "^set-cookie" <<<"$(curl -sI "$WP_URL/")"'
-pruefe "Startseite lädt nichts von fremden Servern" '! curl -fsS "$WP_URL/" | grep -E -o "(src|href)=\"https?://[^\"]+\"" | grep -v -E "$WP_URL|portal\.regionsschuelerrat\.de|instagram\.com" | grep -q .'
+pruefe "Startseite lädt nichts von fremden Servern (Links zu Bildquelle/Lizenz erlaubt)" '! curl -fsS "$WP_URL/" | grep -E -o "(src|href)=\"https?://[^\"]+\"" | grep -v -E "$WP_URL|portal\.regionsschuelerrat\.de|instagram\.com|href=\"https?://(commons\.wikimedia\.org|creativecommons\.org)/" | grep -q .'
 pruefe "/rsr-portal leitet auf das Selbstservice-Portal (wie der Link in der Portal-Mail)" '[ "$(curl -s -o /dev/null -w "%{redirect_url}" "$WP_URL/rsr-portal")" = "$RSR_PORTAL_URL" ]'
 pruefe "Homepage verlinkt das Portal über /rsr-portal" 'grep -q "href=\"$WP_URL/rsr-portal\"" <<<"$(curl -fsS "$WP_URL/mitmachen/")"'
 pruefe "XML-RPC ist abgeschaltet (403)" '[ "$(curl -s -o /dev/null -w "%{http_code}" -X POST "$WP_URL/xmlrpc.php")" = 403 ]'
@@ -52,6 +52,10 @@ pruefe "Keine Benutzer-Aufzählung über die REST-API" '[ "$(curl -s -o /dev/nul
 pruefe "Kommentare sind abgeschaltet" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$WP_URL/wp-json/wp/v2/comments")" = 404 ]'
 pruefe "Formular hat Honeypot und signierten Zeitstempel" 'F="$(curl -fsS "$WP_URL/anliegen/")"; grep -q "name=\"website\"" <<<"$F" && grep -q "name=\"rsr_ts\"" <<<"$F"'
 pruefe "Bot-Absendung ohne gültigen Zeitstempel wird verworfen" 'curl -s -o /dev/null -w "%{redirect_url}" -d "action=rsr_formular&art=anliegen&nachricht=x&datenschutz=1&rsr_ts=1.abc&zurueck=$WP_URL/anliegen/" "$WP_URL/wp-admin/admin-post.php" | grep -q "rsr=spam"'
+
+echo "== Fotos und Bildrechte"
+pruefe "Startseite zeigt Bildrechte per ©-Knopf (keine alte Bildunterschrift)" 'S="$(curl -fsS "$WP_URL/")"; grep -q "class=\"bildrechte__knopf\"" <<<"$S" && ! grep -q "foto__nachweis" <<<"$S"'
+pruefe "Impressum listet die Bildnachweise aus der Mediathek" 'grep -q "Wikimedia Commons" <<<"$(curl -fsS "$WP_URL/impressum/")"'
 
 echo "== Barrierefreiheit"
 PFADE=$(jq -r '.[].slug | if .=="startseite" then "/" else "/"+.+"/" end' seed/seiten.json)

@@ -1,17 +1,4 @@
 {
- "rathaus": {
-  "datei": "rathaus.jpg",
-  "titel": "Neues Rathaus Hannover 2013",
-  "autor": "Thomas Wolf, www.foto-tw.de",
-  "lizenz": "CC BY-SA 3.0 de",
-  "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-  "quelle": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Hannover_2013.jpg",
-  "alt": "Das Neue Rathaus in Hannover mit grüner Kuppel, davor der Teich im Maschpark.",
-  "fokus": "50% 40%",
-  "breite": 1600,
-  "hoehe": 1169,
-  "datei_klein": "rathaus-800.jpg"
- },
  "leineschloss": {
   "datei": "leineschloss.jpg",
   "titel": "2021-04-26 Leineschloss Hannover 03",
@@ -89,5 +76,18 @@
   "breite": 1600,
   "hoehe": 1200,
   "datei_klein": "steinhuder-meer-800.jpg"
+ },
+ "haus-der-region": {
+  "datei": "haus-der-region.jpg",
+  "datei_klein": "haus-der-region-800.jpg",
+  "titel": "Haus der Region Hannover, Hildesheimer Straße 18",
+  "autor": "Christian A. Schröder (ChristianSchd)",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Office_building_Haus_der_Region_Hannover_Hildesheimer_Stra%C3%9Fe_18_Maschstrasse_Suedstadt_Hannover_Germany.jpg",
+  "alt": "Das Haus der Region Hannover: ein heller, mehrstöckiger Bürobau unter wolkigem Himmel.",
+  "fokus": "65% 12%",
+  "breite": 1600,
+  "hoehe": 1067
  }
 }

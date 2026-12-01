@@ -60,9 +60,7 @@ export const seiten = [
     slug: 'startseite', titel: 'Startseite', layout: 'voll', startseite: true,
     beschreibung: 'Der Regionsschülerrat Hannover vertritt die Schülerinnen und Schüler aller weiterführenden Schulen in der Region Hannover.',
     inhalt: `
-<section class="hero bg-navy mit-foto" aria-labelledby="hero-titel">
-  [rsr_foto name="rathaus" laden="eager"]
-  <div class="wrap">
+<section class="hero hero--foto bg-navy" aria-labelledby="hero-titel">[rsr_foto name="haus-der-region" klasse="hero__foto" laden="eager" beitragsbild="1"]<div class="wrap">
     <p class="kicker">Regionsschülerrat Hannover</p>
     <h1 id="hero-titel">Wir reden <span class="markierung">mit.</span></h1>
     <p class="lead">Wir vertreten die Schülerinnen und Schüler aller weiterführenden Schulen in der Region Hannover: gegenüber Region, Schulträgern und Landesschülerrat.</p>

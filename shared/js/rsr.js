@@ -243,6 +243,49 @@
     requestAnimationFrame(schritt);
   }
 
-  function start() { initAnimationen(); initNav(); initSchulfilter(); initKarte(); initFormulare(); initCountdown(); }
+  /* ---------- Bildrechte („©“ am Foto) ----------
+     Ohne JS zeigt CSS den Nachweis bei Hover und Fokus. Das Skript ergänzt:
+     Klick schaltet dauerhaft um, Esc schließt (Fokus zurück auf den Knopf),
+     Klick außerhalb schließt. */
+  function initBildrechte() {
+    var boxen = $$('.bildrechte');
+    if (!boxen.length) return;
+    function setzen(box, offen) {
+      var knopf = $('.bildrechte__knopf', box);
+      box.classList.toggle('ist-offen', offen);
+      if (offen) box.classList.remove('ist-zu');
+      if (knopf) knopf.setAttribute('aria-expanded', String(offen));
+    }
+    boxen.forEach(function (box) {
+      var knopf = $('.bildrechte__knopf', box);
+      if (!knopf) return;
+      knopf.addEventListener('click', function () {
+        var offen = !box.classList.contains('ist-offen');
+        boxen.forEach(function (b) { if (b !== box) setzen(b, false); });
+        setzen(box, offen);
+        // Per Klick geschlossen: auch die Hover-/Fokus-Anzeige unterdrücken
+        box.classList.toggle('ist-zu', !offen);
+      });
+      // Sperre nach Esc/Schließen aufheben, sobald Maus und Fokus das Element verlassen
+      box.addEventListener('mouseleave', function () { if (!box.contains(document.activeElement)) box.classList.remove('ist-zu'); });
+      box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) box.classList.remove('ist-zu'); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      boxen.forEach(function (box) {
+        var sichtbar = box.classList.contains('ist-offen') || box.contains(document.activeElement) || box.matches(':hover');
+        if (!sichtbar) return;
+        var zurueck = box.classList.contains('ist-offen') || box.contains(document.activeElement);
+        setzen(box, false);
+        box.classList.add('ist-zu');
+        if (zurueck) $('.bildrechte__knopf', box).focus();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      boxen.forEach(function (box) { if (box.classList.contains('ist-offen') && !box.contains(e.target)) setzen(box, false); });
+    });
+  }
+
+  function start() { initAnimationen(); initBildrechte(); initNav(); initSchulfilter(); initKarte(); initFormulare(); initCountdown(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

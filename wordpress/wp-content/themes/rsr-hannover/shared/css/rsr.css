@@ -423,7 +423,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 .foto { margin: 0; position: relative; background: var(--himmel); overflow: hidden; }
 .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* Hälfte: Seitenkopf und Hero. Mobil steht das Foto über dem Text. */
+/* Hälfte: Seitenkopf. Mobil steht das Foto über dem Text. */
 .mit-foto { position: relative; }
 .mit-foto > .foto { aspect-ratio: 16 / 9; max-height: 320px; width: 100%; }
 @media (min-width: 900px) {
@@ -431,12 +431,33 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
   .mit-foto > .wrap > * { max-width: calc(54% - var(--space-12)); }
   .mit-foto > .wrap > .brotkrumen { max-width: none; }
 }
-.hero.mit-foto { padding-top: 0; }
-.hero.mit-foto > .wrap { padding-top: var(--space-12); }
+
+/* Hero mit Foto: Das Foto füllt den ganzen Hero, ein navy-Verlauf legt eine
+   geschlossene navy-Fläche unter den Text (nie Text direkt auf dem Bild).
+   Mobil: Fotoband oben (240px), das unten in navy übergeht; Text darunter. */
+.hero--foto { background: var(--navy); padding-top: 0; }
+.hero--foto > .foto { position: absolute; inset: 0; background: var(--navy); }
+.hero--foto > .foto img { height: 240px; }
+.hero--foto > .foto::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 240px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(32, 56, 100, 0) 35%, var(--navy) 100%);
+}
+.hero--foto > .wrap { padding-top: calc(240px + var(--space-6)); }
 @media (min-width: 900px) {
-  .hero.mit-foto { padding-top: 96px; }
-  .hero.mit-foto > .wrap { padding-top: 0; }
-  .hero.mit-foto h1 { font-size: clamp(56px, 7vw, 104px); }
+  /* Textspalte: links vom Bildverlauf; die navy-Fläche reicht mindestens bis zum Textende */
+  .hero--foto {
+    --hero-text: min(560px, 46vw);
+    --hero-deckend: max(45%, calc(max((100% - var(--breite)) / 2, var(--rand)) + var(--hero-text)));
+    padding-top: 96px; min-height: 560px;
+  }
+  .hero--foto > .foto img { height: 100%; }
+  .hero--foto > .foto::after {
+    height: auto; bottom: 0;
+    background: linear-gradient(to right, var(--navy) 0, var(--navy) var(--hero-deckend), rgba(32, 56, 100, 0) calc(var(--hero-deckend) + 30%));
+  }
+  .hero--foto > .wrap { padding-top: 0; }
+  .hero--foto > .wrap > * { max-width: var(--hero-text); }
+  .hero--foto h1 { font-size: clamp(56px, 7vw, 104px); }
 }
 .seitenkopf.mit-foto { padding-top: 0; }
 .seitenkopf.mit-foto > .wrap { padding-top: var(--space-6); }
@@ -483,7 +504,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 .rsr-anim .ist-sichtbar .stoerer { animation: rsr-stempel .45s cubic-bezier(.3, 1.3, .5, 1) .2s both; }
 .rsr-anim [data-rsr-anim]:not(.ist-sichtbar) .stoerer { opacity: 0; }
 /* Fotos setzen sich sanft */
-.rsr-anim .mit-foto > .foto img { animation: rsr-foto 1.4s cubic-bezier(.2, .7, .2, 1) both; }
+.rsr-anim .mit-foto > .foto img, .rsr-anim .hero__foto img { animation: rsr-foto 1.4s cubic-bezier(.2, .7, .2, 1) both; }
 .rsr-anim .fotoband.ist-sichtbar > .foto img { animation: rsr-foto 1.6s cubic-bezier(.2, .7, .2, 1) both; }
 /* Zahlen: Breite stabil halten, während gezählt wird */
 .zahl strong { font-variant-numeric: tabular-nums; }
@@ -508,9 +529,34 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 .btn--weiss, .bg-navy .btn--weiss { background: var(--weiss); color: var(--navy); }
 .btn--weiss:hover, .bg-navy .btn--weiss:hover { background: var(--himmel); color: var(--navy-tief); }
 
-/* Bildnachweis direkt am Foto: kleines navy-Etikett, kein Text auf dem Bild selbst */
-.foto__nachweis { position: absolute; right: 0; bottom: 0; max-width: 100%; background: var(--navy-tief); color: var(--on-navy); font-size: 11px; line-height: 14px; padding: 3px 8px; }
+/* Bildrechte: runder „©“-Knopf unten rechts am Foto, der Nachweis erscheint
+   bei Hover, Fokus oder Klick darüber (WCAG 1.4.13: überfahrbar, schließbar
+   mit Esc, bleibt stehen). Ohne JS genügen :hover und :focus-within. */
+.bildrechte { position: absolute; right: var(--space-2); bottom: var(--space-2); z-index: 2; }
+.bildrechte__knopf {
+  display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--weiss); border-radius: var(--radius-rund); background: var(--navy-tief); color: var(--on-navy);
+  font: 700 16px/1 var(--font-sans); cursor: pointer;
+}
+.bildrechte__knopf:hover { background: var(--navy); }
+.bildrechte__knopf:focus-visible { outline: 3px solid var(--gelb); outline-offset: 2px; }
+/* Das Feld schließt ohne Lücke an den Knopf an, damit der Mauszeiger hinüberwandern kann */
+.bildrechte__text {
+  display: none; position: absolute; right: 0; bottom: 100%; padding-bottom: var(--space-1);
+  width: max-content; max-width: min(320px, calc(100vw - 32px));
+}
+.bildrechte:hover .bildrechte__text, .bildrechte:focus-within .bildrechte__text, .bildrechte.ist-offen .bildrechte__text { display: block; }
+/* Nach Esc bleibt das Feld zu, auch wenn Maus oder Fokus noch am Knopf sind (setzt rsr.js) */
+.bildrechte.ist-zu .bildrechte__text { display: none; }
+.bildrechte__text p { margin: 0; padding: var(--space-2) var(--space-3); background: var(--navy-tief); color: var(--on-navy); font-size: 13px; line-height: 18px; border-radius: 0; text-align: left; }
+.bildrechte__text a { color: var(--on-navy); text-decoration: underline; }
+.bildrechte__text a:hover { color: var(--on-navy); text-decoration-thickness: 2px; }
+.bildrechte__text a:focus-visible { outline: 2px solid var(--gelb); outline-offset: 1px; }
+.rsr-anim .bildrechte__text { animation: rsr-einblenden .15s ease-out; }
 .bildnachweise { list-style: none; padding: 0; }
 .bildnachweise li { padding: var(--space-3) 0; border-bottom: 1px solid var(--linie); margin: 0; font-size: 14px; line-height: 20px; }
 .fotoband__feld .kicker { color: var(--on-navy); }
 @media (max-width: 899px) { .fotoband__wrap > .wrap { padding: 0; } }
+
+/* Hero mobil: ©-Knopf am unteren Rand des Fotobands, nicht im Navy-Feld */
+@media (max-width: 899px) { .hero--foto > .foto > .bildrechte { bottom: auto; top: calc(240px - 40px); } }

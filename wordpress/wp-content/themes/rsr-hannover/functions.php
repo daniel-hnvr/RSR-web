@@ -84,15 +84,7 @@ add_action(
 	<option value="breit"<?php selected( $layout, 'breit' ); ?>>Breit: Tabellen und Raster</option>
 	<option value="voll"<?php selected( $layout, 'voll' ); ?>>Voll: Inhalt bringt eigene Abschnitte mit</option>
 </select></p>
-<p><label for="rsr_foto"><strong>Foto im Seitenkopf</strong></label><br><select id="rsr_foto" name="rsr_foto">
-	<option value="">Kein Foto</option>
-				<?php
-				$foto_aktuell = (string) get_post_meta( $post->ID, 'rsr_foto', true );
-				foreach ( rsr_fotos() as $schluessel => $foto ) {
-					printf( '<option value="%s"%s>%s</option>', esc_attr( $schluessel ), selected( $foto_aktuell, $schluessel, false ), esc_html( $foto['titel'] ) );
-				}
-				?>
-</select></p>
+<p class="description"><strong>Foto im Seitenkopf:</strong> Beitragsbild der Seite festlegen; Bildrechte in der Mediathek eintragen.</p>
 				<?php
 			},
 			'page',
@@ -111,8 +103,6 @@ add_action(
 		update_post_meta( $post_id, 'rsr_lead', wp_kses( wp_unslash( $_POST['rsr_lead'] ?? '' ), array( 'a' => array( 'href' => true ), 'strong' => array() ) ) );
 		$layout = sanitize_key( wp_unslash( $_POST['rsr_layout'] ?? 'standard' ) );
 		update_post_meta( $post_id, 'rsr_layout', in_array( $layout, array( 'standard', 'breit', 'voll' ), true ) ? $layout : 'standard' );
-		$foto = sanitize_key( wp_unslash( $_POST['rsr_foto'] ?? '' ) );
-		update_post_meta( $post_id, 'rsr_foto', isset( rsr_fotos()[ $foto ] ) ? $foto : '' );
 	}
 );
 
@@ -131,7 +121,109 @@ add_shortcode(
 );
 add_shortcode( 'rsr_suche', fn() => get_search_form( array( 'echo' => false ) ) );
 
-/* ---------- Fotos (shared/assets/fotos/fotos.json, mit Bildnachweis) ---------- */
+/* ---------- Fotos und Bildrechte ----------
+ * Fotos liegen in der Mediathek. Bildrechte (Urheber*in, Lizenz, Quelle)
+ * stehen als Felder am Medium; Titel und Alternativtext sind die Felder von
+ * WordPress. Das Foto im Seitenkopf ist das Beitragsbild der Seite.
+ * shared/assets/fotos/fotos.json bleibt nur als Rückfall (z. B. vor dem Seed).
+ */
+
+/** Lizenzen zur Auswahl in der Mediathek (Wert = Anzeige). */
+function rsr_lizenzen(): array {
+	return array( 'CC0', 'Public domain', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 3.0', 'CC BY-SA 3.0 de', 'CC BY-SA 4.0', 'Eigenes Foto', 'Andere' );
+}
+
+/** Bildausschnitt prüfen: ein oder zwei Angaben wie „50% 40%“ oder „center top“. */
+function rsr_fokus_bereinigen( string $fokus ): string {
+	$fokus = strtolower( trim( preg_replace( '/\s+/', ' ', $fokus ) ) );
+	$teil  = '(\d{1,3}(\.\d+)?%|left|right|top|bottom|center)';
+	return preg_match( '/^' . $teil . '( ' . $teil . ')?$/', $fokus ) ? $fokus : '';
+}
+
+add_filter(
+	'attachment_fields_to_edit',
+	function ( array $felder, WP_Post $post ): array {
+		if ( ! wp_attachment_is_image( $post ) ) {
+			return $felder;
+		}
+		$m      = fn( $k ) => (string) get_post_meta( $post->ID, $k, true );
+		$name   = 'attachments[' . $post->ID . ']';
+		$lizenz = $m( 'rsr_lizenz' );
+		$optionen = '<option value="">keine Angabe</option>';
+		// Älterer Wert außerhalb der Liste bleibt wählbar und geht beim Speichern nicht verloren.
+		$liste = '' === $lizenz || in_array( $lizenz, rsr_lizenzen(), true ) ? rsr_lizenzen() : array_merge( array( $lizenz ), rsr_lizenzen() );
+		foreach ( $liste as $l ) {
+			$optionen .= sprintf( '<option value="%1$s"%2$s>%1$s</option>', esc_attr( $l ), selected( $lizenz, $l, false ) );
+		}
+		$felder['rsr_autor']      = array(
+			'label' => 'Urheber*in',
+			'input' => 'text',
+			'value' => $m( 'rsr_autor' ),
+			'helps' => 'Name wie in der Lizenz verlangt. Leer lassen, wenn kein Bildnachweis nötig ist.',
+		);
+		$felder['rsr_lizenz']     = array(
+			'label' => 'Lizenz',
+			'input' => 'html',
+			'html'  => sprintf( '<select name="%1$s[rsr_lizenz]" id="attachments-%2$d-rsr_lizenz">%3$s</select>', esc_attr( $name ), (int) $post->ID, $optionen ),
+			'helps' => 'Bei CC0 und Public domain erscheint kein ©-Hinweis am Bild.',
+		);
+		$felder['rsr_lizenz_url'] = array(
+			'label' => 'Lizenz-Link',
+			'input' => 'text',
+			'value' => $m( 'rsr_lizenz_url' ),
+			'helps' => 'z. B. https://creativecommons.org/licenses/by-sa/4.0/',
+		);
+		$felder['rsr_quelle']     = array(
+			'label' => 'Quelle (Link)',
+			'input' => 'text',
+			'value' => $m( 'rsr_quelle' ),
+			'helps' => 'Seite, von der das Foto stammt, z. B. bei Wikimedia Commons.',
+		);
+		$felder['rsr_fokus']      = array(
+			'label' => 'Bildausschnitt',
+			'input' => 'text',
+			'value' => $m( 'rsr_fokus' ),
+			'helps' => 'Welcher Teil sichtbar bleibt, wenn das Foto beschnitten wird: waagerecht und senkrecht in Prozent, z. B. „50% 40%“ (Mitte, etwas oberhalb). Leer = Mitte.',
+		);
+		return $felder;
+	},
+	10,
+	2
+);
+
+add_filter(
+	'attachment_fields_to_save',
+	function ( array $post, array $eingabe ): array {
+		$id = (int) ( $post['ID'] ?? 0 );
+		if ( ! $id || ! current_user_can( 'edit_post', $id ) ) {
+			return $post;
+		}
+		if ( isset( $eingabe['rsr_autor'] ) ) {
+			update_post_meta( $id, 'rsr_autor', sanitize_text_field( $eingabe['rsr_autor'] ) );
+		}
+		if ( isset( $eingabe['rsr_lizenz'] ) ) {
+			$lizenz = sanitize_text_field( $eingabe['rsr_lizenz'] );
+			$bisher = (string) get_post_meta( $id, 'rsr_lizenz', true );
+			update_post_meta( $id, 'rsr_lizenz', in_array( $lizenz, rsr_lizenzen(), true ) || $lizenz === $bisher ? $lizenz : '' );
+		}
+		foreach ( array( 'rsr_lizenz_url', 'rsr_quelle' ) as $k ) {
+			if ( isset( $eingabe[ $k ] ) ) {
+				update_post_meta( $id, $k, esc_url_raw( trim( $eingabe[ $k ] ), array( 'http', 'https' ) ) );
+			}
+		}
+		if ( isset( $eingabe['rsr_fokus'] ) ) {
+			update_post_meta( $id, 'rsr_fokus', rsr_fokus_bereinigen( sanitize_text_field( $eingabe['rsr_fokus'] ) ) );
+		}
+		return $post;
+	},
+	10,
+	2
+);
+
+/** Kein „sizes=auto“ an Inhaltsbildern: Foto-Markup bleibt gleich wie im Prototyp. */
+add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
+
+/** Rückfall: Fotos aus shared/assets/fotos/fotos.json (vom Seed in die Mediathek übernommen). */
 function rsr_fotos(): array {
 	static $fotos = null;
 	if ( null === $fotos ) {
@@ -141,44 +233,174 @@ function rsr_fotos(): array {
 	return $fotos;
 }
 
-/** Foto mit Bildnachweis am Bild. Bei CC BY / CC BY-SA ist der Hinweis Pflicht. */
-function rsr_foto_html( string $name, string $klasse = '', string $laden = 'lazy' ): string {
-	$f = rsr_fotos()[ $name ] ?? null;
-	if ( ! $f ) {
-		return '';
+/** Medium zu einem Foto-Schlüssel aus fotos.json (vom Seed angelegt als rsr-foto-{name}). */
+function rsr_foto_anhang( string $name ): int {
+	static $cache = array();
+	$name = sanitize_title( $name );
+	if ( '' === $name ) {
+		return 0;
 	}
-	$basis = get_theme_file_uri( 'shared/assets/fotos/' );
-	$frei  = (bool) preg_match( '/^(cc0|public domain)/i', (string) $f['lizenz'] );
+	if ( ! isset( $cache[ $name ] ) ) {
+		$ids            = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'name'           => 'rsr-foto-' . $name,
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		$cache[ $name ] = $ids ? (int) $ids[0] : 0;
+	}
+	return $cache[ $name ];
+}
+
+/** Bildrechte eines Mediums. */
+function rsr_bildrechte( int $id ): array {
+	return array(
+		'titel'      => get_the_title( $id ),
+		'autor'      => (string) get_post_meta( $id, 'rsr_autor', true ),
+		'lizenz'     => (string) get_post_meta( $id, 'rsr_lizenz', true ),
+		'lizenz_url' => (string) get_post_meta( $id, 'rsr_lizenz_url', true ),
+		'quelle'     => (string) get_post_meta( $id, 'rsr_quelle', true ),
+	);
+}
+
+/** Namensnennung nötig: Urheber*in angegeben und Lizenz nicht CC0/Public domain. */
+function rsr_nennung_noetig( array $f ): bool {
+	return '' !== trim( (string) $f['autor'] ) && ! preg_match( '/^(cc0|public domain)/i', trim( (string) $f['lizenz'] ) );
+}
+
+/**
+ * Markup eines Fotos – identisch zum Prototyp (tools/build.mjs).
+ * $f: src, srcset, breite, hoehe, alt, fokus, titel, autor, lizenz, lizenz_url, quelle.
+ */
+function rsr_foto_markup( array $f, string $klasse, string $laden ): string {
+	static $nr = 0;
+	$widget = '';
+	if ( rsr_nennung_noetig( $f ) ) {
+		++$nr;
+		$titel  = $f['quelle'] ? sprintf( '<a href="%s">%s</a>', esc_url( $f['quelle'] ), esc_html( $f['titel'] ) ) : esc_html( $f['titel'] );
+		$lizenz = $f['lizenz_url'] ? sprintf( '<a href="%s" rel="license">%s</a>', esc_url( $f['lizenz_url'] ), esc_html( $f['lizenz'] ) ) : esc_html( $f['lizenz'] );
+		$widget = sprintf(
+			'<div class="bildrechte">' . "\n" . '  <button type="button" class="bildrechte__knopf" aria-expanded="false" aria-controls="bildrechte-%1$d"><span aria-hidden="true">©</span><span class="sr-only">Bildrechte anzeigen</span></button>' . "\n" . '  <div class="bildrechte__text" id="bildrechte-%1$d"><p>Foto: %2$s · %3$s · %4$s</p></div>' . "\n" . '</div>',
+			$nr,
+			$titel,
+			esc_html( $f['autor'] ),
+			$lizenz
+		);
+	}
+	// Hero-Fotos füllen die volle Breite, alle anderen höchstens die halbe.
+	$sizes = preg_match( '/\bhero__foto\b/', $klasse ) ? '100vw' : '(min-width: 900px) 50vw, 100vw';
 	return sprintf(
-		'<figure class="foto %1$s"><img src="%2$s" srcset="%3$s 800w, %2$s 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="%4$d" height="%5$d" alt="%6$s" loading="%7$s" decoding="async" style="object-position:%8$s"><figcaption class="foto__nachweis">Foto: %9$s%10$s</figcaption></figure>',
-		esc_attr( $klasse ),
-		esc_url( $basis . $f['datei'] ),
-		esc_url( $basis . $f['datei_klein'] ),
+		'<figure class="foto%1$s">' . "\n" . '  <img src="%2$s" srcset="%3$s" sizes="%4$s" width="%5$d" height="%6$d" alt="%7$s" loading="%8$s" decoding="async" style="object-position:%9$s">' . "\n" . '  %10$s' . "\n" . '</figure>',
+		$klasse ? ' ' . esc_attr( $klasse ) : '',
+		esc_url( $f['src'] ),
+		esc_attr( $f['srcset'] ),
+		$sizes,
 		(int) $f['breite'],
 		(int) $f['hoehe'],
 		esc_attr( $f['alt'] ),
 		'eager' === $laden ? 'eager' : 'lazy',
-		esc_attr( $f['fokus'] ),
-		esc_html( $f['autor'] ),
-		$frei ? '' : ', ' . esc_html( $f['lizenz'] )
+		esc_attr( rsr_fokus_bereinigen( (string) $f['fokus'] ) ?: '50% 50%' ),
+		$widget
 	);
+}
+
+/**
+ * Foto mit Bildrechte-Hinweis (©-Knopf), wenn die Lizenz eine Namensnennung verlangt.
+ *
+ * @param int|string $foto Medien-ID oder Foto-Schlüssel (rsr-foto-{name} in der Mediathek, sonst fotos.json).
+ */
+function rsr_foto_html( $foto, string $klasse = '', string $laden = 'lazy' ): string {
+	$id = is_int( $foto ) ? $foto : rsr_foto_anhang( (string) $foto );
+	if ( $id > 0 && wp_attachment_is_image( $id ) ) {
+		$bild = wp_get_attachment_image_src( $id, 'full' );
+		if ( $bild ) {
+			$srcset = wp_get_attachment_image_srcset( $id, 'full' );
+			return rsr_foto_markup(
+				array(
+					'src'    => $bild[0],
+					'srcset' => $srcset ? $srcset : $bild[0] . ' ' . (int) $bild[1] . 'w',
+					'breite' => $bild[1],
+					'hoehe'  => $bild[2],
+					'alt'    => (string) get_post_meta( $id, '_wp_attachment_image_alt', true ),
+					'fokus'  => (string) get_post_meta( $id, 'rsr_fokus', true ),
+				) + rsr_bildrechte( $id ),
+				$klasse,
+				$laden
+			);
+		}
+	}
+	$f = is_string( $foto ) ? ( rsr_fotos()[ $foto ] ?? null ) : null;
+	if ( ! $f ) {
+		return '';
+	}
+	$basis = get_theme_file_uri( 'shared/assets/fotos/' );
+	return rsr_foto_markup(
+		array(
+			'src'    => $basis . $f['datei'],
+			'srcset' => $basis . $f['datei_klein'] . ' 800w, ' . $basis . $f['datei'] . ' 1600w',
+		) + $f,
+		$klasse,
+		$laden
+	);
+}
+
+/** Foto im Seitenkopf: Beitragsbild, sonst (alte Seiten) das Feld rsr_foto. */
+function rsr_seitenfoto( int $post_id ) {
+	$id = (int) get_post_thumbnail_id( $post_id );
+	return $id ? $id : (string) get_post_meta( $post_id, 'rsr_foto', true );
 }
 
 add_shortcode(
 	'rsr_foto',
 	function ( $a ) {
-		$a = shortcode_atts( array( 'name' => '', 'klasse' => '', 'laden' => 'lazy' ), $a );
-		return rsr_foto_html( $a['name'], $a['klasse'], $a['laden'] );
+		$a    = shortcode_atts( array( 'name' => '', 'klasse' => '', 'laden' => 'lazy', 'beitragsbild' => '' ), $a );
+		$foto = $a['name'];
+		if ( '1' === (string) $a['beitragsbild'] ) {
+			$seite = (int) ( get_the_ID() ?: get_queried_object_id() );
+			$bild  = $seite ? (int) get_post_thumbnail_id( $seite ) : 0;
+			$foto  = $bild ? $bild : $foto;
+		}
+		return rsr_foto_html( $foto, $a['klasse'], $a['laden'] );
 	}
 );
 
+/** Bildnachweise fürs Impressum: alle Bilder der Mediathek mit Bildrechte-Angaben. */
 add_shortcode(
 	'rsr_bildnachweise',
 	function () {
-		$html = '<ul class="bildnachweise">';
-		foreach ( rsr_fotos() as $f ) {
-			$lizenz = $f['lizenz_url'] ? sprintf( '<a href="%s">%s</a>', esc_url( $f['lizenz_url'] ), esc_html( $f['lizenz'] ) ) : esc_html( $f['lizenz'] );
-			$html  .= sprintf( '<li><strong>%s</strong><br>Foto: %s · %s · <a href="%s">Quelle: Wikimedia Commons</a></li>', esc_html( $f['titel'] ), esc_html( $f['autor'] ?: 'unbekannt' ), $lizenz, esc_url( $f['quelle'] ) );
+		$ids    = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'post_mime_type' => 'image',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'no_found_rows'  => true,
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+					'relation' => 'OR',
+					array( 'key' => 'rsr_autor', 'value' => '', 'compare' => '!=' ),
+					array( 'key' => 'rsr_lizenz', 'value' => '', 'compare' => '!=' ),
+				),
+			)
+		);
+		$liste  = $ids ? array_map( 'rsr_bildrechte', $ids ) : array_values( rsr_fotos() );
+		$html   = '<ul class="bildnachweise">';
+		foreach ( $liste as $f ) {
+			$teile = array( 'Foto: ' . esc_html( $f['autor'] ?: 'unbekannt' ) );
+			if ( $f['lizenz'] ) {
+				$teile[] = $f['lizenz_url'] ? sprintf( '<a href="%s" rel="license">%s</a>', esc_url( $f['lizenz_url'] ), esc_html( $f['lizenz'] ) ) : esc_html( $f['lizenz'] );
+			}
+			if ( $f['quelle'] ) {
+				$host    = (string) wp_parse_url( $f['quelle'], PHP_URL_HOST );
+				$teile[] = sprintf( '<a href="%s">Quelle: %s</a>', esc_url( $f['quelle'] ), esc_html( str_ends_with( $host, 'wikimedia.org' ) ? 'Wikimedia Commons' : preg_replace( '/^www\./', '', $host ) ) );
+			}
+			$html .= sprintf( '<li><strong>%s</strong><br>%s</li>', esc_html( $f['titel'] ), implode( ' · ', $teile ) );
 		}
 		return $html . '</ul>';
 	}
@@ -245,8 +467,8 @@ function rsr_icon_theme( string $name ): string {
 }
 
 /** Seitenkopf mit Brotkrumen, Dachzeile, Titel, Vorspann. */
-function rsr_seitenkopf( string $titel, string $kicker = '', string $lead = '', array $krumen = array(), string $foto = '' ): void {
-	$foto_html = $foto ? rsr_foto_html( $foto, '', 'eager' ) : '';
+function rsr_seitenkopf( string $titel, string $kicker = '', string $lead = '', array $krumen = array(), $foto = '' ): void {
+	$foto_html = $foto ? rsr_foto_html( $foto, '', 'eager' ) : ''; // Medien-ID (Beitragsbild) oder alter Foto-Schlüssel.
 	echo '<div class="seitenkopf' . ( $foto_html ? ' mit-foto' : '' ) . '">' . $foto_html . '<div class="wrap"><nav class="brotkrumen" aria-label="Brotkrumen"><ol>'; // phpcs:ignore
 	printf( '<li><a href="%s">Startseite</a></li>', esc_url( home_url( '/' ) ) );
 	foreach ( $krumen as $url => $text ) {

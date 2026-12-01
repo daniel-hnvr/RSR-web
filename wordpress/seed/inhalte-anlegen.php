@@ -4,6 +4,8 @@
  * (erzeugt von tools/build.mjs aus shared/inhalte.mjs). Vorhandene Seiten werden
  * nur angelegt, nicht überschrieben – redaktionelle Änderungen bleiben erhalten.
  * Mit RSR_SEED_UEBERSCHREIBEN=1 werden Seiteninhalte neu geschrieben.
+ * Fotos aus dem Theme (fotos.json) kommen einmalig in die Mediathek
+ * (rsr-foto-{schlüssel}) und werden Beitragsbild der Seiten.
  */
 
 $ueberschreiben = '1' === getenv( 'RSR_SEED_UEBERSCHREIBEN' );
@@ -29,6 +31,39 @@ if ( $go ) {
 	}
 }
 
+// Fotos aus dem Theme (fotos.json) einmalig in die Mediathek, mit Titel,
+// Alternativtext und Bildrechten. Danach pflegt die Redaktion sie dort.
+$foto_ids = array();
+foreach ( rsr_fotos() as $schluessel => $f ) {
+	$slug  = 'rsr-foto-' . sanitize_title( $schluessel );
+	$da    = get_posts( array( 'post_type' => 'attachment', 'name' => $slug, 'posts_per_page' => 1, 'fields' => 'ids' ) );
+	$id    = $da ? (int) $da[0] : 0;
+	$neu   = ! $id;
+	$datei = get_theme_file_path( 'shared/assets/fotos/' . $f['datei'] );
+	if ( $neu && is_readable( $datei ) ) {
+		$tmp = wp_tempnam( $f['datei'] );
+		copy( $datei, $tmp );
+		$id = media_handle_sideload( array( 'name' => $f['datei'], 'tmp_name' => $tmp ), 0, $f['titel'], array( 'post_name' => $slug ) );
+		if ( is_wp_error( $id ) ) {
+			WP_CLI::warning( 'Foto ' . $schluessel . ': ' . $id->get_error_message() );
+			continue;
+		}
+	}
+	if ( ! $id ) {
+		continue;
+	}
+	if ( $neu || $ueberschreiben ) {
+		wp_update_post( array( 'ID' => $id, 'post_title' => $f['titel'], 'post_name' => $slug ) );
+		update_post_meta( $id, '_wp_attachment_image_alt', $f['alt'] ?? '' );
+		update_post_meta( $id, 'rsr_autor', $f['autor'] ?? '' );
+		update_post_meta( $id, 'rsr_lizenz', $f['lizenz'] ?? '' );
+		update_post_meta( $id, 'rsr_lizenz_url', $f['lizenz_url'] ?? '' );
+		update_post_meta( $id, 'rsr_quelle', $f['quelle'] ?? '' );
+		update_post_meta( $id, 'rsr_fokus', $f['fokus'] ?? '' );
+	}
+	$foto_ids[ $schluessel ] = (int) $id;
+}
+
 foreach ( $seiten as $s ) {
 	$inhalt = $go_url ? str_replace( '/dokumente/geschaeftsordnung.pdf', $go_url, $s['inhalt'] ) : $s['inhalt'];
 	$seite  = get_page_by_path( $s['slug'] );
@@ -47,10 +82,19 @@ foreach ( $seiten as $s ) {
 		}
 		$id = wp_insert_post( wp_slash( $daten ) );
 	}
-	foreach ( array( 'kicker', 'lead', 'layout', 'klasse', 'lang', 'foto' ) as $k ) {
+	foreach ( array( 'kicker', 'lead', 'layout', 'klasse', 'lang' ) as $k ) {
 		if ( $ueberschreiben || '' === get_post_meta( $id, 'rsr_' . $k, true ) ) {
 			update_post_meta( $id, 'rsr_' . $k, $s[ $k ] );
 		}
+	}
+	// Foto im Seitenkopf = Beitragsbild; Startseite: Hero-Foto „haus-der-region“.
+	$foto = $s['foto'] ?? '';
+	if ( ! $foto && ! empty( $s['startseite'] ) ) {
+		$foto = 'haus-der-region';
+	}
+	if ( isset( $foto_ids[ $foto ] ) && ( $ueberschreiben || ! has_post_thumbnail( $id ) ) ) {
+		set_post_thumbnail( $id, $foto_ids[ $foto ] );
+		delete_post_meta( $id, 'rsr_foto' ); // altes Feld, ersetzt durch das Beitragsbild
 	}
 	if ( ! empty( $s['startseite'] ) ) {
 		update_option( 'show_on_front', 'page' );
@@ -88,4 +132,4 @@ foreach ( $meldungen as $m ) {
 	);
 }
 update_option( 'default_category', $kat['news'] );
-WP_CLI::success( count( $seiten ) . ' Seiten und ' . count( $meldungen ) . ' Meldungen geprüft/angelegt.' );
+WP_CLI::success( count( $seiten ) . ' Seiten, ' . count( $foto_ids ) . ' Fotos und ' . count( $meldungen ) . ' Meldungen geprüft/angelegt.' );
