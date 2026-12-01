@@ -3,7 +3,7 @@
  * Gemeinsam genutzt von Prototyp und WordPress-Theme.
  * Alles funktioniert auch ohne JavaScript (Formulare senden per GET/POST,
  * Navigation ist im Fußbereich vollständig verlinkt). Das Skript verbessert nur.
- * Lädt nichts von fremden Servern, außer die Karte nach ausdrücklichem Klick.
+ * Lädt nichts von fremden Servern (auch die Karte ist ein eigenes Inline-SVG).
  */
 (function () {
   'use strict';
@@ -38,20 +38,26 @@
     var form = $('[data-rsr-schulfilter]');
     if (!form) return;
     var zeilen = $$('[data-rsr-schule]');
+    var punkte = $$('[data-rsr-karte-schule]'); /* Schulen auf der Karte, gleiche Daten-Attribute */
     var info = $('[data-rsr-ergebnis]');
     function anwenden() {
       var q = normal(form.elements.q.value);
       var ort = form.elements.ort.value;
       var form_ = form.elements.schulform.value;
+      var passt = function (el) {
+        return (!q || normal(el.getAttribute('data-suche')).indexOf(q) !== -1) &&
+               (!ort || el.getAttribute('data-ort') === ort) &&
+               (!form_ || el.getAttribute('data-schulform') === form_);
+      };
       var n = 0;
       zeilen.forEach(function (z) {
-        var ok = (!q || normal(z.getAttribute('data-suche')).indexOf(q) !== -1) &&
-                 (!ort || z.getAttribute('data-ort') === ort) &&
-                 (!form_ || z.getAttribute('data-schulform') === form_);
+        var ok = passt(z);
         if (ok && z.hidden) { z.classList.toggle('ist-neu', false); void z.offsetWidth; z.classList.toggle('ist-neu', true); }
         z.hidden = !ok;
         if (ok) n++;
       });
+      /* SVG-Elemente kennen die Eigenschaft hidden nicht, daher das Attribut */
+      punkte.forEach(function (p) { if (passt(p)) p.removeAttribute('hidden'); else p.setAttribute('hidden', ''); });
       if (info) info.textContent = n === 1 ? '1 Schule gefunden' : n + ' Schulen gefunden';
       document.dispatchEvent(new CustomEvent('rsr:schulfilter', { detail: { q: q, ort: ort, schulform: form_ } }));
     }
@@ -60,74 +66,6 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); anwenden(); });
     form.addEventListener('reset', function () { setTimeout(anwenden, 0); });
     anwenden();
-  }
-
-  /* ---------- Karte (Z1): lädt erst nach Klick ---------- */
-  function ladeDatei(tag, attrs) {
-    return new Promise(function (ok, fehler) {
-      var el = document.createElement(tag);
-      Object.keys(attrs).forEach(function (k) { el[k] = attrs[k]; });
-      el.onload = ok; el.onerror = fehler;
-      document.head.appendChild(el);
-    });
-  }
-
-  function initKarte() {
-    var box = $('[data-rsr-karte]');
-    if (!box) return;
-    var btn = $('[data-rsr-karte-laden]', box);
-    if (!btn) return;
-    box.hidden = false; /* ohne JavaScript bleibt die Karte ausgeblendet, die Tabelle genügt */
-    btn.addEventListener('click', function () {
-      var vendor = box.getAttribute('data-vendor');
-      var schulen = JSON.parse(box.getAttribute('data-schulen') || '[]');
-      btn.disabled = true;
-      btn.textContent = 'Karte wird geladen …';
-      ladeDatei('link', { rel: 'stylesheet', href: vendor + 'leaflet.css' })
-        .then(function () { return ladeDatei('script', { src: vendor + 'leaflet.js' }); })
-        .then(function () {
-          var flaeche = document.createElement('div');
-          flaeche.className = 'karte__flaeche';
-          flaeche.setAttribute('role', 'region');
-          flaeche.setAttribute('aria-label', 'Karte der Mitgliedsschulen. Die Tabelle unten enthält dieselben Angaben.');
-          box.replaceChildren(flaeche);
-          /* global L */
-          L.Icon.Default.imagePath = vendor + 'images/';
-          var karte = L.map(flaeche, { scrollWheelZoom: false }).setView([52.38, 9.74], 10);
-          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 18,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
-          }).addTo(karte);
-          var marker = schulen.map(function (s) {
-            var m = L.marker([s.lat, s.lng], { title: s.name, alt: s.name });
-            var p = document.createElement('div');
-            var b = document.createElement('strong'); b.textContent = s.name; p.appendChild(b);
-            p.appendChild(document.createElement('br'));
-            p.appendChild(document.createTextNode(s.schulform + ' · ' + s.ort));
-            p.appendChild(document.createElement('br'));
-            p.appendChild(document.createTextNode(s.delegierte_gemeldet ? 'Delegierte gemeldet' : 'Noch keine Delegierten gemeldet'));
-            m.bindPopup(p);
-            m.addTo(karte);
-            return { m: m, s: s };
-          });
-          document.addEventListener('rsr:schulfilter', function (e) {
-            var f = e.detail;
-            marker.forEach(function (x) {
-              var ok = (!f.q || normal(x.s.name + ' ' + x.s.ort + ' ' + (x.s.ortsteil || '')).indexOf(f.q) !== -1) &&
-                       (!f.ort || x.s.ort === f.ort) && (!f.schulform || x.s.schulform === f.schulform);
-              if (ok) x.m.addTo(karte); else x.m.remove();
-            });
-          });
-        })
-        .catch(function () {
-          btn.disabled = false;
-          btn.textContent = 'Karte erneut laden';
-          var p = document.createElement('p');
-          p.className = 'fehlertext';
-          p.textContent = 'Die Karte konnte nicht geladen werden. Die Tabelle unten enthält alle Schulen.';
-          box.appendChild(p);
-        });
-    });
   }
 
   /* ---------- Formulare: Prüfung vor dem Absenden ---------- */
@@ -286,6 +224,6 @@
     });
   }
 
-  function start() { initAnimationen(); initBildrechte(); initNav(); initSchulfilter(); initKarte(); initFormulare(); initCountdown(); }
+  function start() { initAnimationen(); initBildrechte(); initNav(); initSchulfilter(); initFormulare(); initCountdown(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

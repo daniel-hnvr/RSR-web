@@ -2,7 +2,7 @@
 /**
  * Theme RSR Hannover.
  *
- * Gemeinsame Dateien unter shared/ (CSS, JS, Schriften, Logos, Leaflet) und
+ * Gemeinsame Dateien unter shared/ (CSS, JS, Schriften, Logos, Kartengrundlage) und
  * navigation.json werden von tools/build.mjs aus dem Repo-Ordner shared/
  * hierher kopiert. Nicht hier bearbeiten, sondern in shared/.
  */

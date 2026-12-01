@@ -55,7 +55,7 @@ function rsr_formular_empfaenger(): string {
 	return defined( 'RSR_FORMULAR_EMPFAENGER' ) ? RSR_FORMULAR_EMPFAENGER : rsr_mail( 'vorstand' );
 }
 
-/** URL des Theme-Verzeichnisses für gemeinsame Dateien (Leaflet, Logos). */
+/** URL des Theme-Verzeichnisses für gemeinsame Dateien (Logos, Schriften). */
 function rsr_shared_url( string $pfad ): string {
 	return get_theme_file_uri( 'shared/' . ltrim( $pfad, '/' ) );
 }

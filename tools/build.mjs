@@ -22,6 +22,7 @@ const config = json('config.json');
 const schulen = json('data/beispiel/schulen.json');
 const vorstand = json('data/beispiel/vorstand.json');
 const fotos = json('assets/fotos/fotos.json');
+const karte = json('assets/karte/region-hannover.json');
 const meldungen = json('data/beispiel/news.json').sort((a, b) => b.datum.localeCompare(a.datum));
 
 /* ---------- Hilfen ---------- */
@@ -53,6 +54,41 @@ function protoHref(href) {
 }
 const linksUmschreiben = (html) => html.replace(/href="(\/[^"]*)"/g, (_, h) => `href="${esc(protoHref(h))}"`);
 const zuUrl = (slug) => slug === '@portal' ? '/rsr-portal' : slug === '@login' ? config.system_login_url : `/${slug}/`;
+
+/* ---------- Karte der Mitgliedsschulen (Z1) ----------
+   Inline-SVG aus shared/assets/karte/region-hannover.json (tools/karte-erzeugen.mjs).
+   Spiegel: rsr_karte_svg() in rsr-sync/includes/shortcodes.php. */
+const KARTE_R = 11;      // Punktradius in SVG-Einheiten
+const KARTE_R_MIN = 6.5; // kleinster Radius, wenn Schulen dicht beieinander liegen
+function karteSvg(liste) {
+  const { lon0, lat0, skalaX, skalaY } = karte.projektion;
+  const punkte = liste.filter((s) => s.lat && s.lng).map((s) => ({ s, x: (s.lng - lon0) * skalaX, y: (lat0 - s.lat) * skalaY }));
+  const zahl = (v) => String(Math.round(v * 10) / 10);
+  const gemeldet = liste.filter((s) => s.delegierte_gemeldet).length;
+  const marker = punkte.map((p) => {
+    const naechster = Math.min(...punkte.filter((q) => q !== p).map((q) => Math.hypot(q.x - p.x, q.y - p.y)));
+    const r = Math.max(KARTE_R_MIN, Math.min(KARTE_R, naechster * 0.48));
+    const { s } = p;
+    const titel = `${s.name} – ${s.schulform}, ${s.ort}: ${s.delegierte_gemeldet ? 'Delegierte gemeldet' : 'Delegierte noch nicht gemeldet'}`;
+    return `<a href="#schule-${esc(s.rsr_id)}" class="karte__schule${s.delegierte_gemeldet ? ' ist-gemeldet' : ''}" data-rsr-karte-schule data-ort="${esc(s.ort)}" data-schulform="${esc(s.schulform)}" data-suche="${esc([s.name, s.ort, s.ortsteil, s.schulform].filter(Boolean).join(' '))}"><title>${esc(titel)}</title><circle cx="${zahl(p.x)}" cy="${zahl(p.y)}" r="${zahl(r)}"/></a>`;
+  });
+  return `<figure class="karte" data-rsr-karte>
+<svg class="karte__svg" viewBox="${esc(karte.viewBox)}" role="group" aria-labelledby="karte-titel" aria-describedby="karte-beschr">
+<title id="karte-titel">Karte der Mitgliedsschulen in der Region Hannover</title>
+<desc id="karte-beschr">${liste.length} Schulen, ${gemeldet} davon mit gemeldeten Delegierten. Jeder Punkt führt zur Zeile der Schule in der Tabelle. Die Tabelle unten enthält dieselben Angaben.</desc>
+<g aria-hidden="true">
+<path class="karte__flaeche" d="${esc(karte.umriss)}"/>
+${karte.gemeinden.map((g) => `<path class="karte__gemeinde" d="${esc(g.d)}"><title>${esc(g.name)}</title></path>`).join('\n')}
+<path class="karte__umriss" d="${esc(karte.umriss)}"/>
+${(karte.beschriftungen || []).map((b) => `<text class="karte__beschriftung" x="${zahl(b.x)}" y="${zahl(b.y)}">${esc(b.text)}</text>`).join('')}
+</g>
+<g class="karte__schulen">
+${marker.join('\n')}
+</g>
+</svg>
+<figcaption class="karte__legende klein"><span class="karte__legende-eintrag"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle class="karte__punkt-ja" cx="10" cy="10" r="7"/></svg>Delegierte gemeldet</span> <span class="karte__legende-eintrag"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle class="karte__punkt-nein" cx="10" cy="10" r="6"/></svg>Noch nicht gemeldet</span> <span class="karte__quelle">Kartengrundlage: ${esc(karte.quellenangabe)}, <a href="${esc(karte.lizenzUrl)}">${esc(karte.lizenz)}</a></span></figcaption>
+</figure>`;
+}
 
 /* ---------- Komponenten (Spiegel der PHP-Shortcodes in rsr-sync) ---------- */
 const komponenten = {
@@ -97,27 +133,20 @@ const komponenten = {
     const orte = [...new Set(schulen.map((s) => s.ort))].sort((a, b) => a.localeCompare(b, 'de'));
     const formen = [...new Set(schulen.map((s) => s.schulform))].sort((a, b) => a.localeCompare(b, 'de'));
     const sortiert = [...schulen].sort((a, b) => a.ort.localeCompare(b.ort, 'de') || a.name.localeCompare(b.name, 'de'));
-    const kartenDaten = sortiert.map(({ name, schulform, ort, ortsteil, lat, lng, delegierte_gemeldet }) => ({ name, schulform, ort, ortsteil, lat, lng, delegierte_gemeldet }));
     return `<form class="filter" data-rsr-schulfilter method="get" role="search" aria-label="Schulen filtern">
   <div class="feld"><label for="sv-q">Schule oder Ort suchen</label><input type="search" id="sv-q" name="q" autocomplete="off"></div>
   <div class="feld"><label for="sv-ort">Ort</label><select id="sv-ort" name="ort"><option value="">Alle Orte</option>${orte.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>
   <div class="feld"><label for="sv-form">Schulform</label><select id="sv-form" name="schulform"><option value="">Alle Schulformen</option>${formen.map((f) => `<option>${esc(f)}</option>`).join('')}</select></div>
   <div class="btn-reihe"><button class="btn" type="submit">Filtern</button><button class="btn btn--rahmen" type="reset">Zurücksetzen</button></div>
 </form>
-<div class="karte" data-rsr-karte hidden data-vendor="vendor/leaflet/" data-schulen="${esc(JSON.stringify(kartenDaten))}">
-  <div class="karte__platzhalter">
-    <h2 class="h3" style="margin:0">Karte der Mitgliedsschulen</h2>
-    <p>Die Karte nutzt OpenStreetMap. Erst wenn Sie auf „Karte laden“ klicken, lädt Ihr Browser Kartenbilder von dort; dabei wird Ihre IP-Adresse übertragen. Die Tabelle enthält alle Angaben auch ohne Karte.</p>
-    <button type="button" class="btn" data-rsr-karte-laden>Karte laden</button>
-  </div>
-</div>
+${karteSvg(sortiert)}
 <p class="ergebnis-info" data-rsr-ergebnis aria-live="polite">${schulen.length} Schulen gefunden</p>
 <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Tabelle der Mitgliedsschulen">
 <table class="tabelle--stapel">
   <caption class="sr-only">Mitgliedsschulen des Regionsschülerrats Hannover</caption>
   <thead><tr><th scope="col">Schule</th><th scope="col">Schulform</th><th scope="col">Ort</th><th scope="col">Delegierte ${esc(config.wahlperiode.bezeichnung)}</th></tr></thead>
   <tbody>
-${sortiert.map((s) => `  <tr data-rsr-schule data-ort="${esc(s.ort)}" data-schulform="${esc(s.schulform)}" data-suche="${esc([s.name, s.ort, s.ortsteil, s.schulform].filter(Boolean).join(' '))}">
+${sortiert.map((s) => `  <tr id="schule-${esc(s.rsr_id)}" data-rsr-schule data-ort="${esc(s.ort)}" data-schulform="${esc(s.schulform)}" data-suche="${esc([s.name, s.ort, s.ortsteil, s.schulform].filter(Boolean).join(' '))}">
     <th scope="row">${esc(s.name)}</th><td data-label="Schulform">${esc(s.schulform)}</td><td data-label="Ort">${esc(s.ort)}${s.ortsteil ? `<br><span class="klein">${esc(s.ortsteil)}</span>` : ''}</td>
     <td data-label="Delegierte">${s.delegierte_gemeldet ? '<span class="status status--ja">Gemeldet</span>' : '<span class="status status--nein">Noch nicht gemeldet</span>'}</td>
   </tr>`).join('\n')}
@@ -337,7 +366,7 @@ function meldungRendern(m) {
 /* ---------- Prototyp schreiben ---------- */
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const d of ['css', 'js', 'assets', 'vendor']) cpSync(join(SHARED, d), join(OUT, d), { recursive: true });
+for (const d of ['css', 'js', 'assets']) cpSync(join(SHARED, d), join(OUT, d), { recursive: true });
 cpSync(join(ROOT, 'tools/suche-prototyp.js'), join(OUT, 'js/suche-prototyp.js'));
 cpSync(join(ROOT, 'tools/theme-prototyp.js'), join(OUT, 'js/theme-prototyp.js'));
 mkdirSync(join(OUT, 'dokumente'), { recursive: true });
@@ -360,7 +389,7 @@ writeFileSync(join(OUT, 'rsr-portal.html'), `<!doctype html><html lang="de"><met
 
 /* ---------- WordPress: Theme-Dateien und Seed ---------- */
 if (existsSync(THEME)) {
-  for (const d of ['css', 'js', 'assets', 'vendor']) {
+  for (const d of ['css', 'js', 'assets']) {
     rmSync(join(THEME, 'shared', d), { recursive: true, force: true });
     cpSync(join(SHARED, d), join(THEME, 'shared', d), { recursive: true });
   }

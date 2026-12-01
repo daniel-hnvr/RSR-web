@@ -20,6 +20,96 @@ function rsr_datum_lang( string $iso ): string {
 	return $t ? sprintf( '%d. %s %d', (int) gmdate( 'j', $t ), $monate[ (int) gmdate( 'n', $t ) - 1 ], (int) gmdate( 'Y', $t ) ) : '';
 }
 
+/**
+ * Karte der Mitgliedsschulen (Z1) als Inline-SVG, ohne fremde Server.
+ * Grundlage: shared/assets/karte/region-hannover.json (tools/karte-erzeugen.mjs).
+ * Spiegel von karteSvg() in tools/build.mjs – Markup bitte gleich halten.
+ *
+ * @param array    $schulen Schulen, sortiert wie die Tabelle.
+ * @param callable $passt   Filter ohne JavaScript; nicht passende Punkte bekommen hidden.
+ */
+function rsr_karte_svg( array $schulen, callable $passt ): string {
+	$datei = get_theme_file_path( 'shared/assets/karte/region-hannover.json' );
+	$karte = is_readable( $datei ) ? json_decode( (string) file_get_contents( $datei ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( ! is_array( $karte ) || empty( $karte['projektion'] ) ) {
+		return '';
+	}
+	$p      = $karte['projektion'];
+	$zahl   = fn( $v ) => (string) round( (float) $v, 1 );
+	$punkte = array();
+	foreach ( $schulen as $s ) {
+		if ( ! $s['lat'] || ! $s['lng'] ) {
+			continue;
+		}
+		$punkte[] = array(
+			's' => $s,
+			'x' => ( $s['lng'] - $p['lon0'] ) * $p['skalaX'],
+			'y' => ( $p['lat0'] - $s['lat'] ) * $p['skalaY'],
+		);
+	}
+	$gemeldet = count( array_filter( $schulen, fn( $s ) => $s['delegierte_gemeldet'] ) );
+	$marker   = '';
+	foreach ( $punkte as $i => $pt ) {
+		$naechster = INF;
+		foreach ( $punkte as $j => $q ) {
+			if ( $i !== $j ) {
+				$naechster = min( $naechster, hypot( $q['x'] - $pt['x'], $q['y'] - $pt['y'] ) );
+			}
+		}
+		$r     = max( 6.5, min( 11, $naechster * 0.48 ) ); // wie KARTE_R_MIN / KARTE_R in build.mjs
+		$s     = $pt['s'];
+		$titel = sprintf( '%s – %s, %s: %s', $s['name'], $s['schulform'], $s['ort'], $s['delegierte_gemeldet'] ? 'Delegierte gemeldet' : 'Delegierte noch nicht gemeldet' );
+		$suche = trim( implode( ' ', array_filter( array( $s['name'], $s['ort'], $s['ortsteil'], $s['schulform'] ) ) ) );
+		$marker .= sprintf(
+			'<a href="#schule-%1$s" class="karte__schule%2$s" data-rsr-karte-schule data-ort="%3$s" data-schulform="%4$s" data-suche="%5$s"%6$s><title>%7$s</title><circle cx="%8$s" cy="%9$s" r="%10$s"/></a>' . "\n",
+			esc_attr( $s['rsr_id'] ),
+			$s['delegierte_gemeldet'] ? ' ist-gemeldet' : '',
+			esc_attr( $s['ort'] ),
+			esc_attr( $s['schulform'] ),
+			esc_attr( $suche ),
+			$passt( $s ) ? '' : ' hidden',
+			esc_html( $titel ),
+			esc_attr( $zahl( $pt['x'] ) ),
+			esc_attr( $zahl( $pt['y'] ) ),
+			esc_attr( $zahl( $r ) )
+		);
+	}
+	$gemeinden = '';
+	foreach ( (array) ( $karte['gemeinden'] ?? array() ) as $g ) {
+		$gemeinden .= sprintf( '<path class="karte__gemeinde" d="%s"><title>%s</title></path>' . "\n", esc_attr( $g['d'] ), esc_html( $g['name'] ) );
+	}
+	$beschriftungen = '';
+	foreach ( (array) ( $karte['beschriftungen'] ?? array() ) as $b ) {
+		$beschriftungen .= sprintf( '<text class="karte__beschriftung" x="%s" y="%s">%s</text>', esc_attr( $zahl( $b['x'] ) ), esc_attr( $zahl( $b['y'] ) ), esc_html( $b['text'] ) );
+	}
+	return sprintf(
+		'<figure class="karte" data-rsr-karte>
+<svg class="karte__svg" viewBox="%1$s" role="group" aria-labelledby="karte-titel" aria-describedby="karte-beschr">
+<title id="karte-titel">Karte der Mitgliedsschulen in der Region Hannover</title>
+<desc id="karte-beschr">%2$s</desc>
+<g aria-hidden="true">
+<path class="karte__flaeche" d="%3$s"/>
+%4$s<path class="karte__umriss" d="%3$s"/>
+%5$s
+</g>
+<g class="karte__schulen">
+%6$s</g>
+</svg>
+<figcaption class="karte__legende klein"><span class="karte__legende-eintrag"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle class="karte__punkt-ja" cx="10" cy="10" r="7"/></svg>Delegierte gemeldet</span> <span class="karte__legende-eintrag"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle class="karte__punkt-nein" cx="10" cy="10" r="6"/></svg>Noch nicht gemeldet</span> <span class="karte__quelle">Kartengrundlage: %7$s, <a href="%8$s">%9$s</a></span></figcaption>
+</figure>
+',
+		esc_attr( (string) $karte['viewBox'] ),
+		esc_html( sprintf( '%d Schulen, %d davon mit gemeldeten Delegierten. Jeder Punkt führt zur Zeile der Schule in der Tabelle. Die Tabelle unten enthält dieselben Angaben.', count( $schulen ), $gemeldet ) ),
+		esc_attr( (string) $karte['umriss'] ),
+		$gemeinden,
+		$beschriftungen,
+		$marker,
+		esc_html( (string) $karte['quellenangabe'] ),
+		esc_url( (string) $karte['lizenzUrl'] ),
+		esc_html( (string) $karte['lizenz'] )
+	);
+}
+
 add_shortcode( 'rsr_wahlperiode', fn() => esc_html( (string) ( rsr_config( 'wahlperiode' )['bezeichnung'] ?? '' ) ) );
 
 add_shortcode(
@@ -100,6 +190,7 @@ add_shortcode(
 	function () {
 		$schulen = array_map(
 			fn( $s ) => array(
+				'rsr_id'              => (string) get_post_meta( $s->ID, '_rsr_id', true ),
 				'name'                => $s->post_title,
 				'schulform'           => (string) rsr_feld( $s->ID, 'schulform' ),
 				'ort'                 => (string) rsr_feld( $s->ID, 'ort' ),
@@ -138,14 +229,8 @@ add_shortcode(
   <div class="feld"><label for="sv-form">Schulform</label><select id="sv-form" name="schulform"><option value="">Alle Schulformen</option><?php foreach ( $formen as $f ) { echo $option( $f, $f_form ); } // phpcs:ignore ?></select></div>
   <div class="btn-reihe"><button class="btn" type="submit">Filtern</button><button class="btn btn--rahmen" type="reset">Zurücksetzen</button></div>
 </form>
-<div class="karte" data-rsr-karte hidden data-vendor="<?php echo esc_url( rsr_shared_url( 'vendor/leaflet/' ) ); ?>" data-schulen="<?php echo esc_attr( wp_json_encode( array_map( fn( $s ) => array_diff_key( $s, array( 'ergaenzung' => 1 ) ), $schulen ) ) ); ?>">
-  <div class="karte__platzhalter">
-    <h2 class="h3" style="margin:0">Karte der Mitgliedsschulen</h2>
-    <p>Die Karte nutzt OpenStreetMap. Erst wenn Sie auf „Karte laden“ klicken, lädt Ihr Browser Kartenbilder von dort; dabei wird Ihre IP-Adresse übertragen. Die Tabelle enthält alle Angaben auch ohne Karte.</p>
-    <button type="button" class="btn" data-rsr-karte-laden>Karte laden</button>
-  </div>
-</div>
 		<?php
+		echo rsr_karte_svg( $schulen, $passt ); // phpcs:ignore WordPress.Security.EscapeOutput -- in rsr_karte_svg() escaped
 		$sichtbar = count( array_filter( $schulen, $passt ) );
 		printf( '<p class="ergebnis-info" data-rsr-ergebnis aria-live="polite">%s</p>', esc_html( 1 === $sichtbar ? '1 Schule gefunden' : $sichtbar . ' Schulen gefunden' ) );
 		?>
@@ -155,7 +240,7 @@ add_shortcode(
   <thead><tr><th scope="col">Schule</th><th scope="col">Schulform</th><th scope="col">Ort</th><th scope="col">Delegierte <?php echo esc_html( (string) ( $wp['bezeichnung'] ?? '' ) ); ?></th></tr></thead>
   <tbody>
 		<?php foreach ( $schulen as $s ) : ?>
-  <tr data-rsr-schule data-ort="<?php echo esc_attr( $s['ort'] ); ?>" data-schulform="<?php echo esc_attr( $s['schulform'] ); ?>" data-suche="<?php echo esc_attr( trim( implode( ' ', array( $s['name'], $s['ort'], $s['ortsteil'], $s['schulform'] ) ) ) ); ?>"<?php echo $passt( $s ) ? '' : ' hidden'; ?>>
+  <tr id="schule-<?php echo esc_attr( $s['rsr_id'] ); ?>" data-rsr-schule data-ort="<?php echo esc_attr( $s['ort'] ); ?>" data-schulform="<?php echo esc_attr( $s['schulform'] ); ?>" data-suche="<?php echo esc_attr( trim( implode( ' ', array( $s['name'], $s['ort'], $s['ortsteil'], $s['schulform'] ) ) ) ); ?>"<?php echo $passt( $s ) ? '' : ' hidden'; ?>>
     <th scope="row"><?php echo esc_html( $s['name'] ); ?><?php echo $s['ergaenzung'] ? '<br><span class="klein">' . esc_html( wp_strip_all_tags( $s['ergaenzung'] ) ) . '</span>' : ''; ?></th>
     <td data-label="Schulform"><?php echo esc_html( $s['schulform'] ); ?></td>
     <td data-label="Ort"><?php echo esc_html( $s['ort'] ); ?><?php echo $s['ortsteil'] ? '<br><span class="klein">' . esc_html( $s['ortsteil'] ) . '</span>' : ''; ?></td>

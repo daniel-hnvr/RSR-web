@@ -151,8 +151,8 @@ add_action(
 		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()' );
 		header( 'X-Frame-Options: SAMEORIGIN' );
 		if ( ! is_user_logged_in() ) {
-			// Nur eigene Dateien; Kartenbilder von OpenStreetMap erst nach Klick.
-			header( "Content-Security-Policy: default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'" );
+			// Nur eigene Dateien; auch die Karte ist ein eigenes Inline-SVG.
+			header( "Content-Security-Policy: default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'" );
 		}
 	}
 );

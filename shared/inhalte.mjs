@@ -462,8 +462,9 @@ ${folgt('W8', 'More pages in English', 3, 'Core pages will be available in Engli
 <p>[Name, Anschrift]</p>
 <h2>Haftung für Links</h2>
 <p>Unsere Seiten enthalten Links zu Websites Dritter. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich.</p>
-<h2>Logo und Schrift</h2>
-<p>Logo: Regionsschülerrat Hannover. Schrift: Barlow von Jeremy Tribby, SIL Open Font License. Kartendaten: © OpenStreetMap-Mitwirkende.</p>
+<h2>Logo, Schrift und Karte</h2>
+<p>Logo: Regionsschülerrat Hannover. Schrift: Barlow von Jeremy Tribby, SIL Open Font License.</p>
+<p>Karte im Schulverzeichnis: Grenzen der Region Hannover und ihrer Städte und Gemeinden aus den Verwaltungsgrenzen der Overture Maps Foundation, die auf OpenStreetMap beruhen. © OpenStreetMap-Mitwirkende, Overture Maps Foundation, Lizenz: <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>. Wir haben die Grenzen vereinfacht und als Grafik aufbereitet.</p>
 <h2>Bildnachweise</h2>
 <p>Die Fotos stammen von Wikimedia Commons. Sie stehen unter freien Lizenzen; bei Creative-Commons-Lizenzen mit „BY“ nennen wir die Urheberinnen und Urheber.</p>
 [rsr_bildnachweise]`,
@@ -476,15 +477,15 @@ ${folgt('W8', 'More pages in English', 3, 'Core pages will be available in Engli
 <ul>
   <li>Diese Homepage setzt keine Cookies zu Werbe- oder Analysezwecken und nutzt kein Tracking.</li>
   <li>Schriften liegen auf unserem Server. Es werden keine Daten an Google oder andere Anbieter übertragen.</li>
-  <li>Die Karte im Schulverzeichnis lädt erst, wenn Sie auf „Karte laden“ klicken.</li>
+  <li>Die Karte im Schulverzeichnis ist eine Grafik von unserem eigenen Server. Sie lädt nichts von anderen Anbietern.</li>
   <li>Personen erscheinen nur mit dokumentierter Einwilligung, unter 16 Jahren zusätzlich der Erziehungsberechtigten.</li>
 </ul>
 <h2>Verantwortliche Stelle</h2>
 <p>[rsr_anschrift]<br>E-Mail: [rsr_mail art="datenschutz"]</p>
 <h2>Aufruf der Website</h2>
 <p>Beim Aufruf verarbeitet der Webserver technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Server-Protokolle werden nach [7] Tagen gelöscht.</p>
-<h2>Karte (OpenStreetMap)</h2>
-<p>Erst nach Ihrem Klick auf „Karte laden“ lädt Ihr Browser Kartenbilder vom Server der OpenStreetMap Foundation. Dabei wird Ihre IP-Adresse an die OpenStreetMap Foundation übertragen. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO).</p>
+<h2>Karte im Schulverzeichnis</h2>
+<p>Die Karte der Mitgliedsschulen erzeugen wir auf unserem eigenen Server als Grafik. Beim Anzeigen werden keine Daten an Kartendienste oder andere Dritte übertragen. Die Kartengrundlage stammt aus OpenStreetMap-Daten (siehe Impressum).</p>
 <h2>Personen auf dieser Website</h2>
 <p>Namen und Fotos von Delegierten und Vorstandsmitgliedern stammen aus dem RSR-System. Sie erscheinen nur mit dokumentierter Einwilligung. Ohne Einwilligung zeigen wir nur die Rolle. Eine Einwilligung lässt sich jederzeit im Selbstservice-Portal widerrufen; die Daten verschwinden dann bei der nächsten Aktualisierung von dieser Website. Nach Ende der Amtszeit löschen wir Namen nach [Frist].</p>
 <h2>Kontaktformular und Anliegen</h2>
@@ -503,7 +504,7 @@ ${folgt('W8', 'More pages in English', 3, 'Core pages will be available in Engli
 <ul>
   <li>Alle Funktionen sind mit der Tastatur bedienbar, der Fokus ist sichtbar.</li>
   <li>Texte erreichen mindestens ein Kontrastverhältnis von 4,5:1.</li>
-  <li>Die Karte im Schulverzeichnis hat eine gleichwertige Tabelle.</li>
+  <li>Die Karte im Schulverzeichnis hat eine gleichwertige Tabelle. Jeder Punkt auf der Karte ist ein Link zur Zeile der Schule in der Tabelle; gemeldete und nicht gemeldete Schulen unterscheiden sich in der Form, nicht nur in der Farbe.</li>
   <li>Über uns und Mitmachen gibt es in <a href="/leichte-sprache/">Leichter Sprache</a>.</li>
 </ul>
 <h2>Nicht barrierefreie Inhalte</h2>

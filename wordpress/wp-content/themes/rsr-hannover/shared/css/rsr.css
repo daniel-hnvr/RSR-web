@@ -352,11 +352,35 @@ tbody tr:hover { background: var(--bg-flaeche); }
 .status--ja::before { background: var(--blau); }
 .status--nein::before { background: var(--bg); box-shadow: inset 0 0 0 2px var(--text-neben); }
 
-.karte { margin-bottom: var(--space-8); }
-.karte__platzhalter { background: var(--bg-himmel); padding: var(--space-8) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
-.karte__platzhalter p { max-width: 560px; margin: 0; }
-.karte__flaeche { height: 440px; background: var(--bg-himmel); }
-.karte__flaeche:focus-visible { outline-offset: -3px; }
+/* Karte der Mitgliedsschulen: Inline-SVG ohne fremde Server (tools/karte-erzeugen.mjs).
+   Nur Rollen-Tokens, damit sie im hellen und dunklen Modus passt. Punkte unterscheiden
+   sich in der Form (gefüllt / Ring), nicht nur in der Farbe. */
+.karte { margin: 0 0 var(--space-8); max-width: 760px; }
+.karte__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.karte__flaeche { fill: var(--bg-himmel); }
+.karte__gemeinde { fill: transparent; stroke: var(--text-neben); stroke-opacity: .5; stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.karte__umriss { fill: none; stroke: var(--ueberschrift); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.karte__beschriftung { fill: var(--ueberschrift); font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-anchor: middle; paint-order: stroke; stroke: var(--bg-himmel); stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.karte__schule[hidden] { display: none; }
+.karte__schule circle { fill: var(--bg); stroke: var(--text-neben); stroke-width: 2.5px; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+.karte__schule.ist-gemeldet circle { fill: var(--ueberschrift); stroke: var(--bg); stroke-width: 1.5px; }
+.karte__schule:hover circle { transform: scale(1.35); }
+.karte__schule:focus { outline: none; }
+.karte__schule:focus-visible circle { transform: scale(1.35); stroke: var(--fokus); stroke-width: 4px; }
+@media (max-width: 599px) {
+  .karte__schule circle { transform: scale(1.6); }
+  .karte__schule:hover circle, .karte__schule:focus-visible circle { transform: scale(2); }
+  .karte__beschriftung { font-size: 40px; stroke-width: 8px; }
+}
+.karte__legende { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin-top: var(--space-3); }
+.karte__legende-eintrag { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 14px; line-height: 20px; color: var(--text); }
+.karte__legende-eintrag svg { width: 16px; height: 16px; flex: none; }
+.karte__punkt-ja { fill: var(--ueberschrift); }
+.karte__punkt-nein { fill: var(--bg); stroke: var(--text-neben); stroke-width: 2.5px; }
+.karte__quelle { flex-basis: 100%; }
+/* Sprungziel aus der Karte: Zeile kurz hervorheben */
+tr[id^="schule-"]:target { background: var(--bg-hinweis); }
+tr[id^="schule-"]:target > th { box-shadow: inset 4px 0 0 var(--fokus); }
 
 /* ---------- Formulare ---------- */
 .formular { max-width: var(--text-breite); }
@@ -455,7 +479,6 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 .bg-himmel .person__bild { background: var(--bg-flaeche); }
 .person__mail { word-break: normal; overflow-wrap: anywhere; }
 .h3 { font-size: 20px; line-height: 26px; font-weight: 700; }
-.karte__platzhalter h2 { color: var(--ueberschrift); }
 @media (max-width: 699px) {
   .tabelle--stapel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tabelle--stapel tr { display: block; padding: var(--space-3) 0; border-bottom: 1px solid var(--linie); }
@@ -578,6 +601,13 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 .rsr-anim .hinweis--fehler, .rsr-anim .hinweis--info[tabindex] { animation: rsr-einblenden .22s ease-out; }
 /* Wieder eingeblendete Schulen */
 .rsr-anim tr.ist-neu { animation: rsr-einblenden .2s ease-out; }
+/* Kartenpunkte setzen sich nacheinander; danach gilt wieder die normale Größe */
+@keyframes rsr-punkt { from { scale: 0; opacity: 0; } 70% { scale: 1.15; opacity: 1; } to { scale: 1; } }
+.rsr-anim .karte__schule circle { transition: transform .15s ease-out; }
+.rsr-anim [data-rsr-anim]:not(.ist-sichtbar) .karte__schule circle { opacity: 0; }
+.rsr-anim .ist-sichtbar .karte__schule circle { animation: rsr-punkt .35s cubic-bezier(.3, 1.3, .5, 1) backwards; animation-delay: .15s; }
+.rsr-anim .ist-sichtbar .karte__schule:nth-child(3n+2) circle { animation-delay: .25s; }
+.rsr-anim .ist-sichtbar .karte__schule:nth-child(3n) circle { animation-delay: .35s; }
 
 /* Hero: nur EIN gelbes Element (die Markierung) – Hauptbutton daher weiß */
 .btn--weiss, .bg-navy .btn--weiss { background: var(--weiss); color: var(--navy); }

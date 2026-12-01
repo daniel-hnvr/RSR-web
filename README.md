@@ -9,13 +9,19 @@ Das Repo enthält zwei Varianten aus **einer** Quelle:
 
 | Ordner | Was | Wofür |
 |---|---|---|
-| `shared/` | Stylesheet, Skript, Seiteninhalte, Beispieldaten, Logos, lokale Schriften, Leaflet | einzige Quelle für Design und Inhalte |
+| `shared/` | Stylesheet, Skript, Seiteninhalte, Beispieldaten, Logos, lokale Schriften, Kartengrundlage | einzige Quelle für Design und Inhalte |
 | `prototype/` | statischer Klick-Prototyp (erzeugt) | Abstimmen von Design und Texten, ohne Server |
 | `wordpress/` | Theme `rsr-hannover`, Plugin `rsr-sync`, Härtung, Docker-Setup, Prüfskripte | Betrieb |
-| `tools/` | Build und Prüfskripte | |
+| `tools/` | Build, Prüfskripte, Kartenerzeugung (`karte-erzeugen.mjs`) | |
 
 `node tools/build.mjs` erzeugt den Prototyp, kopiert CSS/JS/Schriften/Logos ins Theme und
 schreibt die Seed-Daten für WordPress. **Bearbeitet wird nur `shared/`**, nie die Kopien.
+
+Die Karte im Schulverzeichnis zeichnen Build und Shortcode aus
+`shared/assets/karte/region-hannover.json` (Umriss der Region und Grenzen der 21 Städte und
+Gemeinden, © OpenStreetMap-Mitwirkende, Overture Maps Foundation, ODbL 1.0). Neu erzeugen:
+`node tools/karte-erzeugen.mjs <division_area.geojson>` – woher die Quelldatei kommt, steht
+am Anfang des Skripts.
 
 ## Schnellstart
 
@@ -45,7 +51,7 @@ Prototyp mit axe prüfen: `npm install && npm run test:prototyp`.
 | | Feature | Stand |
 |---|---|---|
 | Basis | Startseite, Über uns, News, Presse, Kontakt, Social, Impressum, Datenschutz, Barrierefreiheit, Suche, responsiv | umgesetzt (Rechtstexte als markierte Entwürfe) |
-| Z1 | Schulverzeichnis mit Filter (auch ohne JS) und Karte erst nach Klick (OpenStreetMap) | umgesetzt, Daten per Sync |
+| Z1 | Schulverzeichnis mit Filter (auch ohne JS) und Karte als eigenes Inline-SVG (keine fremden Server) | umgesetzt, Daten per Sync |
 | Z3 | Vorstand der laufenden Wahlperiode, Namen/Fotos nur mit Einwilligung, Funktionsadressen | umgesetzt, Daten per Sync |
 | Z8 | Selbstservice-Portal: `/rsr-portal` leitet auf `portal.regionsschuelerrat.de/rsr-portal` | umgesetzt |
 | W1 | Mitmachen in einfacher Sprache mit Fristen und FAQ | umgesetzt |
@@ -87,7 +93,7 @@ Prototyp mit axe prüfen: `npm install && npm run test:prototyp`.
   Metafeld. Er kann so nicht über Titel, Suche oder Feeds durchrutschen.
 - **Nur Funktionsadressen:** E-Mails werden nur mit der Domain `RSR_MAIL_DOMAIN` gespeichert.
 - **Keine Dritten:** Schriften lokal, keine Emojis/oEmbed/Gravatar vom WordPress-CDN, CSP-Header,
-  Karte erst nach Klick. Keine Cookies für Besucher, daher kein Cookie-Banner.
+  Karte als Inline-SVG vom eigenen Server. Keine Cookies für Besucher, daher kein Cookie-Banner.
 - **Formulare:** Honeypot, signierter Zeitstempel, Rate-Limit per gehashter IP (nicht gespeichert).
   Nachrichten werden nach 12 Monaten automatisch gelöscht.
 

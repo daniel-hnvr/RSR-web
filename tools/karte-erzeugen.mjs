@@ -47,6 +47,7 @@ const BREITE = 1000;      // SVG-Breite
 const RAND = 12;          // Rand um die Region in SVG-Einheiten
 const TOLERANZ = 1.1;     // Vereinfachung in SVG-Einheiten
 const BREITENGRAD = 52.4; // Bezugsbreite für die Stauchung
+const BESCHRIFTUNG_HANNOVER = [9.69, 52.338]; // lon, lat
 const GEMEINDEN = [
   'Hannover', 'Barsinghausen', 'Burgdorf', 'Burgwedel', 'Garbsen', 'Gehrden', 'Hemmingen',
   'Isernhagen', 'Laatzen', 'Langenhagen', 'Lehrte', 'Neustadt am Rübenberge', 'Pattensen',
@@ -190,6 +191,8 @@ const ausgabe = {
   projektion: { lon0: +lon0.toFixed(6), lat0: +lat0.toFixed(6), skalaX: +skalaX.toFixed(4), skalaY: +skalaY.toFixed(4) },
   umriss: pfad(region.geometry),
   gemeinden: gemeinden.map((g) => ({ name: g.name, d: pfad(g.geometry) })),
+  // Beschriftung der Landeshauptstadt, etwas unterhalb der Schulen im Stadtgebiet
+  beschriftungen: [{ text: 'Hannover', x: r1(proj(BESCHRIFTUNG_HANNOVER)[0]), y: r1(proj(BESCHRIFTUNG_HANNOVER)[1]) }],
 };
 mkdirSync(dirname(ZIEL), { recursive: true });
 const text = `${JSON.stringify(ausgabe, null, 1)}\n`;
