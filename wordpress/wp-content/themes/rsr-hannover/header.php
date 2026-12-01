@@ -21,7 +21,8 @@ $cfg = function_exists( 'rsr_config' ) ? rsr_config() : array();
   </div></div>
   <div class="wrap rsr-header__bar">
     <a class="rsr-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php echo is_front_page() ? ' aria-current="page"' : ''; ?>>
-      <img src="<?php echo esc_url( get_theme_file_uri( 'shared/assets/logo/rsr-logo-navy.svg' ) ); ?>" alt="" width="80" height="60">
+      <img class="nur-hell" src="<?php echo esc_url( get_theme_file_uri( 'shared/assets/logo/rsr-logo-navy.svg' ) ); ?>" alt="" width="80" height="60">
+      <img class="nur-dunkel" src="<?php echo esc_url( get_theme_file_uri( 'shared/assets/logo/rsr-logo-weiss.svg' ) ); ?>" alt="" width="80" height="60">
       <span>Regionsschülerrat<small>Hannover</small></span>
       <span class="sr-only">Regionsschülerrat Hannover, zur Startseite</span>
     </a>

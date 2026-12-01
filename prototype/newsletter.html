@@ -7,6 +7,7 @@
 <meta name="description" content="Neuigkeiten aus dem RSR per E-Mail, getrennt für Schulen und für Schülerinnen und Schüler.">
 <link rel="icon" href="assets/logo/rsr-logo-navy.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/rsr.css">
+<script src="js/theme-prototyp.js"></script>
 <script src="js/rsr.js" defer></script>
 </head>
 <body>
@@ -18,7 +19,8 @@
   </div></div>
   <div class="wrap rsr-header__bar">
     <a class="rsr-brand" href="index.html">
-      <img src="assets/logo/rsr-logo-navy.svg" alt="" width="80" height="60">
+      <img class="nur-hell" src="assets/logo/rsr-logo-navy.svg" alt="" width="80" height="60">
+      <img class="nur-dunkel" src="assets/logo/rsr-logo-weiss.svg" alt="" width="80" height="60">
       <span>Regionsschülerrat<small>Hannover</small></span>
       <span class="sr-only">Regionsschülerrat Hannover, zur Startseite</span>
     </a>
@@ -26,6 +28,7 @@
       <ul><li><a href="ueber-uns.html">Über uns</a></li><li><a href="vorstand.html">Vorstand</a></li><li><a href="schulen.html">Schulen</a></li><li><a href="mitmachen.html">Mitmachen</a></li><li><a href="sitzungen.html">Termine</a></li><li><a href="aktuelles.html">Aktuelles</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
     </nav>
     <div class="rsr-header__actions">
+      <button class="btn btn--rahmen btn--klein theme-schalter" type="button" data-rsr-theme-schalter aria-pressed="false" hidden title="Testversion: Dunkelmodus an oder aus"><svg class="theme-schalter__mond" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="theme-schalter__sonne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg><span class="lang">Dunkel</span><span class="sr-only"> (Dunkelmodus, nur Testversion)</span></button>
       <a class="btn btn--rahmen btn--klein btn--suche" href="suche.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg><span class="lang">Suche</span><span class="sr-only">Suche</span></a>
       <a class="btn btn--klein btn--portal" href="https://portal.regionsschuelerrat.de/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4h9v16h-9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 12h11M10 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="lang">Für Delegierte</span><span class="sr-only">Login für Delegierte (RSR-System)</span></a>
       <button class="btn btn--rahmen btn--klein rsr-nav-toggle" type="button" aria-expanded="false" aria-controls="rsr-hauptnavigation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg><span>Menü</span></button>

@@ -35,6 +35,8 @@ export const ICONS = {
   menue: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg>',
   login: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4h9v16h-9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 12h11M10 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
   instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>',
+  mond: '<svg class="theme-schalter__mond" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>',
+  sonne: '<svg class="theme-schalter__sonne" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg>',
   person: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="17" r="9" fill="currentColor"/><path d="M6 46c0-10 8-17 18-17s18 7 18 17z" fill="currentColor"/></svg>',
 };
 
@@ -219,6 +221,7 @@ function layout({ titel, beschreibung, slug, lang = 'de', main }) {
 <meta name="description" content="${esc(beschreibung || '')}">
 <link rel="icon" href="assets/logo/rsr-logo-navy.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/rsr.css">
+<script src="js/theme-prototyp.js"></script>
 <script src="js/rsr.js" defer></script>
 </head>
 <body>
@@ -230,7 +233,8 @@ function layout({ titel, beschreibung, slug, lang = 'de', main }) {
   </div></div>
   <div class="wrap rsr-header__bar">
     <a class="rsr-brand" href="index.html"${slug === 'startseite' ? ' aria-current="page"' : ''}>
-      <img src="assets/logo/rsr-logo-navy.svg" alt="" width="80" height="60">
+      <img class="nur-hell" src="assets/logo/rsr-logo-navy.svg" alt="" width="80" height="60">
+      <img class="nur-dunkel" src="assets/logo/rsr-logo-weiss.svg" alt="" width="80" height="60">
       <span>Regionsschülerrat<small>Hannover</small></span>
       <span class="sr-only">Regionsschülerrat Hannover, zur Startseite</span>
     </a>
@@ -238,6 +242,7 @@ function layout({ titel, beschreibung, slug, lang = 'de', main }) {
       <ul>${navigation.map((n) => `<li><a href="${protoHref(zuUrl(n.slug))}"${aktiv(n.slug)}>${esc(n.titel)}</a></li>`).join('')}</ul>
     </nav>
     <div class="rsr-header__actions">
+      <button class="btn btn--rahmen btn--klein theme-schalter" type="button" data-rsr-theme-schalter aria-pressed="false" hidden title="Testversion: Dunkelmodus an oder aus">${ICONS.mond}${ICONS.sonne}<span class="lang">Dunkel</span><span class="sr-only"> (Dunkelmodus, nur Testversion)</span></button>
       <a class="btn btn--rahmen btn--klein btn--suche" href="suche.html">${ICONS.suche}<span class="lang">Suche</span><span class="sr-only">Suche</span></a>
       <a class="btn btn--klein btn--portal" href="${esc(config.system_login_url)}">${ICONS.login}<span class="lang">Für Delegierte</span><span class="sr-only">Login für Delegierte (RSR-System)</span></a>
       <button class="btn btn--rahmen btn--klein rsr-nav-toggle" type="button" aria-expanded="false" aria-controls="rsr-hauptnavigation">${ICONS.menue}<span>Menü</span></button>
@@ -334,6 +339,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const d of ['css', 'js', 'assets', 'vendor']) cpSync(join(SHARED, d), join(OUT, d), { recursive: true });
 cpSync(join(ROOT, 'tools/suche-prototyp.js'), join(OUT, 'js/suche-prototyp.js'));
+cpSync(join(ROOT, 'tools/theme-prototyp.js'), join(OUT, 'js/theme-prototyp.js'));
 mkdirSync(join(OUT, 'dokumente'), { recursive: true });
 cpSync(join(SHARED, 'dokumente'), join(OUT, 'dokumente'), { recursive: true });
 
