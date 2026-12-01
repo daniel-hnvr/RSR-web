@@ -51,7 +51,7 @@ add_filter( 'wp_speculation_rules_configuration', '__return_null' );
 add_action(
 	'init',
 	function () {
-		foreach ( array( 'rsr_kicker', 'rsr_lead', 'rsr_layout', 'rsr_klasse', 'rsr_lang' ) as $k ) {
+		foreach ( array( 'rsr_kicker', 'rsr_lead', 'rsr_layout', 'rsr_klasse', 'rsr_lang', 'rsr_foto' ) as $k ) {
 			register_post_meta(
 				'page',
 				$k,
@@ -84,6 +84,15 @@ add_action(
 	<option value="breit"<?php selected( $layout, 'breit' ); ?>>Breit: Tabellen und Raster</option>
 	<option value="voll"<?php selected( $layout, 'voll' ); ?>>Voll: Inhalt bringt eigene Abschnitte mit</option>
 </select></p>
+<p><label for="rsr_foto"><strong>Foto im Seitenkopf</strong></label><br><select id="rsr_foto" name="rsr_foto">
+	<option value="">Kein Foto</option>
+				<?php
+				$foto_aktuell = (string) get_post_meta( $post->ID, 'rsr_foto', true );
+				foreach ( rsr_fotos() as $schluessel => $foto ) {
+					printf( '<option value="%s"%s>%s</option>', esc_attr( $schluessel ), selected( $foto_aktuell, $schluessel, false ), esc_html( $foto['titel'] ) );
+				}
+				?>
+</select></p>
 				<?php
 			},
 			'page',
@@ -102,6 +111,8 @@ add_action(
 		update_post_meta( $post_id, 'rsr_lead', wp_kses( wp_unslash( $_POST['rsr_lead'] ?? '' ), array( 'a' => array( 'href' => true ), 'strong' => array() ) ) );
 		$layout = sanitize_key( wp_unslash( $_POST['rsr_layout'] ?? 'standard' ) );
 		update_post_meta( $post_id, 'rsr_layout', in_array( $layout, array( 'standard', 'breit', 'voll' ), true ) ? $layout : 'standard' );
+		$foto = sanitize_key( wp_unslash( $_POST['rsr_foto'] ?? '' ) );
+		update_post_meta( $post_id, 'rsr_foto', isset( rsr_fotos()[ $foto ] ) ? $foto : '' );
 	}
 );
 
@@ -119,6 +130,59 @@ add_shortcode(
 	}
 );
 add_shortcode( 'rsr_suche', fn() => get_search_form( array( 'echo' => false ) ) );
+
+/* ---------- Fotos (shared/assets/fotos/fotos.json, mit Bildnachweis) ---------- */
+function rsr_fotos(): array {
+	static $fotos = null;
+	if ( null === $fotos ) {
+		$datei = get_theme_file_path( 'shared/assets/fotos/fotos.json' );
+		$fotos = is_readable( $datei ) ? (array) json_decode( (string) file_get_contents( $datei ), true ) : array();
+	}
+	return $fotos;
+}
+
+/** Foto mit Bildnachweis am Bild. Bei CC BY / CC BY-SA ist der Hinweis Pflicht. */
+function rsr_foto_html( string $name, string $klasse = '', string $laden = 'lazy' ): string {
+	$f = rsr_fotos()[ $name ] ?? null;
+	if ( ! $f ) {
+		return '';
+	}
+	$basis = get_theme_file_uri( 'shared/assets/fotos/' );
+	$frei  = (bool) preg_match( '/^(cc0|public domain)/i', (string) $f['lizenz'] );
+	return sprintf(
+		'<figure class="foto %1$s"><img src="%2$s" srcset="%3$s 800w, %2$s 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="%4$d" height="%5$d" alt="%6$s" loading="%7$s" decoding="async" style="object-position:%8$s"><figcaption class="foto__nachweis">Foto: %9$s%10$s</figcaption></figure>',
+		esc_attr( $klasse ),
+		esc_url( $basis . $f['datei'] ),
+		esc_url( $basis . $f['datei_klein'] ),
+		(int) $f['breite'],
+		(int) $f['hoehe'],
+		esc_attr( $f['alt'] ),
+		'eager' === $laden ? 'eager' : 'lazy',
+		esc_attr( $f['fokus'] ),
+		esc_html( $f['autor'] ),
+		$frei ? '' : ', ' . esc_html( $f['lizenz'] )
+	);
+}
+
+add_shortcode(
+	'rsr_foto',
+	function ( $a ) {
+		$a = shortcode_atts( array( 'name' => '', 'klasse' => '', 'laden' => 'lazy' ), $a );
+		return rsr_foto_html( $a['name'], $a['klasse'], $a['laden'] );
+	}
+);
+
+add_shortcode(
+	'rsr_bildnachweise',
+	function () {
+		$html = '<ul class="bildnachweise">';
+		foreach ( rsr_fotos() as $f ) {
+			$lizenz = $f['lizenz_url'] ? sprintf( '<a href="%s">%s</a>', esc_url( $f['lizenz_url'] ), esc_html( $f['lizenz'] ) ) : esc_html( $f['lizenz'] );
+			$html  .= sprintf( '<li><strong>%s</strong><br>Foto: %s · %s · <a href="%s">Quelle: Wikimedia Commons</a></li>', esc_html( $f['titel'] ), esc_html( $f['autor'] ?: 'unbekannt' ), $lizenz, esc_url( $f['quelle'] ) );
+		}
+		return $html . '</ul>';
+	}
+);
 
 /* ---------- Navigation ---------- */
 function rsr_navigation_json(): array {
@@ -181,8 +245,9 @@ function rsr_icon_theme( string $name ): string {
 }
 
 /** Seitenkopf mit Brotkrumen, Dachzeile, Titel, Vorspann. */
-function rsr_seitenkopf( string $titel, string $kicker = '', string $lead = '', array $krumen = array() ): void {
-	echo '<div class="seitenkopf"><div class="wrap"><nav class="brotkrumen" aria-label="Brotkrumen"><ol>';
+function rsr_seitenkopf( string $titel, string $kicker = '', string $lead = '', array $krumen = array(), string $foto = '' ): void {
+	$foto_html = $foto ? rsr_foto_html( $foto, '', 'eager' ) : '';
+	echo '<div class="seitenkopf' . ( $foto_html ? ' mit-foto' : '' ) . '">' . $foto_html . '<div class="wrap"><nav class="brotkrumen" aria-label="Brotkrumen"><ol>'; // phpcs:ignore
 	printf( '<li><a href="%s">Startseite</a></li>', esc_url( home_url( '/' ) ) );
 	foreach ( $krumen as $url => $text ) {
 		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $text ) );

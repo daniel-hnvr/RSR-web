@@ -55,6 +55,20 @@ Prototyp mit axe prüfen: `npm install && npm run test:prototyp`.
 | Z11 | Kennzahlen | vorgezogen, soweit aus Phase-A-Daten möglich (Schulen, Orte, Vorstand) |
 | Z2, Z4, Z5, Z6, Z7, Z9, Z10, W3–W6, W8, W9 | eigene Seiten mit „Folgt“-Hinweis und Ausbaustufe | Platzhalter; Inhaltstypen `rsr_sitzung`, `rsr_beschluss`, `rsr_wahl` sind schon registriert |
 
+## Fotos und Animationen
+
+- **Fotos:** 7 Aufnahmen aus Hannover und der Region von Wikimedia Commons (`shared/assets/fotos/`,
+  je 1600 px und 800 px). Zwei sind gemeinfrei (CC0/Public Domain), die übrigen stehen unter
+  CC BY bzw. CC BY-SA: frei nutzbar, aber **mit Namensnennung**. Der Nachweis steht am Bild und
+  vollständig im Impressum (`[rsr_bildnachweise]`, Daten in `fotos.json`). Gemäß Designsystem nur
+  Orte, keine erkennbaren Personen, Foto randabfallend auf einer Formathälfte oder vollflächig
+  mit navy-Feld. Das Foto im Seitenkopf wählt die Redaktion in WordPress im Kasten „Seitenkopf“.
+- **Animationen** (`shared/css/rsr.css`, Abschnitt „Animationen“, und `rsr.js`): Markierung wird
+  wie mit dem Textmarker gezogen, Kicker-Balken wachsen, Kennzahlen zählen hoch, der Störer
+  „Folgt“ wird aufgestempelt, Fotos setzen sich sanft, dazu ruhige Übergänge an Kacheln,
+  Buttons, FAQ, Menü und Hinweisen. Sie laufen nur ohne „Bewegung reduzieren“ und nur mit
+  JavaScript; der Ruhezustand ist immer der fertige Zustand.
+
 ## Datenschutz im Code
 
 - **Allowlist:** Der Sync speichert nur Felder, die in `rsr_typen()` stehen

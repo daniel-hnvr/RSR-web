@@ -21,6 +21,7 @@ const json = (p) => JSON.parse(readFileSync(join(SHARED, p), 'utf8'));
 const config = json('config.json');
 const schulen = json('data/beispiel/schulen.json');
 const vorstand = json('data/beispiel/vorstand.json');
+const fotos = json('assets/fotos/fotos.json');
 const meldungen = json('data/beispiel/news.json').sort((a, b) => b.datum.localeCompare(a.datum));
 
 /* ---------- Hilfen ---------- */
@@ -132,6 +133,10 @@ ${sortiert.map((s) => `  <tr data-rsr-schule data-ort="${esc(s.ort)}" data-schul
   <p>${esc(m.teaser)}</p>
 </li>`).join('')}</ul>`;
   },
+
+  rsr_foto: ({ name = '', klasse = '', laden = 'lazy' }) => fotoHtml(name, klasse, laden),
+
+  rsr_bildnachweise: () => `<ul class="bildnachweise">${Object.values(fotos).map((f) => `<li><strong>${esc(f.titel)}</strong><br>Foto: ${esc(f.autor || 'unbekannt')} · ${f.lizenz_url ? `<a href="${esc(f.lizenz_url)}">${esc(f.lizenz)}</a>` : esc(f.lizenz)} · <a href="${esc(f.quelle)}">Quelle: Wikimedia Commons</a></li>`).join('')}</ul>`,
 
   rsr_folgt: ({ feature = '', titel = '', stufe = '2' }, inhalt = '') => `<div class="folgt">
   <div class="folgt__kopf">
@@ -268,8 +273,19 @@ function fuss() {
 </footer>`;
 }
 
-function seitenkopf({ titel, kicker, lead, brotkrumen = [] }) {
-  return `<div class="seitenkopf"><div class="wrap">
+/* Foto mit Bildnachweis. Lizenzhinweis ist Pflicht bei CC BY / CC BY-SA. */
+function fotoHtml(name, klasse = '', laden = 'lazy') {
+  const f = fotos[name];
+  if (!f) return '';
+  const frei = /^(cc0|public domain)/i.test(f.lizenz);
+  return `<figure class="foto ${esc(klasse)}">
+  <img src="assets/fotos/${f.datei}" srcset="assets/fotos/${f.datei_klein} 800w, assets/fotos/${f.datei} 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="${f.breite}" height="${f.hoehe}" alt="${esc(f.alt)}" loading="${laden}" decoding="async" style="object-position:${esc(f.fokus)}">
+  <figcaption class="foto__nachweis">Foto: ${esc(f.autor)}${frei ? '' : `, ${esc(f.lizenz)}`}</figcaption>
+</figure>`;
+}
+
+function seitenkopf({ titel, kicker, lead, foto, brotkrumen = [] }) {
+  return `<div class="seitenkopf${foto ? ' mit-foto' : ''}">${foto ? fotoHtml(foto, '', 'eager') : ''}<div class="wrap">
   <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li>${brotkrumen.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><span aria-current="page">${esc(titel)}</span></li></ol></nav>
   ${kicker ? `<p class="kicker">${esc(kicker)}</p>` : ''}
   <h1>${esc(titel)}</h1>
@@ -336,7 +352,7 @@ mkdirSync(SEED, { recursive: true });
 const wpBlock = (html) => `<!-- wp:html -->\n${html.trim()}\n<!-- /wp:html -->`;
 writeFileSync(join(SEED, 'seiten.json'), JSON.stringify(seiten.map((s) => ({
   slug: s.slug, titel: s.titel, kicker: s.kicker || '', lead: s.lead || '', layout: s.layout,
-  klasse: s.klasse || '', lang: s.lang || 'de', startseite: !!s.startseite, inhalt: wpBlock(s.inhalt),
+  klasse: s.klasse || '', lang: s.lang || 'de', foto: s.foto || '', startseite: !!s.startseite, inhalt: wpBlock(s.inhalt),
 })), null, 2));
 writeFileSync(join(SEED, 'meldungen.json'), JSON.stringify(meldungen, null, 2));
 writeFileSync(join(SEED, 'navigation.json'), JSON.stringify({ navigation, metanavigation, fussnavigation }, null, 2));

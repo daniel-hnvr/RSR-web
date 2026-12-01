@@ -47,7 +47,7 @@ foreach ( $seiten as $s ) {
 		}
 		$id = wp_insert_post( wp_slash( $daten ) );
 	}
-	foreach ( array( 'kicker', 'lead', 'layout', 'klasse', 'lang' ) as $k ) {
+	foreach ( array( 'kicker', 'lead', 'layout', 'klasse', 'lang', 'foto' ) as $k ) {
 		if ( $ueberschreiben || '' === get_post_meta( $id, 'rsr_' . $k, true ) ) {
 			update_post_meta( $id, 'rsr_' . $k, $s[ $k ] );
 		}

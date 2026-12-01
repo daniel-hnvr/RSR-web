@@ -1,0 +1,93 @@
+{
+ "rathaus": {
+  "datei": "rathaus.jpg",
+  "titel": "Neues Rathaus Hannover 2013",
+  "autor": "Thomas Wolf, www.foto-tw.de",
+  "lizenz": "CC BY-SA 3.0 de",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_Hannover_2013.jpg",
+  "alt": "Das Neue Rathaus in Hannover mit grüner Kuppel, davor der Teich im Maschpark.",
+  "fokus": "50% 40%",
+  "breite": 1600,
+  "hoehe": 1169,
+  "datei_klein": "rathaus-800.jpg"
+ },
+ "leineschloss": {
+  "datei": "leineschloss.jpg",
+  "titel": "2021-04-26 Leineschloss Hannover 03",
+  "autor": "Bärbel Miemietz",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:2021-04-26_Leineschloss_Hannover_03.JPG",
+  "alt": "Das Leineschloss an der Leine, Sitz des Niedersächsischen Landtags.",
+  "fokus": "40% 50%",
+  "breite": 1600,
+  "hoehe": 1067,
+  "datei_klein": "leineschloss-800.jpg"
+ },
+ "stadtblick": {
+  "datei": "stadtblick.jpg",
+  "titel": "Ausblick aus dem Aussichtsplattform im Neuen Rathaus Hannover",
+  "autor": "Ttabatadze",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Ausblick_aus_dem_Aussichtsplattform_im_Neuen_Rathaus_Hannover.JPG",
+  "alt": "Blick von der Rathauskuppel über Hannover mit Maschpark und Maschsee.",
+  "fokus": "50% 50%",
+  "breite": 1600,
+  "hoehe": 1200,
+  "datei_klein": "stadtblick-800.jpg"
+ },
+ "drachenboote": {
+  "datei": "drachenboote.jpg",
+  "titel": "2023-05-29 Drachenboote auf dem Maschsee 03",
+  "autor": "Bärbel Miemietz",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:2023-05-29_Drachenboote_auf_dem_Maschsee_03.jpg",
+  "alt": "Zwei Drachenboote mit Teams auf dem Maschsee, im Hintergrund Bäume am Ufer.",
+  "fokus": "55% 55%",
+  "breite": 1600,
+  "hoehe": 1067,
+  "datei_klein": "drachenboote-800.jpg"
+ },
+ "innenstadt": {
+  "datei": "innenstadt.jpg",
+  "titel": "Hannover, inner city, 14",
+  "autor": "Christo",
+  "lizenz": "CC0",
+  "lizenz_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Hannover,_inner_city,_14.jpg",
+  "alt": "Altstadthäuser in Hannovers Innenstadt, dahinter der Turm der Marktkirche.",
+  "fokus": "60% 40%",
+  "breite": 1600,
+  "hoehe": 1200,
+  "datei_klein": "innenstadt-800.jpg"
+ },
+ "rathaus-nacht": {
+  "datei": "rathaus-nacht.jpg",
+  "titel": "Neues Rathaus at night",
+  "autor": "Spreng Ben",
+  "lizenz": "CC BY 2.0",
+  "lizenz_url": "https://creativecommons.org/licenses/by/2.0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Neues_Rathaus_at_night.jpg",
+  "alt": "Das beleuchtete Neue Rathaus bei Nacht, gespiegelt im Wasser.",
+  "fokus": "50% 45%",
+  "breite": 1600,
+  "hoehe": 1128,
+  "datei_klein": "rathaus-nacht-800.jpg"
+ },
+ "steinhuder-meer": {
+  "datei": "steinhuder-meer.jpg",
+  "titel": "Mardorf-Hafen",
+  "autor": "Bücherwürmlein",
+  "lizenz": "Public domain",
+  "lizenz_url": "",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Mardorf-Hafen.JPG",
+  "alt": "Segelboote im Hafen von Mardorf am Steinhuder Meer unter grauem Himmel.",
+  "fokus": "50% 60%",
+  "breite": 1600,
+  "hoehe": 1200,
+  "datei_klein": "steinhuder-meer-800.jpg"
+ }
+}

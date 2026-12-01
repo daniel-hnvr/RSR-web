@@ -417,3 +417,100 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 .rsr-meta-nav li { margin: 0; }
 .rsr-meta-nav a[aria-current] { text-decoration: underline; }
 .nav-links { display: flex; gap: var(--space-4); margin-top: var(--space-6); }
+
+/* ---------- Fotos (Designsystem: randabfallend auf einer Formathälfte oder
+   vollflächig mit navy-Feld für den Text; nie Text direkt auf dem Bild) ---------- */
+.foto { margin: 0; position: relative; background: var(--himmel); overflow: hidden; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Hälfte: Seitenkopf und Hero. Mobil steht das Foto über dem Text. */
+.mit-foto { position: relative; }
+.mit-foto > .foto { aspect-ratio: 16 / 9; max-height: 320px; width: 100%; }
+@media (min-width: 900px) {
+  .mit-foto > .foto { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; max-height: none; aspect-ratio: auto; }
+  .mit-foto > .wrap > * { max-width: calc(54% - var(--space-12)); }
+  .mit-foto > .wrap > .brotkrumen { max-width: none; }
+}
+.hero.mit-foto { padding-top: 0; }
+.hero.mit-foto > .wrap { padding-top: var(--space-12); }
+@media (min-width: 900px) {
+  .hero.mit-foto { padding-top: 96px; }
+  .hero.mit-foto > .wrap { padding-top: 0; }
+  .hero.mit-foto h1 { font-size: clamp(56px, 7vw, 104px); }
+}
+.seitenkopf.mit-foto { padding-top: 0; }
+.seitenkopf.mit-foto > .wrap { padding-top: var(--space-6); }
+@media (min-width: 900px) {
+  .seitenkopf.mit-foto { padding-top: var(--space-12); min-height: 340px; }
+  .seitenkopf.mit-foto > .wrap { padding-top: 0; }
+}
+
+/* Vollflächig mit navy-Feld */
+.fotoband { position: relative; background: var(--navy-tief); }
+.fotoband > .foto { aspect-ratio: 21 / 9; min-height: 260px; width: 100%; }
+.fotoband__feld { background: var(--navy); color: var(--on-navy); padding: var(--space-8) var(--space-6); }
+.fotoband__feld h2 { color: var(--on-navy); }
+.fotoband__feld > :last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .fotoband > .foto { aspect-ratio: auto; height: 520px; }
+  .fotoband__wrap { position: absolute; inset: auto 0 var(--space-12) 0; }
+  .fotoband__feld { max-width: 520px; padding: var(--space-8); }
+}
+.fotonachweis { font-size: 12px; line-height: 16px; color: var(--grau); }
+
+/* ---------- Animationen ----------
+   Regeln: Der Ruhezustand ist immer der fertige Zustand. Bewegung läuft nur,
+   wenn rsr.js die Klasse .rsr-anim setzt – und das tut es nur bei
+   prefers-reduced-motion: no-preference. Ohne JS ist nichts versteckt.
+   Bewegt werden nur Deko-Elemente (Markierung, Balken, Störer, Zahlen, Fotos), nie Text-Inhalte. */
+@keyframes rsr-markierung { from { background-size: 0% 100%; color: var(--on-navy); } 60% { color: var(--on-navy); } to { background-size: 100% 100%; color: var(--on-gelb); } }
+@keyframes rsr-balken { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rsr-stempel { 0% { transform: scale(1.35) rotate(-16deg); opacity: 0; } 60% { transform: scale(.94) rotate(-7deg); opacity: 1; } to { transform: scale(1) rotate(-8deg); } }
+@keyframes rsr-einblenden { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rsr-aufklappen { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes rsr-foto { from { transform: scale(1.06); } to { transform: scale(1); } }
+
+/* Markierung wird wie mit dem Textmarker gezogen */
+.rsr-anim .hero h1 .markierung {
+  background: linear-gradient(var(--gelb), var(--gelb)) no-repeat 0 0 / 100% 100%;
+  animation: rsr-markierung .55s cubic-bezier(.2, .7, .2, 1) .35s both;
+}
+/* Kicker-Balken wächst von links */
+.kicker::before { transform-origin: left center; }
+.rsr-anim .ist-sichtbar .kicker::before { animation: rsr-balken .4s cubic-bezier(.2, .7, .2, 1) .1s both; }
+.rsr-anim [data-rsr-anim]:not(.ist-sichtbar) .kicker::before { transform: scaleX(0); }
+/* Störer „Folgt“ wird aufgestempelt */
+.rsr-anim .ist-sichtbar .stoerer { animation: rsr-stempel .45s cubic-bezier(.3, 1.3, .5, 1) .2s both; }
+.rsr-anim [data-rsr-anim]:not(.ist-sichtbar) .stoerer { opacity: 0; }
+/* Fotos setzen sich sanft */
+.rsr-anim .mit-foto > .foto img { animation: rsr-foto 1.4s cubic-bezier(.2, .7, .2, 1) both; }
+.rsr-anim .fotoband.ist-sichtbar > .foto img { animation: rsr-foto 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+/* Zahlen: Breite stabil halten, während gezählt wird */
+.zahl strong { font-variant-numeric: tabular-nums; }
+/* Kacheln und Buttons: ruhige Übergänge, kein Anheben */
+.kachel, .einstiege .kachel { transition: background-color .15s ease-out; }
+.einstiege .kachel h3 a::before { content: "→"; display: inline-block; width: 0; margin-right: 0; opacity: 0; overflow: hidden; vertical-align: top; transition: width .18s ease-out, opacity .18s ease-out, margin-right .18s ease-out; }
+.einstiege .kachel--link:hover h3 a::before, .einstiege .kachel--link:focus-within h3 a::before { width: .9em; margin-right: .2em; opacity: 1; }
+.btn { transition: background-color .12s ease-out, color .12s ease-out, box-shadow .12s ease-out, border-color .12s ease-out; }
+.rsr-nav a { transition: border-color .15s ease-out; }
+/* FAQ: Plus dreht sich zum Kreuz, Inhalt gleitet auf */
+.faq summary::after { content: "+"; transition: transform .2s ease-out; }
+.faq details[open] summary::after { content: "+"; transform: rotate(45deg); }
+.rsr-anim .faq details[open] > div { animation: rsr-aufklappen .22s ease-out; }
+/* Mobiles Menü */
+.rsr-anim .rsr-nav.ist-offen { animation: rsr-aufklappen .18s ease-out; }
+/* Formular-Hinweise */
+.rsr-anim .hinweis--fehler, .rsr-anim .hinweis--info[tabindex] { animation: rsr-einblenden .22s ease-out; }
+/* Wieder eingeblendete Schulen */
+.rsr-anim tr.ist-neu { animation: rsr-einblenden .2s ease-out; }
+
+/* Hero: nur EIN gelbes Element (die Markierung) – Hauptbutton daher weiß */
+.btn--weiss, .bg-navy .btn--weiss { background: var(--weiss); color: var(--navy); }
+.btn--weiss:hover, .bg-navy .btn--weiss:hover { background: var(--himmel); color: var(--navy-tief); }
+
+/* Bildnachweis direkt am Foto: kleines navy-Etikett, kein Text auf dem Bild selbst */
+.foto__nachweis { position: absolute; right: 0; bottom: 0; max-width: 100%; background: var(--navy-tief); color: var(--on-navy); font-size: 11px; line-height: 14px; padding: 3px 8px; }
+.bildnachweise { list-style: none; padding: 0; }
+.bildnachweise li { padding: var(--space-3) 0; border-bottom: 1px solid var(--linie); margin: 0; font-size: 14px; line-height: 20px; }
+.fotoband__feld .kicker { color: var(--on-navy); }
+@media (max-width: 899px) { .fotoband__wrap > .wrap { padding: 0; } }

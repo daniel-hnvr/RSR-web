@@ -48,6 +48,7 @@
         var ok = (!q || normal(z.getAttribute('data-suche')).indexOf(q) !== -1) &&
                  (!ort || z.getAttribute('data-ort') === ort) &&
                  (!form_ || z.getAttribute('data-schulform') === form_);
+        if (ok && z.hidden) { z.classList.toggle('ist-neu', false); void z.offsetWidth; z.classList.toggle('ist-neu', true); }
         z.hidden = !ok;
         if (ok) n++;
       });
@@ -201,6 +202,47 @@
     });
   }
 
-  function start() { initNav(); initSchulfilter(); initKarte(); initFormulare(); initCountdown(); }
+  /* ---------- Animationen (nur ohne „Bewegung reduzieren“) ---------- */
+  var BEWEGUNG = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) && 'IntersectionObserver' in window;
+
+  function initAnimationen() {
+    if (!BEWEGUNG) return;
+    document.documentElement.classList.add('rsr-anim');
+    var ziele = $$('.hero, .seitenkopf, .section, .folgt, .fotoband');
+    ziele.forEach(function (el) { el.setAttribute('data-rsr-anim', ''); });
+    var io = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('ist-sichtbar');
+        io.unobserve(e.target);
+        $$('.zahl strong', e.target).forEach(zaehlen);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+    ziele.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Zahlen zählen hoch; Screenreader hören nur den Endwert */
+  function zaehlen(el) {
+    var ziel = parseInt(el.textContent, 10);
+    if (!(ziel > 1) || el.hasAttribute('data-gezaehlt')) return;
+    el.setAttribute('data-gezaehlt', '');
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = String(ziel);
+    el.parentNode.insertBefore(sr, el);
+    el.setAttribute('aria-hidden', 'true');
+    el.style.minWidth = String(ziel).length + 'ch';
+    var dauer = 900, t0 = null;
+    function schritt(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dauer);
+      el.textContent = String(Math.round(ziel * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(schritt);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(schritt);
+  }
+
+  function start() { initAnimationen(); initNav(); initSchulfilter(); initKarte(); initFormulare(); initCountdown(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

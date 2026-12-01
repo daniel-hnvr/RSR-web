@@ -60,14 +60,14 @@ export const seiten = [
     slug: 'startseite', titel: 'Startseite', layout: 'voll', startseite: true,
     beschreibung: 'Der Regionsschülerrat Hannover vertritt die Schülerinnen und Schüler aller weiterführenden Schulen in der Region Hannover.',
     inhalt: `
-<section class="hero bg-navy" aria-labelledby="hero-titel">
-  [rsr_logo variante="weiss" klasse="wasserzeichen" alt=""]
+<section class="hero bg-navy mit-foto" aria-labelledby="hero-titel">
+  [rsr_foto name="rathaus" laden="eager"]
   <div class="wrap">
     <p class="kicker">Regionsschülerrat Hannover</p>
     <h1 id="hero-titel">Wir reden <span class="markierung">mit.</span></h1>
     <p class="lead">Wir vertreten die Schülerinnen und Schüler aller weiterführenden Schulen in der Region Hannover: gegenüber Region, Schulträgern und Landesschülerrat.</p>
     <div class="btn-reihe">
-      <a class="btn btn--gelb" href="/mitmachen/">So machst du mit</a>
+      <a class="btn btn--weiss" href="/mitmachen/">So machst du mit</a>
       <a class="btn btn--rahmen" href="/ueber-uns/">Was wir tun</a>
     </div>
   </div>
@@ -134,6 +134,18 @@ export const seiten = [
   </div>
 </section>
 
+<section class="fotoband" aria-labelledby="region-titel">
+  [rsr_foto name="steinhuder-meer"]
+  <div class="fotoband__wrap"><div class="wrap">
+    <div class="fotoband__feld bg-navy">
+      <p class="kicker">Region Hannover</p>
+      <h2 id="region-titel">Von Neustadt bis Springe</h2>
+      <p>21 Städte und Gemeinden gehören zur Region Hannover. Wir vertreten die Schülerinnen und Schüler überall dort, in der Landeshauptstadt genauso wie am Steinhuder Meer.</p>
+      <a class="btn btn--weiss" href="/schulen/">Zum Schulverzeichnis</a>
+    </div>
+  </div></div>
+</section>
+
 <section class="section bg-himmel" aria-labelledby="vorstand-titel">
   <div class="wrap">
     <p class="kicker">Ansprechpersonen</p>
@@ -146,7 +158,7 @@ export const seiten = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'ueber-uns', titel: 'Über uns', kicker: 'Wer wir sind', layout: 'standard',
+    slug: 'ueber-uns', titel: 'Über uns', kicker: 'Wer wir sind', foto: 'leineschloss', layout: 'standard',
     lead: 'Der Regionsschülerrat Hannover ist die gewählte Vertretung der Schülerinnen und Schüler aller weiterführenden Schulen in der Region Hannover.',
     inhalt: `
 <p class="hinweis hinweis--info">Beispieltext für den Prototyp. Vor der Veröffentlichung bitte die Rechtsgrundlagen mit dem aktuellen NSchG abgleichen.</p>
@@ -238,7 +250,7 @@ export const seiten = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'schulen', titel: 'Schulverzeichnis', kicker: 'Mitgliedsschulen', layout: 'breit',
+    slug: 'schulen', titel: 'Schulverzeichnis', kicker: 'Mitgliedsschulen', foto: 'stadtblick', layout: 'breit',
     lead: 'Alle weiterführenden Schulen in der Region Hannover sind Mitglied im RSR. Hier sehen Sie, welche Schulen für die laufende Wahlperiode schon Delegierte gemeldet haben.',
     inhalt: `
 [rsr_schulverzeichnis]
@@ -248,7 +260,7 @@ export const seiten = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'mitmachen', titel: 'Mitmachen', kicker: 'Dein Weg in den RSR', layout: 'standard',
+    slug: 'mitmachen', titel: 'Mitmachen', kicker: 'Dein Weg in den RSR', foto: 'drachenboote', layout: 'standard',
     lead: 'Du willst, dass sich an Schulen in der Region etwas ändert? Hier sind drei Wege, wie du beim RSR mitmachen kannst.',
     inhalt: `
 <h2>Drei Wege</h2>
@@ -323,7 +335,7 @@ export const seiten = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'presse', titel: 'Presse', kicker: 'Für Medien', layout: 'standard',
+    slug: 'presse', titel: 'Presse', kicker: 'Für Medien', foto: 'rathaus-nacht', layout: 'standard',
     lead: 'Pressemitteilungen und Ansprechpersonen für Medien, Politik und Verwaltung.',
     inhalt: `
 <div class="kachel" style="margin-bottom:32px">
@@ -339,7 +351,7 @@ ${folgt('W9', 'Pressekit mit Logo und Fotos', 3, 'Logo, Fotos zur freien Verwend
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'kontakt', titel: 'Kontakt', kicker: 'Schreiben Sie uns', layout: 'standard',
+    slug: 'kontakt', titel: 'Kontakt', kicker: 'Schreiben Sie uns', foto: 'innenstadt', layout: 'standard',
     lead: 'Fragen an den RSR? Schreiben Sie uns über das Formular oder per E-Mail.',
     inhalt: `
 <h2 class="sr-only">Kontaktwege</h2>
@@ -453,7 +465,10 @@ ${folgt('W8', 'More pages in English', 3, 'Core pages will be available in Engli
 <h2>Haftung für Links</h2>
 <p>Unsere Seiten enthalten Links zu Websites Dritter. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich.</p>
 <h2>Logo und Schrift</h2>
-<p>Logo: Regionsschülerrat Hannover. Schrift: Barlow von Jeremy Tribby, SIL Open Font License. Kartendaten: © OpenStreetMap-Mitwirkende.</p>`,
+<p>Logo: Regionsschülerrat Hannover. Schrift: Barlow von Jeremy Tribby, SIL Open Font License. Kartendaten: © OpenStreetMap-Mitwirkende.</p>
+<h2>Bildnachweise</h2>
+<p>Die Fotos stammen von Wikimedia Commons. Sie stehen unter freien Lizenzen; bei Creative-Commons-Lizenzen mit „BY“ nennen wir die Urheberinnen und Urheber.</p>
+[rsr_bildnachweise]`,
   },
   {
     slug: 'datenschutz', titel: 'Datenschutzerklärung', kicker: 'Rechtliches', layout: 'standard',
