@@ -56,7 +56,7 @@ function rsr_karte_svg( array $schulen, callable $passt ): string {
 				$naechster = min( $naechster, hypot( $q['x'] - $pt['x'], $q['y'] - $pt['y'] ) );
 			}
 		}
-		$r     = max( 6.5, min( 11, $naechster * 0.48 ) ); // wie KARTE_R_MIN / KARTE_R in build.mjs
+		$r     = max( 7.5, min( 11, $naechster * 0.55 ) ); // wie KARTE_R_MIN / KARTE_R in build.mjs
 		$s     = $pt['s'];
 		$titel = sprintf( '%s – %s, %s: %s', $s['name'], $s['schulform'], $s['ort'], $s['delegierte_gemeldet'] ? 'Delegierte gemeldet' : 'Delegierte noch nicht gemeldet' );
 		$suche = trim( implode( ' ', array_filter( array( $s['name'], $s['ort'], $s['ortsteil'], $s['schulform'] ) ) ) );

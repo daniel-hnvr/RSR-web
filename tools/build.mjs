@@ -59,7 +59,7 @@ const zuUrl = (slug) => slug === '@portal' ? '/rsr-portal' : slug === '@login' ?
    Inline-SVG aus shared/assets/karte/region-hannover.json (tools/karte-erzeugen.mjs).
    Spiegel: rsr_karte_svg() in rsr-sync/includes/shortcodes.php. */
 const KARTE_R = 11;      // Punktradius in SVG-Einheiten
-const KARTE_R_MIN = 6.5; // kleinster Radius, wenn Schulen dicht beieinander liegen
+const KARTE_R_MIN = 7.5; // kleinster Radius, wenn Schulen dicht beieinander liegen
 function karteSvg(liste) {
   const { lon0, lat0, skalaX, skalaY } = karte.projektion;
   const punkte = liste.filter((s) => s.lat && s.lng).map((s) => ({ s, x: (s.lng - lon0) * skalaX, y: (lat0 - s.lat) * skalaY }));
@@ -67,7 +67,7 @@ function karteSvg(liste) {
   const gemeldet = liste.filter((s) => s.delegierte_gemeldet).length;
   const marker = punkte.map((p) => {
     const naechster = Math.min(...punkte.filter((q) => q !== p).map((q) => Math.hypot(q.x - p.x, q.y - p.y)));
-    const r = Math.max(KARTE_R_MIN, Math.min(KARTE_R, naechster * 0.48));
+    const r = Math.max(KARTE_R_MIN, Math.min(KARTE_R, naechster * 0.55));
     const { s } = p;
     const titel = `${s.name} – ${s.schulform}, ${s.ort}: ${s.delegierte_gemeldet ? 'Delegierte gemeldet' : 'Delegierte noch nicht gemeldet'}`;
     return `<a href="#schule-${esc(s.rsr_id)}" class="karte__schule${s.delegierte_gemeldet ? ' ist-gemeldet' : ''}" data-rsr-karte-schule data-ort="${esc(s.ort)}" data-schulform="${esc(s.schulform)}" data-suche="${esc([s.name, s.ort, s.ortsteil, s.schulform].filter(Boolean).join(' '))}"><title>${esc(titel)}</title><circle cx="${zahl(p.x)}" cy="${zahl(p.y)}" r="${zahl(r)}"/></a>`;
