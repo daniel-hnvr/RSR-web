@@ -23,6 +23,13 @@ require_once __DIR__ . '/includes/shortcodes.php';
 require_once __DIR__ . '/includes/formulare.php';
 require_once __DIR__ . '/includes/admin.php';
 
+// Bereichs-Module (Shortcodes je Bereich)
+foreach ( array( 'termine', 'zugaenge', 'mitmachen', 'presse' ) as $rsr_modul ) {
+	if ( is_readable( __DIR__ . '/includes/module/' . $rsr_modul . '.php' ) ) {
+		require_once __DIR__ . '/includes/module/' . $rsr_modul . '.php';
+	}
+}
+
 register_activation_hook( __FILE__, 'rsr_aktivieren' );
 register_deactivation_hook( __FILE__, 'rsr_deaktivieren' );
 

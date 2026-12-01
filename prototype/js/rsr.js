@@ -227,3 +227,15 @@
   function start() { initAnimationen(); initBildrechte(); initNav(); initSchulfilter(); initFormulare(); initCountdown(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ===== Modul termine ===== */
+/* Skript des Bereichs „termine“ (wird an rsr.js angehängt). Eigene IIFE, nichts global. */
+
+/* ===== Modul zugaenge ===== */
+/* Skript des Bereichs „zugaenge“ (wird an rsr.js angehängt). Eigene IIFE, nichts global. */
+
+/* ===== Modul mitmachen ===== */
+/* Skript des Bereichs „mitmachen“ (wird an rsr.js angehängt). Eigene IIFE, nichts global. */
+
+/* ===== Modul presse ===== */
+/* Skript des Bereichs „presse“ (wird an rsr.js angehängt). Eigene IIFE, nichts global. */

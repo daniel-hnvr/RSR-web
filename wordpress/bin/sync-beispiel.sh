@@ -13,3 +13,9 @@ push() { # typ datei
 jq -c '.wahlperiode' seed/config.json | curl -fsS -u "$AUTH" -H 'Content-Type: application/json' -X PUT --data-binary @- "$API/wahlperiode"; echo
 push schule seed/sync/schulen.json
 push vorstand seed/sync/vorstand.json
+# Weitere Beispieldaten der Bereiche: seed/sync/sync-<typ>.json (z. B. sync-sitzung.json)
+for datei in seed/sync/sync-*.json; do
+  [ -e "$datei" ] || continue
+  typ="$(basename "$datei" .json)"; typ="${typ#sync-}"
+  push "$typ" "$datei"
+done

@@ -64,7 +64,7 @@ function rsr_typen(): array {
 			'einzeln'   => 'Sitzung',
 			'titel'     => 'titel',
 			'phase'     => 'C',
-			'felder'    => array( 'titel' => 'text', 'beginn' => 'datum', 'ende' => 'datum', 'ort' => 'text', 'tagesordnung' => 'text', 'oeffentlich' => 'bool' ),
+			'felder'    => array( 'titel' => 'text', 'art' => 'text', 'beginn' => 'datum', 'ende' => 'datum', 'ort' => 'text', 'adresse' => 'text', 'tagesordnung' => 'text', 'oeffentlich' => 'bool', 'protokoll_url' => 'url', 'protokoll_freigegeben' => 'bool' ),
 			'pflicht'   => array( 'titel', 'beginn' ),
 		),
 		'beschluss'   => array(
@@ -73,8 +73,40 @@ function rsr_typen(): array {
 			'einzeln'   => 'Beschluss',
 			'titel'     => 'titel',
 			'phase'     => 'C/F',
-			'felder'    => array( 'titel' => 'text', 'nummer' => 'text', 'datum' => 'datum', 'thema' => 'text', 'text' => 'text', 'pdf_url' => 'url', 'signiert' => 'bool' ),
+			'felder'    => array( 'titel' => 'text', 'nummer' => 'text', 'datum' => 'datum', 'thema' => 'text', 'text' => 'text', 'begruendung' => 'text', 'ergebnis' => 'text', 'sitzung_rsr_id' => 'text', 'pdf_url' => 'url', 'signiert' => 'bool' ),
 			'pflicht'   => array( 'titel', 'datum' ),
+		),
+		// Z2: Delegierte je Schule. Vorname nur mit Einwilligung.
+		'delegierter' => array(
+			'post_type'    => 'rsr_delegierter',
+			'label'        => 'Delegierte',
+			'einzeln'      => 'Delegiertenamt',
+			'titel'        => 'rolle',
+			'phase'        => 'A',
+			'felder'       => array( 'schule_rsr_id' => 'text', 'rolle' => 'text_person', 'reihenfolge' => 'zahl', 'wahlperiode' => 'text', 'amtszeit_von' => 'datum', 'amtszeit_bis' => 'datum', 'einwilligung_name' => 'bool' ),
+			'einwilligung' => array( 'anzeigename' => array( 'typ' => 'text_person', 'wenn' => 'einwilligung_name' ) ),
+			'pflicht'      => array( 'schule_rsr_id', 'rolle' ),
+		),
+		// Z6: Kandidaturen. Name nur mit Einwilligung, Stimmen nur nach Freigabe der Wahl.
+		'kandidatur'  => array(
+			'post_type'    => 'rsr_kandidatur',
+			'label'        => 'Kandidaturen',
+			'einzeln'      => 'Kandidatur',
+			'titel'        => 'amt',
+			'phase'        => 'D',
+			'felder'       => array( 'wahl_rsr_id' => 'text', 'amt' => 'text', 'schule' => 'text', 'reihenfolge' => 'zahl', 'stimmen' => 'zahl', 'gewaehlt' => 'bool', 'einwilligung_name' => 'bool' ),
+			'einwilligung' => array( 'anzeigename' => array( 'typ' => 'text_person', 'wenn' => 'einwilligung_name' ) ),
+			'pflicht'      => array( 'wahl_rsr_id', 'amt' ),
+		),
+		// Z10: Code-Abstimmungen. Ergebnis erst nach Abschluss.
+		'abstimmung'  => array(
+			'post_type' => 'rsr_abstimmung',
+			'label'     => 'Abstimmungen',
+			'einzeln'   => 'Abstimmung',
+			'titel'     => 'titel',
+			'phase'     => 'E',
+			'felder'    => array( 'titel' => 'text', 'frage' => 'text', 'gremium' => 'text', 'beginn' => 'datum', 'ende' => 'datum', 'status' => 'text', 'ja' => 'zahl', 'nein' => 'zahl', 'enthaltung' => 'zahl', 'beschluss_rsr_id' => 'text' ),
+			'pflicht'   => array( 'titel', 'status' ),
 		),
 		'wahl'        => array(
 			'post_type' => 'rsr_wahl',
@@ -82,7 +114,7 @@ function rsr_typen(): array {
 			'einzeln'   => 'Wahl',
 			'titel'     => 'titel',
 			'phase'     => 'D',
-			'felder'    => array( 'titel' => 'text', 'datum' => 'datum', 'frist' => 'datum', 'status' => 'text', 'ergebnis_freigegeben' => 'bool', 'ergebnis' => 'text' ),
+			'felder'    => array( 'titel' => 'text', 'gremium' => 'text', 'datum' => 'datum', 'frist' => 'datum', 'status' => 'text', 'beschreibung' => 'text', 'ergebnis_freigegeben' => 'bool', 'ergebnis' => 'text' ),
 			'pflicht'   => array( 'titel' ),
 		),
 	);

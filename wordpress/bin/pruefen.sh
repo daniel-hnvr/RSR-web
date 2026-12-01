@@ -57,6 +57,9 @@ echo "== Fotos und Bildrechte"
 pruefe "Startseite zeigt Bildrechte per ©-Knopf (keine alte Bildunterschrift)" 'S="$(curl -fsS "$WP_URL/")"; grep -q "class=\"bildrechte__knopf\"" <<<"$S" && ! grep -q "foto__nachweis" <<<"$S"'
 pruefe "Impressum listet die Bildnachweise aus der Mediathek" 'grep -q "Wikimedia Commons" <<<"$(curl -fsS "$WP_URL/impressum/")"'
 
+# Prüfungen der Bereiche (wordpress/bin/pruefen.d/*.sh, nutzen pruefe/gut/fehl von oben)
+for teil in bin/pruefen.d/*.sh; do [ -e "$teil" ] && . "$teil"; done
+
 echo "== Barrierefreiheit"
 PFADE=$(jq -r '.[].slug | if .=="startseite" then "/" else "/"+.+"/" end' seed/seiten.json)
 if node ../tools/axe-pruefen.cjs "$WP_URL" $PFADE /aktuelles/vollversammlung-dezember/; then gut "axe findet keine Fehler"; else fehl "axe findet Fehler"; fi

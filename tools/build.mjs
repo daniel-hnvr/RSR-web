@@ -13,7 +13,9 @@ import { seiten, navigation, metanavigation, fussnavigation } from '../shared/in
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SHARED = join(ROOT, 'shared');
-const OUT = join(ROOT, 'prototype');
+// RSR_OUT: anderer Ausgabeordner (z. B. für parallele Tests); dann werden Theme und Seed nicht angefasst.
+const OUT = process.env.RSR_OUT || join(ROOT, 'prototype');
+const NUR_PROTOTYP = !!process.env.RSR_OUT;
 const THEME = join(ROOT, 'wordpress/wp-content/themes/rsr-hannover');
 const SEED = join(ROOT, 'wordpress/seed');
 
@@ -232,6 +234,16 @@ ${sortiert.map((s) => `  <tr id="schule-${esc(s.rsr_id)}" data-rsr-schule data-o
 <script src="js/suche-prototyp.js"></script>`,
 };
 
+/* Bereichs-Module (tools/komponenten/*.mjs): export function komponenten(h) → {rsr_name: (attrs, inhalt) => html},
+   optional export function dateien(h) → {"datei.ics": "inhalt"} (werden in prototype/ geschrieben). */
+const HILFEN = { esc, datumLang, config, json, ICONS, fotoHtml, SHARED };
+const MODULE = [];
+for (const name of ['termine', 'zugaenge', 'mitmachen', 'presse']) {
+  const pfad = join(ROOT, 'tools/komponenten', name + '.mjs');
+  if (existsSync(pfad)) MODULE.push(await import(pfad));
+}
+for (const m of MODULE) if (m.komponenten) Object.assign(komponenten, m.komponenten(HILFEN));
+
 function shortcodes(html) {
   const attrs = (s) => Object.fromEntries([...s.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
   // umschließende Shortcodes zuerst
@@ -375,6 +387,22 @@ cpSync(join(ROOT, 'tools/theme-prototyp.js'), join(OUT, 'js/theme-prototyp.js'))
 mkdirSync(join(OUT, 'dokumente'), { recursive: true });
 cpSync(join(SHARED, 'dokumente'), join(OUT, 'dokumente'), { recursive: true });
 
+/* CSS/JS der Bereichs-Module an rsr.css / rsr.js anhängen (Prototyp und Theme gleich) */
+function zusammenfuehren(ziel) {
+  for (const [art, datei] of [['css', 'rsr.css'], ['js', 'rsr.js']]) {
+    const ordner = join(SHARED, art, 'module');
+    let text = readFileSync(join(SHARED, art, datei), 'utf8');
+    for (const name of ['termine', 'zugaenge', 'mitmachen', 'presse']) {
+      const p = join(ordner, `${name}.${art}`);
+      if (existsSync(p)) text += `\n/* ===== Modul ${name} ===== */\n` + readFileSync(p, 'utf8');
+    }
+    writeFileSync(join(ziel, art, datei), text);
+    rmSync(join(ziel, art, 'module'), { recursive: true, force: true });
+  }
+}
+zusammenfuehren(OUT);
+for (const m of MODULE) if (m.dateien) for (const [n, inhalt] of Object.entries(m.dateien(HILFEN))) writeFileSync(join(OUT, n), inhalt);
+
 const index = [];
 for (const s of seiten) {
   const datei = s.startseite ? 'index.html' : `${s.slug}.html`;
@@ -391,11 +419,13 @@ writeFileSync(join(OUT, 'suchindex.js'), `window.RSR_SUCHINDEX = ${JSON.stringif
 writeFileSync(join(OUT, 'rsr-portal.html'), `<!doctype html><html lang="de"><meta charset="utf-8"><title>Weiterleitung zum Selbstservice-Portal</title><meta http-equiv="refresh" content="0; url=${esc(config.portal_url)}"><p><a href="${esc(config.portal_url)}">Weiter zum Selbstservice-Portal</a></p></html>\n`);
 
 /* ---------- WordPress: Theme-Dateien und Seed ---------- */
+if (NUR_PROTOTYP) { console.log(`Prototyp in ${OUT} (Theme und Seed unverändert)`); process.exit(0); }
 if (existsSync(THEME)) {
   for (const d of ['css', 'js', 'assets']) {
     rmSync(join(THEME, 'shared', d), { recursive: true, force: true });
     cpSync(join(SHARED, d), join(THEME, 'shared', d), { recursive: true });
   }
+  zusammenfuehren(join(THEME, 'shared'));
   writeFileSync(join(THEME, 'navigation.json'), JSON.stringify({ navigation, metanavigation, fussnavigation }, null, 2));
 }
 const PLUGIN = join(ROOT, 'wordpress/wp-content/plugins/rsr-sync');

@@ -681,3 +681,15 @@ main > :last-child { padding-bottom: calc(var(--space-12) + 88px); }
 @keyframes rsr-skyline { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .rsr-anim .rsr-footer[data-rsr-anim]:not(.ist-sichtbar) .skyline svg { opacity: 0; transform: translateY(12px); }
 .rsr-anim .rsr-footer.ist-sichtbar .skyline svg { animation: rsr-skyline .8s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* ===== Modul termine ===== */
+/* Stile des Bereichs „termine“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */
+
+/* ===== Modul zugaenge ===== */
+/* Stile des Bereichs „zugaenge“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */
+
+/* ===== Modul mitmachen ===== */
+/* Stile des Bereichs „mitmachen“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */
+
+/* ===== Modul presse ===== */
+/* Stile des Bereichs „presse“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */

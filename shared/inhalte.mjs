@@ -10,6 +10,11 @@
  * Presse und Rechtliches „Sie“. Nie innerhalb einer Seite wechseln.
  */
 
+import * as termine from './inhalte/termine.mjs';
+import * as zugaenge from './inhalte/zugaenge.mjs';
+import * as mitmachen from './inhalte/mitmachen.mjs';
+import * as presse from './inhalte/presse.mjs';
+
 export const navigation = [
   { slug: 'ueber-uns', titel: 'Über uns' },
   { slug: 'vorstand', titel: 'Vorstand' },
@@ -54,7 +59,7 @@ export const fussnavigation = [
 const folgt = (feature, titel, stufe, text) =>
   `[rsr_folgt feature="${feature}" titel="${titel}" stufe="${stufe}"]${text}[/rsr_folgt]`;
 
-export const seiten = [
+const basisSeiten = [
   /* ------------------------------------------------------------------ */
   {
     slug: 'startseite', titel: 'Startseite', layout: 'voll', startseite: true,
@@ -514,4 +519,13 @@ ${folgt('W8', 'More pages in English', 3, 'Core pages will be available in Engli
 <h2>Schlichtungsverfahren</h2>
 <p>Erhalten Sie keine zufriedenstellende Antwort, können Sie sich an die Schlichtungsstelle nach dem Niedersächsischen Behindertengleichstellungsgesetz wenden. [Kontaktdaten der Schlichtungsstelle]</p>`,
   },
+];
+
+/* Bereichs-Module (shared/inhalte/*.mjs): Seiten mit gleichem slug ersetzen die
+   Platzhalter oben, neue slugs werden angehängt. */
+const modulSeiten = [termine, zugaenge, mitmachen, presse].flatMap((m) => m.seiten || []);
+const ersatz = new Map(modulSeiten.map((x) => [x.slug, x]));
+export const seiten = [
+  ...basisSeiten.map((x) => ersatz.get(x.slug) ?? x),
+  ...modulSeiten.filter((x) => !basisSeiten.some((b) => b.slug === x.slug)),
 ];

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { spawn } from 'node:child_process';
 
-const DIR = new URL('../prototype/', import.meta.url).pathname;
+const DIR = (process.env.RSR_OUT ? process.env.RSR_OUT.replace(/\/?$/, '/') : new URL('../prototype/', import.meta.url).pathname);
 const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.pdf': 'application/pdf' };
 const server = createServer((req, res) => {
   let p = join(DIR, decodeURIComponent(new URL(req.url, 'http://x').pathname));
