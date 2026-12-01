@@ -2,8 +2,9 @@
 
 Eigene, frei gezeichnete Silhouette (kein Foto nachgezeichnet, keine fremde Vorlage), nicht maßstäblich.
 Datei: `shared/assets/skyline-hannover.svg` (einfarbig `currentColor`, rein dekorativ, `aria-hidden`).
-Motive von links nach rechts: Expo-Dach · Neues Rathaus · Marktkirche · Aegidienkirche (Ruine) ·
-Anzeiger-Hochhaus · Telemax · Nord/LB · Große Fontäne Herrenhausen; dazwischen Dächer und Bäume.
+Motive von links nach rechts: Aegidienkirche (Ruine) · Marktkirche · Anzeiger-Hochhaus · Neues Rathaus (Mitte) ·
+Ernst-August-Denkmal · Nord/LB · Telemax (höchster Punkt) · HDI-Arena; dazwischen eine dichte, gestufte
+Stadtkante aus Blöcken und Hochhäusern. viewBox 0 0 1600 240 (Seitenverhältnis 20:3).
 
 ## 1. HTML
 
@@ -12,12 +13,9 @@ Als **erstes Kind** in `<footer class="rsr-footer">` einsetzen (inline, damit `c
 ```html
 <footer class="rsr-footer">
   <div class="skyline" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" fill="currentColor">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" fill="currentColor">
       <defs>
-        <g id="rsr-skyline-rand">
-          <path fill="currentColor" d="M0 160V132H36V118L56 104L76 118V128H120V112H168V126L186 114L204 126V136H246V120L262 108L278 120V130H330V116H380V132H420V122L440 110L460 122V128H520V106H548V118H600V130L620 116L640 130H700V120H760V134H800V160Z"/>
-          <path fill="currentColor" d="M86 160V132a14 14 0 0 1 28 0V160ZM284 160V128a16 16 0 0 1 32 0V160ZM478 160V130a13 13 0 0 1 26 0V160ZM666 160V128a15 15 0 0 1 30 0V160ZM768 160V132a12 12 0 0 1 24 0V160Z"/>
-        </g>
+        <path id="rsr-skyline-rand" fill="currentColor" d="M0 240V222H60V212H110V218H150V200H176V208H220V216H300V224H360V210H400V202H430V214H520V220H580V208H640V216H720V212H770V222H800V240Z"/>
       </defs>
       <use href="#rsr-skyline-rand" x="-2400"/>
       <use href="#rsr-skyline-rand" x="-1600"/>
@@ -25,58 +23,48 @@ Als **erstes Kind** in `<footer class="rsr-footer">` einsetzen (inline, damit `c
       <use href="#rsr-skyline-rand" x="1600"/>
       <use href="#rsr-skyline-rand" x="2400"/>
       <use href="#rsr-skyline-rand" x="3200"/>
-      <rect fill="currentColor" x="-2400" y="146" width="6400" height="15"/>
-      <path fill="currentColor" d="M20 112Q40 100 60 108Q80 100 100 112V116Q70 118 64 134V160H56V134Q50 118 20 116Z"/>
-      <path fill="currentColor" d="M104 112Q122 101 140 108Q158 101 176 112V116Q150 118 144 134V160H136V134Q130 118 104 116Z"/>
-      <path fill="currentColor" d="M0 160V136H14V128H20V160ZM178 160V134a13 13 0 0 1 26 0V160Z"/>
-      <path fill="currentColor" d="M212 160V112L222 104H548L558 112V160Z"/>
-      <path fill="currentColor" d="M216 160V98L226 90H256L266 98V160ZM504 160V98L514 90H544L554 98V160Z"/>
-      <path fill="currentColor" d="M235 92V78L241 64L247 78V92ZM523 92V78L529 64L535 78V92Z"/>
-      <path fill="currentColor" d="M338 160V98L385 84L432 98V160Z"/>
-      <path fill="currentColor" d="M361 160V72H409V160ZM354 74V67H416V74Z"/>
-      <path fill="currentColor" d="M357 68C357 50 367 41 379 36H391C403 41 413 50 413 68Z"/>
-      <path fill="currentColor" d="M379 38V25Q385 18 391 25V38ZM383.5 22L385 7L386.5 22Z"/>
-      <path fill="currentColor" d="M562 160V138a14 14 0 0 1 28 0V160ZM594 160V132L611 118L628 132V160Z"/>
-      <path fill="currentColor" d="M640 160V60H670V160Z"/>
-      <path fill="currentColor" d="M637 62L655 44L673 62Z"/>
-      <path fill="currentColor" d="M646 50L655 4L664 50Z"/>
-      <path fill="currentColor" d="M637 62V50H641V62ZM669 62V50H673V62Z"/>
-      <path fill="currentColor" d="M668 160V118L686 92H730L748 118V160Z"/>
-      <path fill="currentColor" d="M748 160V128H788V160Z"/>
-      <path fill="currentColor" d="M790 160V76H812V160ZM787 77V71H815V77Z"/>
-      <path fill="currentColor" d="M792 72Q800 62 800 52H802Q802 62 810 72ZM799 54V47Q801 44 803 47V54ZM800.4 48L801 36L801.6 48Z"/>
-      <path fill="currentColor" fill-rule="evenodd" d="M812 160V102L822 98L828 105L837 97L846 104L854 99L862 107L870 104V160ZM822 142V124a6 6 0 0 1 12 0V142ZM846 142V124a6 6 0 0 1 12 0V142Z"/>
-      <path fill="currentColor" d="M874 160V132a15 15 0 0 1 30 0V160Z"/>
-      <path fill="currentColor" d="M906 160V58H964V160ZM912 60V51H958V60ZM919 52V45H951V52Z"/>
-      <path fill="currentColor" d="M917 47A18 18 0 0 1 953 47Z"/>
-      <path fill="currentColor" d="M933.5 31V22H936.5V31Z"/>
-      <path fill="currentColor" d="M964 160V100H1000V160Z"/>
-      <path fill="currentColor" d="M1000 160V120L1016 108L1032 120V126H1060V114H1090V128L1104 118L1118 128V160Z"/>
-      <path fill="currentColor" d="M1112 160V136a12 12 0 0 1 24 0V160Z"/>
-      <path fill="currentColor" d="M1142 160L1146 44H1154L1158 160Z"/>
-      <path fill="currentColor" d="M1130 46H1170L1165 51H1135Z"/>
-      <path fill="currentColor" d="M1137 46V31Q1137 27 1141 27H1159Q1163 27 1163 31V46Z"/>
-      <path fill="currentColor" d="M1133 29H1167V25H1133Z"/>
-      <path fill="currentColor" d="M1146 26V14H1154V26ZM1149 15V0H1151V15Z"/>
-      <path fill="currentColor" d="M1162 160V134a14 14 0 0 1 28 0V160ZM1192 160V124H1250V160Z"/>
-      <path fill="currentColor" d="M1256 160V118H1306V160Z"/>
-      <path fill="currentColor" d="M1290 160V96H1350V160Z"/>
-      <path fill="currentColor" d="M1318 96V70H1374V96Z"/>
-      <path fill="currentColor" d="M1350 104V48H1392V104Z"/>
-      <path fill="currentColor" d="M1368 160V104H1422V160Z"/>
-      <path fill="currentColor" d="M1382 106V84H1428V106Z"/>
-      <path fill="currentColor" d="M1340 160V100H1380V160Z"/>
-      <path fill="currentColor" d="M1428 160V132a14 14 0 0 1 28 0V160ZM1452 160V136a12 12 0 0 1 24 0V160Z"/>
-      <path fill="currentColor" d="M1488 160L1497 124L1506 160ZM1550 160L1559 124L1568 160Z"/>
-      <path fill="currentColor" d="M1506 158Q1517 146 1525 145L1526.2 82C1520 78 1521 62 1528 48C1535 62 1536 78 1529.8 82L1531 145Q1539 146 1550 158Z"/>
-      <path fill="currentColor" d="M1476 160V142H1488V160ZM1568 160V140H1600V160Z"/>
+      <rect fill="currentColor" x="-2400" y="226" width="6400" height="15"/>
+      <path fill="currentColor" d="M0 240V222H22V208H48V194H80V182H106V192H134V200H600V240Z"/>
+      <path fill="currentColor" d="M240 240V154H274V240ZM390 240V122H398V116H432V122H440V240ZM548 240V150H570V136H596V240Z"/>
+      <path fill="currentColor" d="M1000 240V204H1300V240ZM1086 240V130H1094V122H1124V240ZM1480 240V188H1506V198H1532V206H1560V214H1600V240Z"/>
+      <path fill="currentColor" d="M140 240V100H166V240ZM137 101V95H169V101Z"/>
+      <path fill="currentColor" d="M142 96Q152 84 152 70H154Q154 84 164 96ZM150 72V62Q153 57 156 62V72ZM152.3 63L153 50L153.7 63Z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M166 240V158L176 154L182 162L192 151L202 159L212 152L222 160L230 155L238 162V240ZM174 196V174a6 6 0 0 1 12 0V196ZM196 196V172a6 6 0 0 1 12 0V196ZM218 196V176a6 6 0 0 1 12 0V196Z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M288 240V106H324V240ZM296 128V116a3 3 0 0 1 6 0V128ZM310 128V116a3 3 0 0 1 6 0V128Z"/>
+      <path fill="currentColor" d="M285 108L306 84L327 108ZM285 108V94L287.5 86L290 94V108ZM322 108V94L324.5 86L327 94V108Z"/>
+      <path fill="currentColor" d="M296 92L306 38L316 92Z"/>
+      <path fill="currentColor" d="M324 240V176L340 142H368L384 176V240Z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M456 240V116H508V240ZM467 190V126H469.5V190ZM481 190V126H483.5V190ZM494.5 190V126H497V190Z"/>
+      <path fill="currentColor" d="M462 118V109H502V118ZM468 110V103H496V110Z"/>
+      <path fill="currentColor" d="M465 105A17 17 0 0 1 499 105Z"/>
+      <path fill="currentColor" d="M480.5 90V80H483.5V90Z"/>
+      <path fill="currentColor" d="M508 240V160H540V240Z"/>
+      <path fill="currentColor" d="M600 240V176L610 164H990L1000 176V240Z"/>
+      <path fill="currentColor" d="M604 240V150L614 138H650L660 150V240ZM940 240V150L950 138H986L996 150V240Z"/>
+      <path fill="currentColor" d="M626 140V128Q632 118 638 128V140ZM631.3 122L632 108L632.7 122ZM962 140V128Q968 118 974 128V140ZM967.3 122L968 108L968.7 122Z"/>
+      <path fill="currentColor" d="M690 168V112H710V168ZM687 114V108H713V114ZM691 110L700 68L709 110ZM890 168V112H910V168ZM887 114V108H913V114ZM891 110L900 68L909 110Z"/>
+      <path fill="currentColor" d="M736 240V140L800 124L864 140V240Z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M768 142V100H832V142ZM776 130V114a4 4 0 0 1 8 0V130ZM796 130V114a4 4 0 0 1 8 0V130ZM816 130V114a4 4 0 0 1 8 0V130Z"/>
+      <path fill="currentColor" d="M762 102V95H838V102Z"/>
+      <path fill="currentColor" d="M765 97C765 76 776 68 787 63H813C824 68 835 76 835 97Z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M790 66V52Q800 44 810 52V66ZM794 63V55H797V63ZM803 63V55H806V63Z"/>
+      <path fill="currentColor" d="M797.5 49L800 22L802.5 49Z"/>
+      <path fill="currentColor" d="M1016 240V200H1074V240ZM1012 201V194H1078V201ZM1020 195V188H1070V195Z"/>
+    <g transform="matrix(1.3 0 0 1.3 -313.5 -56.4)">
+      <path fill="currentColor" d="M1029 188L1031 172L1027 165Q1023 170 1022 178Q1021 168 1027 162L1032 160H1050L1054 157L1058 149L1062 147L1067 153L1064 156L1059 155L1058 165L1062 169L1065 175L1062 177L1059 172H1055L1056 188H1052.5L1051 175H1037L1035.5 188Z"/>
+      <path fill="currentColor" d="M1038 161L1040 148Q1043 145 1046 148L1048 161ZM1043 168L1041 160H1046L1047 168ZM1040 141a3 3 0 0 1 6 0a3 3 0 0 1 -6 0ZM1038 140H1048L1043 137Z"/>
+      </g>
+      <path fill="currentColor" d="M1140 240V170H1180V240ZM1160 240V140H1210V240ZM1176 150V118H1222V150ZM1196 128V104H1238V128ZM1212 240V150H1252V240ZM1222 154V132H1256V154Z"/>
+      <path fill="currentColor" d="M1268 240L1271 84H1279L1282 240ZM1256 84H1294L1288 90H1262ZM1263 36V30H1287V36ZM1273.5 31V0H1276.5V31ZM1269 14H1281V16H1269ZM1270.5 6H1279.5V7.6H1270.5Z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M1267 84V34H1283V84ZM1269.5 40H1280.5V42.4H1269.5ZM1269.5 46H1280.5V48.4H1269.5ZM1269.5 52H1280.5V54.4H1269.5ZM1269.5 58H1280.5V60.4H1269.5ZM1269.5 64H1280.5V66.4H1269.5ZM1269.5 70H1280.5V72.4H1269.5ZM1269.5 76H1280.5V78.4H1269.5Z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M1300 240V194Q1390 186 1480 194V240ZM1294 180Q1390 154 1486 180L1480 194Q1390 186 1300 194ZM1303.8 182L1316.2 179.2L1310 192ZM1318 181L1324.4 190.8L1311.6 192ZM1319.8 178.5L1332.2 176.2L1326 190.8ZM1334 178.1L1340.4 189.9L1327.6 190.8ZM1335.8 175.6L1348.2 174L1342 189.9ZM1350 176L1356.4 189.3L1343.6 189.9ZM1351.8 173.6L1364.2 172.4L1358 189.3ZM1366 174.5L1372.4 188.9L1359.6 189.3ZM1367.8 172.2L1380.2 171.6L1374 188.9ZM1382 173.8L1388.4 188.8L1375.6 188.9ZM1383.8 171.6L1396.2 171.6L1390 188.8ZM1398 173.8L1404.4 188.9L1391.6 188.8ZM1399.8 171.6L1412.2 172.2L1406 188.9ZM1414 174.5L1420.4 189.3L1407.6 188.9ZM1415.8 172.4L1428.2 173.6L1422 189.3ZM1430 176L1436.4 189.9L1423.6 189.3ZM1431.8 174L1444.2 175.6L1438 189.9ZM1446 178.1L1452.4 190.8L1439.6 189.9ZM1447.8 176.2L1460.2 178.5L1454 190.8ZM1462 181L1468.4 192L1455.6 190.8ZM1463.8 179.2L1476.2 182L1470 192Z"/>
     </svg>
   </div>
   <div class="wrap">
     …
 ```
 
-Die SVG enthält `id="rsr-skyline-rand"` (eine niedrige Dachlandschaft, die links und rechts außerhalb der
+Die SVG enthält `id="rsr-skyline-rand"` (eine niedrige, gestufte Stadtkante, die links und rechts außerhalb der
 viewBox wiederholt wird). Pro Seite gibt es nur einen Footer, die ID bleibt also eindeutig.
 
 Fallback ohne Inline-SVG (nicht empfohlen – Farbe dann nicht per CSS steuerbar, keine Fortsetzung an den
@@ -89,7 +77,7 @@ Rändern): `<img src="assets/skyline-hannover.svg" alt="">` im `.skyline`-Contai
 .rsr-footer { overflow: visible; }   /* war: overflow: hidden – sonst wird die Skyline abgeschnitten */
 
 .skyline {
-  --skyline-h: 90px;
+  --skyline-h: 120px;
   position: absolute; left: 0; right: 0;
   bottom: calc(100% - 1px);          /* 1px Überlappung gegen Haarlinien beim Runden */
   height: var(--skyline-h);
@@ -100,23 +88,23 @@ Rändern): `<img src="assets/skyline-hannover.svg" alt="">` im `.skyline`-Contai
 .skyline svg {
   position: absolute; bottom: 0; left: 50%;
   translate: -50% 0;                 /* zentriert; transform bleibt frei für die Animation */
-  height: 100%; width: auto; aspect-ratio: 10 / 1;
-  overflow: visible;                 /* zeigt die Dachlandschaft links/rechts der viewBox */
+  height: 100%; width: auto; aspect-ratio: 20 / 3;
+  overflow: visible;                 /* zeigt die Stadtkante links/rechts der viewBox */
   display: block;
 }
-@media (max-width: 699px) { .skyline { --skyline-h: 56px; } }
+@media (max-width: 699px) { .skyline { --skyline-h: 72px; } }
 
 /* Platz für die Skyline im letzten Abschnitt vor dem Footer */
-main > :last-child { padding-bottom: calc(var(--space-12) + 56px); }
-@media (min-width: 700px) { main > :last-child { padding-bottom: calc(var(--space-12) + 90px); } }
-@media (min-width: 900px) { main > :last-child { padding-bottom: calc(var(--space-18) + 90px); } }
+main > :last-child { padding-bottom: calc(var(--space-12) + 72px); }
+@media (min-width: 700px) { main > :last-child { padding-bottom: calc(var(--space-12) + 120px); } }
+@media (min-width: 900px) { main > :last-child { padding-bottom: calc(var(--space-18) + 120px); } }
 ```
 
-Warum nicht einfach `width: 100%` + `preserveAspectRatio="xMidYMax slice"`: Bei 90px Höhe und breitem Fenster
+Warum nicht einfach `width: 100%` + `preserveAspectRatio="xMidYMax slice"`: Bei 120px Höhe und breitem Fenster
 würde `slice` die SVG auf volle Breite skalieren und oben die Türme (Telemax, Rathauskuppel) abschneiden.
-Stattdessen hat die SVG immer das Seitenverhältnis 10:1 (bei 90px = 900px breit, bei 56px = 560px), sitzt
-mittig, und die Dachlandschaft außerhalb der viewBox füllt die Ränder bis ca. 3600px Fensterbreite. Auf dem
-Handy (390px) wird seitlich beschnitten – sichtbar bleiben etwa Rathaus bis Telemax. Die Unterkante ist über
+Stattdessen hat die SVG immer das Seitenverhältnis 20:3 (bei 120px = 800px breit, bei 72px = 480px), sitzt
+mittig, und die Stadtkante außerhalb der viewBox füllt die Ränder bis ca. 3200px Fensterbreite. Auf dem
+Handy (390px) wird seitlich beschnitten – sichtbar bleiben etwa Aegidienkirche bis Telemax. Die Unterkante ist über
 die ganze Breite geschlossen (durchgehender Sockel), der Übergang zum Footer ist nahtlos.
 
 Abstand darüber: `.section` hat unten nur 48px (ab 900px: 72px) – weniger als die Skyline hoch ist. Ohne
