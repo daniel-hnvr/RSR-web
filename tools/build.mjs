@@ -22,6 +22,8 @@ const config = json('config.json');
 const schulen = json('data/beispiel/schulen.json');
 const vorstand = json('data/beispiel/vorstand.json');
 const fotos = json('assets/fotos/fotos.json');
+// Skyline inline (currentColor), ohne XML-Kommentar
+const SKYLINE = readFileSync(join(SHARED, 'assets/skyline-hannover.svg'), 'utf8').replace(/<\?xml[^>]*\?>/g, '').replace(/<!--[\s\S]*?-->/g, '').trim();
 const karte = json('assets/karte/region-hannover.json');
 const meldungen = json('data/beispiel/news.json').sort((a, b) => b.datum.localeCompare(a.datum));
 
@@ -289,6 +291,7 @@ ${fuss()}
 
 function fuss() {
   return `<footer class="rsr-footer">
+  <div class="skyline" aria-hidden="true">${SKYLINE}</div>
   <div class="wrap">
     <div class="rsr-footer__grid">
       <div>

@@ -8,6 +8,7 @@ $cfg = function_exists( 'rsr_config' ) ? rsr_config() : array();
 ?>
 </main>
 <footer class="rsr-footer">
+  <div class="skyline" aria-hidden="true"><?php echo rsr_skyline_svg(); // phpcs:ignore -- eigene, statische SVG-Datei des Themes ?></div>
   <div class="wrap">
     <div class="rsr-footer__grid">
       <div>

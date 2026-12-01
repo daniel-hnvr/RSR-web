@@ -648,3 +648,36 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 /* Kopfzeile: Logo schrumpft nie (Mindestgröße 80 px laut Designsystem) */
 .rsr-brand, .rsr-brand img { flex: none; }
 .theme-schalter .lang { display: none; }
+
+/* ---------- Skyline Hannover am Übergang zum Footer ---------- */
+/* Skyline sitzt auf der Oberkante des Footers und ragt in den Inhalt darüber */
+.rsr-footer { overflow: visible; }   /* war: overflow: hidden – sonst wird die Skyline abgeschnitten */
+
+.skyline {
+  --skyline-h: 150px;
+  position: absolute; left: 0; right: 0;
+  bottom: calc(100% - 1px);          /* 1px Überlappung gegen Haarlinien beim Runden */
+  height: var(--skyline-h);
+  overflow: hidden;                  /* die .skyline schneidet die Ränder ab, nicht der Footer */
+  color: var(--navy-tief);           /* = Footer-Hintergrund: die Skyline wird zur Oberkante */
+  pointer-events: none;
+}
+.skyline svg {
+  position: absolute; bottom: 0; left: 50%;
+  translate: -50% 0;                 /* zentriert; transform bleibt frei für die Animation */
+  height: 100%; width: auto; aspect-ratio: 16 / 3;
+  overflow: visible;                 /* zeigt die Stadtkante links/rechts der viewBox */
+  display: block;
+}
+@media (max-width: 699px) { .skyline { --skyline-h: 88px; } }
+
+/* Platz für die Skyline im letzten Abschnitt vor dem Footer.
+   Die Bildhöhe ist 150/88px, das untere Fünftel ist aber nur niedrige Stadtkante; wer weniger Luft will,
+   kann hier ca. 30px abziehen. */
+main > :last-child { padding-bottom: calc(var(--space-12) + 88px); }
+@media (min-width: 700px) { main > :last-child { padding-bottom: calc(var(--space-12) + 150px); } }
+@media (min-width: 900px) { main > :last-child { padding-bottom: calc(var(--space-18) + 150px); } }
+
+@keyframes rsr-skyline { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rsr-anim .rsr-footer[data-rsr-anim]:not(.ist-sichtbar) .skyline svg { opacity: 0; transform: translateY(12px); }
+.rsr-anim .rsr-footer.ist-sichtbar .skyline svg { animation: rsr-skyline .8s cubic-bezier(.2, .7, .2, 1) both; }

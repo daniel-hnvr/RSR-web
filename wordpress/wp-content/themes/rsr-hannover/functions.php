@@ -406,6 +406,17 @@ add_shortcode(
 	}
 );
 
+/** Skyline Hannover (shared/assets/skyline-hannover.svg) inline, damit currentColor greift. */
+function rsr_skyline_svg(): string {
+	$datei = get_theme_file_path( 'shared/assets/skyline-hannover.svg' );
+	if ( ! is_readable( $datei ) ) {
+		return '';
+	}
+	$svg = (string) file_get_contents( $datei );
+	$svg = preg_replace( array( '/<\?xml[^>]*\?>/', '/<!--.*?-->/s' ), '', $svg );
+	return trim( (string) $svg );
+}
+
 /* ---------- Navigation ---------- */
 function rsr_navigation_json(): array {
 	static $nav = null;

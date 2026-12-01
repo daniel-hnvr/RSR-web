@@ -146,7 +146,7 @@
   function initAnimationen() {
     if (!BEWEGUNG) return;
     document.documentElement.classList.add('rsr-anim');
-    var ziele = $$('.hero, .seitenkopf, .section, .folgt, .fotoband');
+    var ziele = $$('.hero, .seitenkopf, .section, .folgt, .fotoband, .rsr-footer');
     ziele.forEach(function (el) { el.setAttribute('data-rsr-anim', ''); });
     var io = new IntersectionObserver(function (eintraege) {
       eintraege.forEach(function (e) {
