@@ -58,11 +58,16 @@ Prototyp mit axe prüfen: `npm install && npm run test:prototyp`.
 ## Fotos und Animationen
 
 - **Fotos:** 7 Aufnahmen aus Hannover und der Region von Wikimedia Commons (`shared/assets/fotos/`,
-  je 1600 px und 800 px). Zwei sind gemeinfrei (CC0/Public Domain), die übrigen stehen unter
-  CC BY bzw. CC BY-SA: frei nutzbar, aber **mit Namensnennung**. Der Nachweis steht am Bild und
-  vollständig im Impressum (`[rsr_bildnachweise]`, Daten in `fotos.json`). Gemäß Designsystem nur
-  Orte, keine erkennbaren Personen, Foto randabfallend auf einer Formathälfte oder vollflächig
-  mit navy-Feld. Das Foto im Seitenkopf wählt die Redaktion in WordPress im Kasten „Seitenkopf“.
+  Daten in `fotos.json`). Hero: Haus der Region (CC BY-SA 4.0), vollflächig mit navy-Verlauf, Text
+  auf Navy. Bei Lizenzen mit Namensnennung zeigt ein **©-Knopf** am Foto die Bildrechte (Hover,
+  Tastatur oder Klick; Escape schließt). Gemeinfreie/CC0-Fotos bekommen keinen Knopf. Das Impressum
+  listet alle Bildnachweise automatisch.
+- **Fotos in WordPress pflegen:**
+  1. Mediathek → Bild hochladen → Titel und Alternativtext ausfüllen, darunter *Urheber\*in*,
+     *Lizenz*, *Lizenz-Link*, *Quelle* und bei Bedarf *Bildausschnitt* (z. B. „50% 40%“).
+  2. Seite bearbeiten → *Beitragsbild* wählen. Das ist das Foto im Seitenkopf; auf der Startseite
+     das Hero-Foto.
+  3. Aktualisieren – ©-Knopf und Impressum-Eintrag erscheinen von selbst.
 - **Animationen** (`shared/css/rsr.css`, Abschnitt „Animationen“, und `rsr.js`): Markierung wird
   wie mit dem Textmarker gezogen, Kicker-Balken wachsen, Kennzahlen zählen hoch, der Störer
   „Folgt“ wird aufgestempelt, Fotos setzen sich sanft, dazu ruhige Übergänge an Kacheln,
