@@ -417,3 +417,43 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); }
 .rsr-meta-nav li { margin: 0; }
 .rsr-meta-nav a[aria-current] { text-decoration: underline; }
 .nav-links { display: flex; gap: var(--space-4); margin-top: var(--space-6); }
+
+/* ---------- Fotos (Designsystem: randabfallend auf einer Formathälfte oder
+   vollflächig mit navy-Feld für den Text; nie Text direkt auf dem Bild) ---------- */
+.foto { margin: 0; position: relative; background: var(--himmel); overflow: hidden; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Hälfte: Seitenkopf und Hero. Mobil steht das Foto über dem Text. */
+.mit-foto { position: relative; }
+.mit-foto > .foto { aspect-ratio: 16 / 9; max-height: 320px; width: 100%; }
+@media (min-width: 900px) {
+  .mit-foto > .foto { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; max-height: none; aspect-ratio: auto; }
+  .mit-foto > .wrap > * { max-width: calc(54% - var(--space-12)); }
+  .mit-foto > .wrap > .brotkrumen { max-width: none; }
+}
+.hero.mit-foto { padding-top: 0; }
+.hero.mit-foto > .wrap { padding-top: var(--space-12); }
+@media (min-width: 900px) {
+  .hero.mit-foto { padding-top: 96px; }
+  .hero.mit-foto > .wrap { padding-top: 0; }
+  .hero.mit-foto h1 { font-size: clamp(56px, 7vw, 104px); }
+}
+.seitenkopf.mit-foto { padding-top: 0; }
+.seitenkopf.mit-foto > .wrap { padding-top: var(--space-6); }
+@media (min-width: 900px) {
+  .seitenkopf.mit-foto { padding-top: var(--space-12); min-height: 340px; }
+  .seitenkopf.mit-foto > .wrap { padding-top: 0; }
+}
+
+/* Vollflächig mit navy-Feld */
+.fotoband { position: relative; background: var(--navy-tief); }
+.fotoband > .foto { aspect-ratio: 21 / 9; min-height: 260px; width: 100%; }
+.fotoband__feld { background: var(--navy); color: var(--on-navy); padding: var(--space-8) var(--space-6); }
+.fotoband__feld h2 { color: var(--on-navy); }
+.fotoband__feld > :last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .fotoband > .foto { aspect-ratio: auto; height: 520px; }
+  .fotoband__wrap { position: absolute; inset: auto 0 var(--space-12) 0; }
+  .fotoband__feld { max-width: 520px; padding: var(--space-8); }
+}
+.fotonachweis { font-size: 12px; line-height: 16px; color: var(--grau); }
