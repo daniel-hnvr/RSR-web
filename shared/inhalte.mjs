@@ -259,7 +259,7 @@ const basisSeiten = [
     inhalt: `
 [rsr_schulverzeichnis]
 <p class="klein" style="margin-top:24px">Die Angaben kommen automatisch aus dem RSR-System und werden bei jeder Änderung aktualisiert. Fehlt Ihre Schule oder stimmt etwas nicht? Schreiben Sie an [rsr_mail art="schulen"].</p>
-<p style="margin-top:24px"><a href="/wer-vertritt-meine-schule/">Wer vertritt meine Schule?</a> (folgt mit Ausbaustufe 2)</p>`,
+<p style="margin-top:24px"><a href="/wer-vertritt-meine-schule/">Wer vertritt meine Schule?</a> Hier sehen Sie die Delegierten jeder Schule.</p>`,
   },
 
   /* ------------------------------------------------------------------ */

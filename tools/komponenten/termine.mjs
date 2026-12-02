@@ -235,7 +235,7 @@ ${kand.length ? `${[...nachAmt(kand)].map(([amt, ks]) => `<h4>${esc(amt)}</h4>\n
       const tabellen = [...nachAmt(sortKand(w))].map(([amt, ks]) => {
         const summe = ks.reduce((n, k) => n + (Number(k.stimmen) || 0), 0);
         const reihen = [...ks].sort((a, b) => (Number(b.stimmen) || 0) - (Number(a.stimmen) || 0));
-        return `<div class="tabelle-scroll"><table class="ergebnis-tabelle">
+        return `<div class="tabelle-scroll" tabindex="0" role="region" aria-label="${esc(`Ergebnis ${w.titel}: ${amt}`)}"><table class="ergebnis-tabelle">
   <caption>${esc(amt)}</caption>
   <thead><tr><th scope="col">Kandidatur</th><th scope="col">Stimmen</th><th scope="col">Anteil</th><th scope="col">Ergebnis</th></tr></thead>
   <tbody>
@@ -262,7 +262,7 @@ ${fertig.length ? fertig.map(teilFertig).join('\n') : '<p>Noch keine Ergebnisse.
   <p class="meta">${teile(a.ende || a.beginn) ? `<time datetime="${esc(datetimeAttr(a.ende || a.beginn))}">${esc(datumTag(a.ende || a.beginn))}</time>` : ''}${a.gremium ? ` · ${esc(a.gremium)}` : ''}</p>
   <h3>${esc(a.titel)}</h3>
   ${a.frage ? `<p>${esc(a.frage)}</p>` : ''}
-  <div class="tabelle-scroll"><table class="ergebnis-tabelle">
+  <div class="tabelle-scroll" tabindex="0" role="region" aria-label="${esc(`Ergebnis: ${a.titel}`)}"><table class="ergebnis-tabelle">
     <caption class="sr-only">Ergebnis: ${esc(a.titel)}</caption>
     <thead><tr><th scope="col">Antwort</th><th scope="col">Stimmen</th><th scope="col">Anteil</th></tr></thead>
     <tbody>${z.map(([t, v]) => `<tr><th scope="row">${t}</th><td>${v}</td><td class="ergebnis-tabelle__anteil">${balken(anteil(v, summe))}</td></tr>`).join('')}</tbody>

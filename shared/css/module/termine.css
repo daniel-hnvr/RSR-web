@@ -66,7 +66,11 @@
 .ist-gewaehlt th, .ist-gewaehlt td:last-child { font-weight: 700; color: var(--ueberschrift); }
 @media (max-width: 599px) {
   .ergebnis-tabelle th, .ergebnis-tabelle td { padding: var(--space-2); }
-  .ergebnis-tabelle__anteil { min-width: 120px; }
+  .ergebnis-tabelle { font-size: 14px; }
+  .ergebnis-tabelle__anteil { min-width: 0; white-space: normal; }
+  .ergebnis-tabelle thead th { letter-spacing: .02em; }
+  .balken { display: block; width: 100%; min-width: 48px; margin: 4px 0 2px; }
+  .balken__zahl { min-width: 0; text-align: left; }
 }
 
 /* ---------- Z10 Abstimmungen ---------- */

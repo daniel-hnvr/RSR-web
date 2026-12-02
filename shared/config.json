@@ -12,9 +12,24 @@
     "datenschutz": "datenschutz@regionsschuelerrat.de",
     "schulen": "schulen@regionsschuelerrat.de"
   },
-  "anschrift": ["Regionsschülerrat Hannover", "c/o Region Hannover", "Hildesheimer Straße 20", "30169 Hannover"],
-  "social": [
-    { "name": "Instagram", "url": "https://www.instagram.com/[instagram-handle]/", "icon": "instagram" }
+  "anschrift": [
+    "Regionsschülerrat Hannover",
+    "c/o Region Hannover",
+    "Hildesheimer Straße 20",
+    "30169 Hannover"
   ],
-  "wahlperiode": { "id": "wp-2026", "bezeichnung": "2026/2027", "von": "2026-08-01", "bis": "2027-07-31" }
+  "social": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/[instagram-handle]/",
+      "icon": "instagram"
+    }
+  ],
+  "wahlperiode": {
+    "id": "wp-2026",
+    "bezeichnung": "2026/2027",
+    "von": "2026-08-01",
+    "bis": "2027-07-31",
+    "meldefrist": "2027-01-15T23:59:00+01:00"
+  }
 }

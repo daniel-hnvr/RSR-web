@@ -16,19 +16,27 @@ require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 
-// Geschäftsordnung als PDF in die Mediathek
-$go_url = '';
-$go     = get_posts( array( 'post_type' => 'attachment', 'name' => 'geschaeftsordnung', 'posts_per_page' => 1 ) );
-if ( $go ) {
-	$go_url = wp_get_attachment_url( $go[0]->ID );
-} else {
-	$tmp = wp_tempnam( 'geschaeftsordnung.pdf' );
-	copy( '/seed/dokumente/geschaeftsordnung.pdf', $tmp );
-	$id = media_handle_sideload( array( 'name' => 'geschaeftsordnung.pdf', 'tmp_name' => $tmp ), 0, 'Geschäftsordnung des Regionsschülerrats Hannover' );
-	if ( ! is_wp_error( $id ) ) {
-		wp_update_post( array( 'ID' => $id, 'post_name' => 'geschaeftsordnung' ) );
-		$go_url = wp_get_attachment_url( $id );
+// Alle Dokumente aus seed/dokumente (PDF) einmalig in die Mediathek;
+// Links /dokumente/<datei>.pdf in den Seiten zeigen danach auf die Mediathek.
+$dokument_urls = array();
+foreach ( glob( '/seed/dokumente/*.pdf' ) as $pfad ) {
+	$datei = basename( $pfad );
+	$slug  = sanitize_title( pathinfo( $datei, PATHINFO_FILENAME ) );
+	$da    = get_posts( array( 'post_type' => 'attachment', 'name' => $slug, 'posts_per_page' => 1 ) );
+	if ( $da ) {
+		$dokument_urls[ '/dokumente/' . $datei ] = wp_get_attachment_url( $da[0]->ID );
+		continue;
 	}
+	$tmp = wp_tempnam( $datei );
+	copy( $pfad, $tmp );
+	$titel = 'geschaeftsordnung.pdf' === $datei ? 'Geschäftsordnung des Regionsschülerrats Hannover' : ucfirst( str_replace( '-', ' ', pathinfo( $datei, PATHINFO_FILENAME ) ) );
+	$id    = media_handle_sideload( array( 'name' => $datei, 'tmp_name' => $tmp ), 0, $titel );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::warning( 'Dokument ' . $datei . ': ' . $id->get_error_message() );
+		continue;
+	}
+	wp_update_post( array( 'ID' => $id, 'post_name' => $slug ) );
+	$dokument_urls[ '/dokumente/' . $datei ] = wp_get_attachment_url( $id );
 }
 
 // Fotos aus dem Theme (fotos.json) einmalig in die Mediathek, mit Titel,
@@ -65,7 +73,7 @@ foreach ( rsr_fotos() as $schluessel => $f ) {
 }
 
 foreach ( $seiten as $s ) {
-	$inhalt = $go_url ? str_replace( '/dokumente/geschaeftsordnung.pdf', $go_url, $s['inhalt'] ) : $s['inhalt'];
+	$inhalt = strtr( $s['inhalt'], $dokument_urls );
 	$seite  = get_page_by_path( $s['slug'] );
 	$daten  = array(
 		'post_type'    => 'page',
