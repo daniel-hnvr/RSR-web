@@ -93,7 +93,9 @@
           if (leer || falsch) {
             var label = form.querySelector('label[for="' + el.id + '"]');
             var name = label ? label.textContent.replace('*', '').replace('(Pflichtfeld)', '').trim() : el.name;
-            var text = falsch ? 'Bitte eine gültige E-Mail-Adresse eingeben.' : 'Bitte ausfüllen: ' + name + '.';
+            var text = falsch ? 'Bitte eine gültige E-Mail-Adresse eingeben.'
+              : el.type === 'checkbox' ? 'Bitte ankreuzen, um fortzufahren.'
+              : 'Bitte ausfüllen: ' + name.replace(/[.:]+$/, '') + '.';
             el.setAttribute('aria-invalid', 'true');
             var p = document.createElement('p');
             p.className = 'fehlertext'; p.id = el.id + '-fehler'; p.setAttribute('data-fehler', '');

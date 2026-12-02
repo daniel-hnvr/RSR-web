@@ -28,6 +28,7 @@ wp option update users_can_register 0
 wp option update blogdescription "Wir reden mit."
 wp rewrite structure '/aktuelles/%postname%/' --quiet
 wp eval-file /seed/inhalte-anlegen.php
+wp rsr veranstaltungen-beispiel /seed/sync/mitmachen-veranstaltungen.json || echo "Hinweis: Beispiel-Veranstaltungen nicht angelegt."
 wp rewrite flush --quiet
 
 # Sync-Benutzer: nur Rolle rsr_sync, neues Application Password bei jedem Lauf

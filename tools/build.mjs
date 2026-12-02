@@ -432,9 +432,9 @@ const PLUGIN = join(ROOT, 'wordpress/wp-content/plugins/rsr-sync');
 if (existsSync(PLUGIN)) cpSync(join(SHARED, 'config.json'), join(PLUGIN, 'config.json'));
 mkdirSync(SEED, { recursive: true });
 const wpBlock = (html) => `<!-- wp:html -->\n${html.trim()}\n<!-- /wp:html -->`;
-writeFileSync(join(SEED, 'seiten.json'), JSON.stringify(seiten.map((s) => ({
+writeFileSync(join(SEED, 'seiten.json'), JSON.stringify(seiten.filter((s) => !s.nur_prototyp && !s.nurPrototyp).map((s) => ({
   slug: s.slug, titel: s.titel, kicker: s.kicker || '', lead: s.lead || '', layout: s.layout,
-  klasse: s.klasse || '', lang: s.lang || 'de', foto: s.foto || '', startseite: !!s.startseite, inhalt: wpBlock(s.inhalt),
+  klasse: s.klasse || '', lang: s.lang || 'de', foto: s.foto || '', brotkrumen: s.brotkrumen || [], startseite: !!s.startseite, inhalt: wpBlock(s.inhalt),
 })), null, 2));
 writeFileSync(join(SEED, 'meldungen.json'), JSON.stringify(meldungen, null, 2));
 writeFileSync(join(SEED, 'navigation.json'), JSON.stringify({ navigation, metanavigation, fussnavigation }, null, 2));

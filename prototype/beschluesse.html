@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beschlussarchiv – Regionsschülerrat Hannover</title>
-<meta name="description" content="Öffentliche Beschlüsse und Protokolle des RSR, durchsuchbar nach Jahr und Thema.">
+<meta name="description" content="Öffentliche Beschlüsse des Regionsschülerrats Hannover, durchsuchbar nach Stichwort, Jahr und Thema.">
 <link rel="icon" href="assets/logo/rsr-logo-navy.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/rsr.css">
 <script src="js/theme-prototyp.js"></script>
@@ -40,16 +40,62 @@
   <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><span aria-current="page">Beschlussarchiv</span></li></ol></nav>
   <p class="kicker">Beschlüsse und Protokolle</p>
   <h1>Beschlussarchiv</h1>
-  <p class="lead">Öffentliche Beschlüsse und Protokolle des RSR, durchsuchbar nach Jahr und Thema.</p>
+  <p class="lead">Öffentliche Beschlüsse des Regionsschülerrats Hannover, durchsuchbar nach Stichwort, Jahr und Thema.</p>
 </div></div>
 <div class="section"><div class="wrap">
-<div class="prose"><div class="folgt">
-  <div class="folgt__kopf">
-    <div><span class="label">Ausbaustufe 3 · Z5</span><h2>Beschlussarchiv</h2></div>
-    <span class="stoerer" aria-hidden="true">Folgt</span>
-  </div>
-  <p>Beschlüsse und freigegebene Protokolle kommen automatisch aus dem RSR-System, auf Wunsch mit signiertem PDF.</p>
-</div></div>
+<div class="prose">
+<p>Hier finden Sie alle öffentlichen Beschlüsse der Vollversammlung des RSR mit Wortlaut, Begründung und Abstimmungsergebnis. Viele Beschlüsse stehen zusätzlich als elektronisch signiertes PDF bereit. Protokolle der Sitzungen finden Sie im <a href="sitzungen.html">Sitzungskalender</a>.</p>
+<form class="filter termine-filter" data-rsr-beschlussfilter method="get" role="search" aria-label="Beschlüsse durchsuchen">
+  <div class="feld"><label for="bf-q">Stichwort</label><input type="search" id="bf-q" name="q" autocomplete="off" value=""></div>
+  <div class="feld"><label for="bf-jahr">Jahr</label><select id="bf-jahr" name="jahr"><option value="">Alle Jahre</option><option>2026</option><option>2025</option></select></div>
+  <div class="feld"><label for="bf-thema">Thema</label><select id="bf-thema" name="thema"><option value="">Alle Themen</option><option>Digitalisierung</option><option>Interne Organisation</option><option>Klima</option><option>Mobilität</option><option>Schulgebäude</option><option>Schulleben</option></select></div>
+  <div class="btn-reihe"><button class="btn" type="submit">Suchen</button><a class="btn btn--rahmen" href="beschluesse.html">Zurücksetzen</a></div>
+</form>
+<h2 class="sr-only">Beschlüsse</h2>
+<p class="ergebnis-info" data-rsr-beschluss-ergebnis aria-live="polite">8 Beschlüsse gefunden</p>
+<ul class="liste beschluesse">
+<li data-rsr-beschluss data-jahr="2026" data-thema="Mobilität" data-suche="Busverbindungen nach der 8. Stunde 2026/07 Mobilität Der Regionsschülerrat Hannover fordert die Region Hannover und die Verkehrsbetriebe auf, an allen weiterführenden Schulen der Region nach Ende der 8. Stunde mindestens eine Busverbindung in jede Richtung anzubieten.
+Der Vorstand wird beauftragt, die Forderung bis zur Beratung des Nahverkehrsplans in die Ausschüsse der Region einzubringen. Viele Schülerinnen und Schüler haben nachmittags Unterricht oder AGs. Fährt danach kein Bus, müssen sie lange warten oder abgeholt werden. Das benachteiligt vor allem Schulen im Umland.">
+  <p class="meta">Nr. 2026/07 · <time datetime="2026-11-27">27. November 2026</time> · <span class="tag">Mobilität</span></p>
+  <h3><a href="beschluss-b-2026-07.html">Busverbindungen nach der 8. Stunde</a></h3>
+  <p class="beschluss__ergebnis">Angenommen: 38 Ja, 4 Nein, 3 Enthaltungen</p>
+</li>
+<li data-rsr-beschluss data-jahr="2026" data-thema="Schulgebäude" data-suche="Trinkwasserspender in allen Schulen 2026/06 Schulgebäude Der Regionsschülerrat Hannover setzt sich dafür ein, dass jede Schule in Trägerschaft der Region mindestens einen frei zugänglichen Trinkwasserspender erhält. Ausreichend zu trinken verbessert Konzentration und Gesundheit. Leitungswasser ist günstig und vermeidet Plastikmüll.">
+  <p class="meta">Nr. 2026/06 · <time datetime="2026-11-27">27. November 2026</time> · <span class="tag">Schulgebäude</span></p>
+  <h3><a href="beschluss-b-2026-06.html">Trinkwasserspender in allen Schulen</a></h3>
+  <p class="beschluss__ergebnis">Angenommen: 41 Ja, 0 Nein, 2 Enthaltungen</p>
+</li>
+<li data-rsr-beschluss data-jahr="2026" data-thema="Interne Organisation" data-suche="Haushalt 2027 des Regionsschülerrats 2026/05 Interne Organisation Die Vollversammlung beschließt den Haushaltsplan 2027 in der vom Vorstand vorgelegten Fassung. Der Haushaltsplan regelt die Mittel für Sitzungen, Seminare, Fahrtkosten und Öffentlichkeitsarbeit.">
+  <p class="meta">Nr. 2026/05 · <time datetime="2026-09-25">25. September 2026</time> · <span class="tag">Interne Organisation</span></p>
+  <h3><a href="beschluss-b-2026-05.html">Haushalt 2027 des Regionsschülerrats</a></h3>
+  <p class="beschluss__ergebnis">Angenommen: 35 Ja, 1 Nein, 4 Enthaltungen</p>
+</li>
+<li data-rsr-beschluss data-jahr="2026" data-thema="Schulleben" data-suche="Gemeinsame Abiturfeier aller Schulen der Region 2026/04 Schulleben Der Antrag, eine gemeinsame Abiturfeier aller Schulen der Region zu organisieren, wird abgelehnt. Die Mehrheit sah die Organisation bei den Schulen selbst besser aufgehoben. Der Aufwand für den RSR wäre zu groß.">
+  <p class="meta">Nr. 2026/04 · <time datetime="2026-09-25">25. September 2026</time> · <span class="tag">Schulleben</span></p>
+  <h3><a href="beschluss-b-2026-04.html">Gemeinsame Abiturfeier aller Schulen der Region</a></h3>
+  <p class="beschluss__ergebnis">Abgelehnt: 12 Ja, 27 Nein, 6 Enthaltungen</p>
+</li>
+<li data-rsr-beschluss data-jahr="2026" data-thema="Digitalisierung" data-suche="WLAN in allen Klassenräumen bis 2028 2026/03 Digitalisierung Der Regionsschülerrat Hannover fordert, dass bis Ende 2028 alle Klassenräume an Schulen in der Region Hannover über leistungsfähiges WLAN verfügen. Digitale Unterrichtsmaterialien und Leihgeräte nützen nur, wenn das Netz in jedem Raum zuverlässig funktioniert.">
+  <p class="meta">Nr. 2026/03 · <time datetime="2026-06-03">3. Juni 2026</time> · <span class="tag">Digitalisierung</span></p>
+  <h3><a href="beschluss-b-2026-03.html">WLAN in allen Klassenräumen bis 2028</a></h3>
+  <p class="beschluss__ergebnis">Angenommen: 44 Ja, 0 Nein, 1 Enthaltung</p>
+</li>
+<li data-rsr-beschluss data-jahr="2026" data-thema="Digitalisierung" data-suche="Leihgeräte für alle Schülerinnen und Schüler 2026/01 Digitalisierung Der Regionsschülerrat Hannover fordert, dass jede Schule allen Schülerinnen und Schülern ohne eigenes Gerät ein Leihgerät zur Verfügung stellt. Hausaufgaben und Lernplattformen setzen ein Gerät voraus. Ohne Leihgeräte hängt der Lernerfolg vom Geldbeutel der Eltern ab.">
+  <p class="meta">Nr. 2026/01 · <time datetime="2026-03-12">12. März 2026</time> · <span class="tag">Digitalisierung</span></p>
+  <h3><a href="beschluss-b-2026-01.html">Leihgeräte für alle Schülerinnen und Schüler</a></h3>
+  <p class="beschluss__ergebnis">Angenommen: 39 Ja, 2 Nein, 3 Enthaltungen</p>
+</li>
+<li data-rsr-beschluss data-jahr="2025" data-thema="Klima" data-suche="Klimaschutz-Schulgipfel jährlich 2025/11 Klima Der Regionsschülerrat Hannover richtet ab 2026 einmal im Jahr einen Klimaschutz-Schulgipfel mit Schülerinnen und Schülern, Schulträgern und der Region aus. Viele Schulen haben eigene Klimaprojekte. Ein jährlicher Gipfel macht gute Beispiele bekannt und bringt Forderungen an die richtigen Stellen.">
+  <p class="meta">Nr. 2025/11 · <time datetime="2025-11-20">20. November 2025</time> · <span class="tag">Klima</span></p>
+  <h3><a href="beschluss-b-2025-11.html">Klimaschutz-Schulgipfel jährlich</a></h3>
+  <p class="beschluss__ergebnis">Angenommen: 40 Ja, 3 Nein, 2 Enthaltungen</p>
+</li>
+<li data-rsr-beschluss data-jahr="2025" data-thema="Mobilität" data-suche="Kostenfreies Schülerticket für alle Jahrgänge 2025/08 Mobilität Der Regionsschülerrat Hannover fordert ein kostenfreies Schülerticket für alle Schülerinnen und Schüler, auch in der Oberstufe und an berufsbildenden Schulen. Bisher zahlen ältere Schülerinnen und Schüler oft selbst. Der Schulweg darf keine Frage des Geldes sein.">
+  <p class="meta">Nr. 2025/08 · <time datetime="2025-09-18">18. September 2025</time> · <span class="tag">Mobilität</span></p>
+  <h3><a href="beschluss-b-2025-08.html">Kostenfreies Schülerticket für alle Jahrgänge</a></h3>
+  <p class="beschluss__ergebnis">Angenommen: 42 Ja, 1 Nein, 0 Enthaltungen</p>
+</li>
+</ul></div>
 </div></div>
 </main>
 <footer class="rsr-footer">

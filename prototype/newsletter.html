@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Newsletter – Regionsschülerrat Hannover</title>
-<meta name="description" content="Neuigkeiten aus dem RSR per E-Mail, getrennt für Schulen und für Schülerinnen und Schüler.">
+<meta name="description" content="Neuigkeiten aus dem Regionsschülerrat Hannover per E-Mail, getrennt für Schulen und für Schülerinnen und Schüler. Etwa einmal im Monat, jederzeit abbestellbar.">
 <link rel="icon" href="assets/logo/rsr-logo-navy.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/rsr.css">
 <script src="js/theme-prototyp.js"></script>
@@ -40,16 +40,50 @@
   <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><span aria-current="page">Newsletter</span></li></ol></nav>
   <p class="kicker">Immer informiert</p>
   <h1>Newsletter</h1>
-  <p class="lead">Neuigkeiten aus dem RSR per E-Mail, getrennt für Schulen und für Schülerinnen und Schüler.</p>
+  <p class="lead">Neuigkeiten aus dem Regionsschülerrat Hannover per E-Mail, getrennt für Schulen und für Schülerinnen und Schüler. Etwa einmal im Monat, jederzeit abbestellbar.</p>
 </div></div>
 <div class="section"><div class="wrap">
-<div class="prose"><div class="folgt">
-  <div class="folgt__kopf">
-    <div><span class="label">Ausbaustufe 2 · W6</span><h2>Newsletter mit Double-Opt-in</h2></div>
-    <span class="stoerer" aria-hidden="true">Folgt</span>
+<div class="prose">
+<h2>Zwei Newsletter zur Auswahl</h2>
+<div class="grid grid--2 mm-kacheln">
+  <div class="kachel">
+    <span class="label">Für Schulen</span>
+    <h3>SV-Lehrkräfte und Schulleitungen</h3>
+    <p>Fristen für die Schul-Eintragung, Sitzungstermine, Beschlüsse mit Bedeutung für Schulen und Angebote für SV-Lehrkräfte.</p>
   </div>
-  <p>Die Anmeldung folgt. Bis dahin findest du alle Neuigkeiten unter <a href="aktuelles.html">Aktuelles</a>.</p>
-</div></div>
+  <div class="kachel">
+    <span class="label">Für Schüler*innen</span>
+    <h3>Schülerinnen und Schüler</h3>
+    <p>Seminare und Aktionen, neue Leitfäden, Ergebnisse aus den Vollversammlungen und Wege zum Mitmachen.</p>
+  </div>
+</div>
+
+<h2 id="anmelden">Anmelden</h2>
+<form class="formular" data-rsr-formular data-rsr-mm-demo="newsletter" data-rsr-newsletter method="post" action="#" aria-labelledby="anmelden">
+  <div data-rsr-formularstatus hidden aria-live="polite" id="newsletter-status"></div>
+  <fieldset class="feld" aria-describedby="nl-listen-hilfe">
+    <legend>Welche Newsletter möchtest du bekommen? <span class="pflicht" aria-hidden="true">*</span><span class="sr-only">(Pflichtfeld)</span></legend>
+    <p class="hilfe" id="nl-listen-hilfe">Wähle mindestens einen aus.</p>
+    <div class="wahl"><input type="checkbox" id="nl-schulen" name="listen[]" value="schulen"><label for="nl-schulen">Für Schulen (SV-Lehrkräfte, Schulleitungen)</label></div>
+    <div class="wahl"><input type="checkbox" id="nl-schueler" name="listen[]" value="schueler"><label for="nl-schueler">Für Schüler*innen</label></div>
+  </fieldset>
+  <div class="feld"><label for="nl-mail">E-Mail <span class="pflicht" aria-hidden="true">*</span><span class="sr-only">(Pflichtfeld)</span></label><input type="email" id="nl-mail" name="email" required autocomplete="email" maxlength="200"></div>
+  <div class="rsr-hp" aria-hidden="true"><label for="nl-website">Website</label><input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off"></div>
+  <div class="feld"><div class="wahl"><input type="checkbox" id="nl-ds" name="datenschutz" value="1" required><label for="nl-ds">Ich bin einverstanden, dass der RSR meine E-Mail-Adresse für den Newsletter speichert. Ich kann mich jederzeit abmelden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>. <span class="pflicht" aria-hidden="true">*</span><span class="sr-only">(Pflichtfeld)</span></label></div></div>
+  <button class="btn btn--gelb" type="submit">Newsletter bestellen</button>
+</form>
+
+<h2>So funktioniert die Anmeldung</h2>
+<p>Wir verwenden das Double-Opt-in-Verfahren. So stellen wir sicher, dass niemand eine fremde Adresse eintragen kann.</p>
+<ol class="schritte">
+  <li><div><h3>Formular absenden</h3><p>Du wählst einen oder beide Newsletter und gibst deine E-Mail-Adresse an.</p></div></li>
+  <li><div><h3>Bestätigungsmail öffnen</h3><p>Du bekommst eine E-Mail mit einem Bestätigungslink. Erst wenn du darauf klickst, bist du angemeldet. Bestätigst du nicht innerhalb von 7 Tagen, löschen wir deine Adresse wieder.</p></div></li>
+  <li><div><h3>Newsletter lesen, jederzeit abmelden</h3><p>In jeder Ausgabe steht ein Abmeldelink. Ein Klick genügt, dann löschen wir deine Adresse.</p></div></li>
+</ol>
+
+<h2>Datenschutz</h2>
+<p>Wir speichern nur deine E-Mail-Adresse, die gewählten Newsletter und den Zeitpunkt der Bestätigung. Wir geben nichts weiter und messen nicht, ob du Mails öffnest. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+<p>Lieber ohne E-Mail? Alle Neuigkeiten stehen auch unter <a href="aktuelles.html">Aktuelles</a>.</p></div>
 </div></div>
 </main>
 <footer class="rsr-footer">

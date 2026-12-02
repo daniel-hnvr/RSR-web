@@ -19,6 +19,14 @@ while ( have_posts() ) :
 		foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $id ) {
 			$eltern[ get_permalink( $id ) ] = get_the_title( $id );
 		}
+		// Flache Unterseiten (z. B. wissen-*, position-*): Brotkrumen aus dem Seed ([["/wissen/", "Wissen"], …])
+		if ( ! $eltern ) {
+			foreach ( (array) json_decode( (string) get_post_meta( get_the_ID(), 'rsr_brotkrumen', true ), true ) as $krume ) {
+				if ( is_array( $krume ) && 2 === count( $krume ) ) {
+					$eltern[ home_url( (string) $krume[0] ) ] = (string) $krume[1];
+				}
+			}
+		}
 		echo '<div' . $lang . '>'; // phpcs:ignore
 		rsr_seitenkopf( get_the_title(), (string) get_post_meta( get_the_ID(), 'rsr_kicker', true ), (string) get_post_meta( get_the_ID(), 'rsr_lead', true ), $eltern, rsr_seitenfoto( get_the_ID() ), (string) get_post_meta( get_the_ID(), 'rsr_lang', true ) ?: 'de' );
 		echo '<div class="section"><div class="wrap">';

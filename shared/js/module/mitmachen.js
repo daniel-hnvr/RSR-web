@@ -35,7 +35,7 @@
 
   var DEMO = {
     anmeldung: function () {
-      return '<p class="hinweis__titel">Du bist angemeldet.</p><p>Wir haben dir eine Bestätigung per E-Mail geschickt. Bist du unter 16, liegt die Vorlage für das Einverständnis deiner Eltern bei.</p><p class="klein">Prototyp: Es wird nichts gesendet. In WordPress wird die Anmeldung gespeichert und 30 Tage nach der Veranstaltung gelöscht.</p>';
+      return '<p class="hinweis__titel">Du bist angemeldet.</p><p>Wir haben dir eine Bestätigung per E-Mail geschickt. Bist du unter 16, bring bitte das unterschriebene Einverständnis deiner Eltern zur Veranstaltung mit.</p><p class="klein">Prototyp: Es wird nichts gesendet. In WordPress wird die Anmeldung gespeichert und 30 Tage nach der Veranstaltung gelöscht.</p>';
     },
     newsletter: function (form) {
       var mail = form.elements.email ? form.elements.email.value.trim() : '';

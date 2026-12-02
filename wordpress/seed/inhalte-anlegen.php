@@ -90,6 +90,7 @@ foreach ( $seiten as $s ) {
 		}
 		$id = wp_insert_post( wp_slash( $daten ) );
 	}
+	update_post_meta( $id, 'rsr_brotkrumen', wp_json_encode( $s['brotkrumen'] ?? array() ) );
 	foreach ( array( 'kicker', 'lead', 'layout', 'klasse', 'lang' ) as $k ) {
 		if ( $ueberschreiben || '' === get_post_meta( $id, 'rsr_' . $k, true ) ) {
 			update_post_meta( $id, 'rsr_' . $k, $s[ $k ] );

@@ -8,6 +8,7 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": true,
     "inhalt": "<!-- wp:html -->\n<section class=\"hero hero--foto bg-navy\" aria-labelledby=\"hero-titel\">[rsr_foto name=\"haus-der-region\" klasse=\"hero__foto\" laden=\"eager\" beitragsbild=\"1\"]<div class=\"wrap\">\n    <p class=\"kicker\">Regionsschülerrat Hannover</p>\n    <h1 id=\"hero-titel\">Wir reden <span class=\"markierung\">mit.</span></h1>\n    <p class=\"lead\">Wir vertreten die Schülerinnen und Schüler aller weiterführenden Schulen in der Region Hannover: gegenüber Region, Schulträgern und Landesschülerrat.</p>\n    <div class=\"btn-reihe\">\n      <a class=\"btn btn--weiss\" href=\"/mitmachen/\">So machst du mit</a>\n      <a class=\"btn btn--rahmen\" href=\"/ueber-uns/\">Was wir tun</a>\n    </div>\n  </div>\n</section>\n\n<section class=\"section--hinweis bg-gelb-hell\" aria-label=\"Aktueller Hinweis\">\n  <div class=\"wrap\" style=\"padding-top:16px;padding-bottom:16px\">\n    <p style=\"margin:0\"><strong>Schulen melden jetzt ihre Delegierten.</strong> Frist für die Wahlperiode 2026/2027: Freitag, 15. Januar 2027. <a href=\"/schul-eintragung/\">Zur Schul-Eintragung</a></p>\n  </div>\n</section>\n\n<section class=\"section\" aria-labelledby=\"einstiege-titel\">\n  <div class=\"wrap\">\n    <h2 id=\"einstiege-titel\" class=\"sr-only\">Direkt zu</h2>\n    <div class=\"einstiege\">\n      <div class=\"kachel kachel--link\">\n        <span class=\"label\">Für Schüler*innen</span>\n        <h3><a class=\"kachel__ziel\" href=\"/anliegen/\">Anliegen einreichen</a></h3>\n        <p>Was läuft an deiner Schule schief? Schick uns dein Thema, auch anonym.</p>\n      </div>\n      <div class=\"kachel kachel--link\">\n        <span class=\"label\">Mitgliedsschulen</span>\n        <h3><a class=\"kachel__ziel\" href=\"/schulen/\">Schulverzeichnis</a></h3>\n        <p>Alle Schulen im RSR, mit Filter nach Ort und Schulform.</p>\n      </div>\n      <div class=\"kachel kachel--link\">\n        <span class=\"label\">Für Delegierte</span>\n        <h3><a class=\"kachel__ziel\" href=\"/rsr-portal\">Selbstservice-Portal</a></h3>\n        <p>Deine Daten prüfen und Änderungen beantragen.</p>\n      </div>\n      <div class=\"kachel kachel--link\">\n        <span class=\"label\">Für Schulen</span>\n        <h3><a class=\"kachel__ziel\" href=\"/schul-eintragung/\">Delegierte melden</a></h3>\n        <p>Mit dem Schul-Code im RSR-System, innerhalb der Frist.</p>\n      </div>\n    </div>\n  </div>\n</section>\n\n<section class=\"section bg-flaeche\" aria-labelledby=\"zahlen-titel\">\n  <div class=\"wrap\">\n    <p class=\"kicker\">Wahlperiode [rsr_wahlperiode]</p>\n    <h2 id=\"zahlen-titel\">Der RSR in Zahlen</h2>\n    [rsr_zahlen]\n  </div>\n</section>\n\n<section class=\"section\" aria-labelledby=\"news-titel\">\n  <div class=\"wrap split\">\n    <div>\n      <p class=\"kicker\">Aktuelles</p>\n      <h2 id=\"news-titel\">Neues aus dem RSR</h2>\n      [rsr_news anzahl=\"3\"]\n      <p style=\"margin-top:24px\"><a href=\"/aktuelles/\">Alle Meldungen</a></p>\n    </div>\n    <div>\n      <p class=\"kicker\">Termine</p>\n      <h2 id=\"termin-titel\">Nächste Sitzung</h2>\n      <div class=\"kachel\">\n        <p>Der Sitzungskalender kommt mit Ausbaustufe 2 direkt aus dem RSR-System, mit iCal-Abo.</p>\n        <p class=\"kachel__link\"><a href=\"/sitzungen/\">Zum Sitzungskalender</a></p>\n      </div>\n    </div>\n  </div>\n</section>\n\n<section class=\"fotoband\" aria-labelledby=\"region-titel\">\n  [rsr_foto name=\"steinhuder-meer\"]\n  <div class=\"fotoband__wrap\"><div class=\"wrap\">\n    <div class=\"fotoband__feld bg-navy\">\n      <p class=\"kicker\">Region Hannover</p>\n      <h2 id=\"region-titel\">Von Neustadt bis Springe</h2>\n      <p>21 Städte und Gemeinden gehören zur Region Hannover. Wir vertreten die Schülerinnen und Schüler überall dort, in der Landeshauptstadt genauso wie am Steinhuder Meer.</p>\n      <a class=\"btn btn--weiss\" href=\"/schulen/\">Zum Schulverzeichnis</a>\n    </div>\n  </div></div>\n</section>\n\n<section class=\"section bg-himmel\" aria-labelledby=\"vorstand-titel\">\n  <div class=\"wrap\">\n    <p class=\"kicker\">Ansprechpersonen</p>\n    <h2 id=\"vorstand-titel\">Unser Vorstand</h2>\n    <p class=\"lead\" style=\"max-width:720px\">Der Vorstand führt die Geschäfte zwischen den Vollversammlungen und vertritt den RSR nach außen.</p>\n    [rsr_vorstand]\n  </div>\n</section>\n<!-- /wp:html -->"
   },
@@ -20,8 +21,9 @@
     "klasse": "",
     "lang": "de",
     "foto": "leineschloss",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n<p class=\"hinweis hinweis--info\">Beispieltext für den Prototyp. Vor der Veröffentlichung bitte die Rechtsgrundlagen mit dem aktuellen NSchG abgleichen.</p>\n\n<h2>Unsere Aufgaben</h2>\n<p>Das Niedersächsische Schulgesetz (NSchG) sieht Schülerräte auch außerhalb der einzelnen Schule vor. In der Region Hannover ist das der Regionsschülerrat. Er nimmt die Interessen der Schülerinnen und Schüler gegenüber den Schulträgern wahr.</p>\n<ul>\n  <li>Wir vertreten die Schülerinnen und Schüler gegenüber der Region Hannover, der Landeshauptstadt und den Kommunen als Schulträgern.</li>\n  <li>Wir werden zu Fragen gehört, die viele Schulen betreffen, zum Beispiel Schulentwicklungsplanung, Schülerbeförderung und Ausstattung.</li>\n  <li>Wir arbeiten in den Schulausschüssen der Schulträger mit.</li>\n  <li>Wir wählen Vertreterinnen und Vertreter für den Landesschülerrat Niedersachsen.</li>\n  <li>Wir unterstützen die Schülervertretungen an den Schulen mit Wissen, Vorlagen und Austausch.</li>\n</ul>\n\n<h2>So sind wir aufgebaut</h2>\n<h3>Vollversammlung</h3>\n<p>Jeder Schülerrat einer weiterführenden Schule wählt Delegierte. Die Delegierten aller Schulen bilden die Vollversammlung. Sie ist das höchste Gremium des RSR, berät über Anträge und fasst Beschlüsse. Sie tagt mehrmals im Schuljahr.</p>\n<h3>Vorstand</h3>\n<p>Die Vollversammlung wählt zu Beginn jeder Wahlperiode den <a href=\"/vorstand/\">Vorstand</a>. Er führt die Geschäfte zwischen den Sitzungen, bereitet die Vollversammlungen vor und vertritt den RSR nach außen.</p>\n<h3>Arbeitskreise</h3>\n<p>In Arbeitskreisen bereiten Delegierte und interessierte Schülerinnen und Schüler Themen vor, etwa Mobilität, Digitalisierung oder Klimaschutz an Schulen.</p>\n\n<h2>Geschäftsordnung</h2>\n<p>Wie wir arbeiten, wählen und abstimmen, regelt unsere Geschäftsordnung.</p>\n<p><a class=\"btn btn--rahmen\" href=\"/dokumente/geschaeftsordnung.pdf\">Geschäftsordnung (PDF)</a></p>\n\n<h2>Unabhängig und überparteilich</h2>\n<p>Der RSR ist an keine Partei gebunden. Wir sprechen für die Schülerinnen und Schüler, nicht für Organisationen. Diese Seite gibt es auch in <a href=\"/leichte-sprache/\" lang=\"de\">Leichter Sprache</a>.</p>\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<p class=\"hinweis hinweis--info\">Beispieltext für den Prototyp. Vor der Veröffentlichung bitte die Rechtsgrundlagen mit dem aktuellen NSchG abgleichen.</p>\n\n<h2>Unsere Aufgaben</h2>\n<p>Das Niedersächsische Schulgesetz (NSchG) sieht Schülerräte auch außerhalb der einzelnen Schule vor. In der Region Hannover ist das der Regionsschülerrat. Er nimmt die Interessen der Schülerinnen und Schüler gegenüber den Schulträgern wahr.</p>\n<ul>\n  <li>Wir vertreten die Schülerinnen und Schüler gegenüber der Region Hannover, der Landeshauptstadt und den Kommunen als Schulträgern.</li>\n  <li>Wir werden zu Fragen gehört, die viele Schulen betreffen, zum Beispiel Schulentwicklungsplanung, Schülerbeförderung und Ausstattung.</li>\n  <li>Wir arbeiten in den Schulausschüssen der Schulträger mit.</li>\n  <li>Wir wählen Vertreterinnen und Vertreter für den Landesschülerrat Niedersachsen.</li>\n  <li>Wir unterstützen die Schülervertretungen an den Schulen mit Wissen, Vorlagen und Austausch.</li>\n</ul>\n\n<h2>So sind wir aufgebaut</h2>\n<h3>Vollversammlung</h3>\n<p>Jeder Schülerrat einer weiterführenden Schule wählt Delegierte. Die Delegierten aller Schulen bilden die Vollversammlung. Sie ist das höchste Gremium des RSR, berät über Anträge und fasst Beschlüsse. Sie tagt mehrmals im Schuljahr.</p>\n<h3>Vorstand</h3>\n<p>Die Vollversammlung wählt zu Beginn jeder Wahlperiode den <a href=\"/vorstand/\">Vorstand</a>. Er führt die Geschäfte zwischen den Sitzungen, bereitet die Vollversammlungen vor und vertritt den RSR nach außen.</p>\n<h3>Arbeitskreise</h3>\n<p>In Arbeitskreisen bereiten Delegierte und interessierte Schülerinnen und Schüler Themen vor, etwa Mobilität, Digitalisierung oder Klimaschutz an Schulen.</p>\n\n<h2>Geschäftsordnung</h2>\n<p>Wie wir arbeiten, wählen und abstimmen, regelt unsere Geschäftsordnung.</p>\n<p><a class=\"btn btn--rahmen\" href=\"/dokumente/geschaeftsordnung.pdf\">Geschäftsordnung (PDF)</a></p>\n\n<h2>Unabhängig und überparteilich</h2>\n<p>Der RSR ist an keine Partei gebunden. Wir sprechen für die Schülerinnen und Schüler, nicht für Organisationen. Diese Seite gibt es auch in <a href=\"/leichte-sprache/\" lang=\"de\">Leichter Sprache</a>.</p>\n<p lang=\"en\">This page in English: <a href=\"/en-about/\" hreflang=\"en\">About us</a></p>\n<!-- /wp:html -->"
   },
   {
     "slug": "leichte-sprache",
@@ -32,6 +34,7 @@
     "klasse": "leichte-sprache",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n<h2>Was ist der Regions·schüler·rat?</h2>\n<p>Der Regions·schüler·rat ist eine Gruppe von Schülerinnen und Schülern.</p>\n<p>Die Gruppe spricht für alle Schülerinnen und Schüler in der Region Hannover.</p>\n<p>Die Region Hannover ist die Stadt Hannover und die Orte drum herum.</p>\n<p>Die Abkürzung ist: RSR.</p>\n\n<h2>Was macht der RSR?</h2>\n<p>Der RSR redet mit der Politik.</p>\n<p>Zum Beispiel über Busse zur Schule.</p>\n<p>Oder über Computer in der Schule.</p>\n<p>Der RSR sagt: Das ist den Schülerinnen und Schülern wichtig.</p>\n\n<h2>Wer ist im RSR?</h2>\n<p>Jede Schule schickt Schülerinnen und Schüler in den RSR.</p>\n<p>Diese Personen heißen: Delegierte.</p>\n<p>Die Delegierten treffen sich mehrmals im Jahr.</p>\n<p>Das Treffen heißt: Voll·versammlung.</p>\n<p>Die Delegierten wählen einen Vorstand.</p>\n<p>Der Vorstand ist eine kleine Gruppe.</p>\n<p>Der Vorstand kümmert sich um die Arbeit zwischen den Treffen.</p>\n\n<h2>Wie kann ich mit·machen?</h2>\n<p>Du kannst Delegierte oder Delegierter werden.</p>\n<p>Dafür sprichst du mit dem Schüler·rat an deiner Schule.</p>\n<p>Du kannst uns auch eine Nachricht schicken.</p>\n<p>Zum Beispiel: Das stört mich an meiner Schule.</p>\n<p>Du musst dafür nicht deinen Namen sagen.</p>\n<p><a class=\"btn\" href=\"/anliegen/\">Nachricht schicken</a></p>\n\n<h2>Wie erreiche ich den RSR?</h2>\n<p>Schreib eine E-Mail an: [rsr_mail art=\"allgemein\"]</p>\n<!-- /wp:html -->"
   },
@@ -44,6 +47,7 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n<h2 class=\"sr-only\">Mitglieder des Vorstands</h2>\n[rsr_vorstand]\n<div class=\"grid grid--2\" style=\"margin-top:48px\">\n  <div class=\"kachel\">\n    <h3>So erreichen Sie den Vorstand</h3>\n    <p>Bitte schreiben Sie an die Funktionsadressen. Persönliche Kontaktdaten veröffentlichen wir nicht.</p>\n    <p>Allgemein: [rsr_mail art=\"vorstand\"]<br>Presse: [rsr_mail art=\"presse\"]</p>\n  </div>\n  <div class=\"kachel\">\n    <h3>Warum stehen nicht überall Namen?</h3>\n    <p>Viele Vorstandsmitglieder sind minderjährig. Namen und Fotos erscheinen nur mit dokumentierter Einwilligung, unter 16 Jahren auch der Eltern. Ohne Einwilligung zeigen wir nur die Rolle.</p>\n  </div>\n</div>\n<!-- /wp:html -->"
   },
@@ -56,8 +60,9 @@
     "klasse": "",
     "lang": "de",
     "foto": "stadtblick",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_schulverzeichnis]\n<p class=\"klein\" style=\"margin-top:24px\">Die Angaben kommen automatisch aus dem RSR-System und werden bei jeder Änderung aktualisiert. Fehlt Ihre Schule oder stimmt etwas nicht? Schreiben Sie an [rsr_mail art=\"schulen\"].</p>\n<p style=\"margin-top:24px\"><a href=\"/wer-vertritt-meine-schule/\">Wer vertritt meine Schule?</a> (folgt mit Ausbaustufe 2)</p>\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n[rsr_schulverzeichnis]\n<p class=\"klein\" style=\"margin-top:24px\">Die Angaben kommen automatisch aus dem RSR-System und werden bei jeder Änderung aktualisiert. Fehlt Ihre Schule oder stimmt etwas nicht? Schreiben Sie an [rsr_mail art=\"schulen\"].</p>\n<p style=\"margin-top:24px\"><a href=\"/wer-vertritt-meine-schule/\">Wer vertritt meine Schule?</a> Hier sehen Sie die Delegierten jeder Schule.</p>\n<!-- /wp:html -->"
   },
   {
     "slug": "mitmachen",
@@ -68,8 +73,9 @@
     "klasse": "",
     "lang": "de",
     "foto": "drachenboote",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n<h2>Drei Wege</h2>\n<ol class=\"schritte\">\n  <li>\n    <div>\n      <h3>Delegierte*r werden</h3>\n      <p>Jede Schule schickt Delegierte in den RSR. Gewählt werden sie vom Schülerrat deiner Schule, meist zu Beginn des Schuljahres.</p>\n      <p><strong>So geht’s:</strong> Sprich mit deinen Schulsprecherinnen und Schulsprechern oder der SV-Lehrkraft. Lass dich im Schülerrat aufstellen. Nach der Wahl meldet dich deine Schule an uns.</p>\n      <p><span class=\"frist\">Meldefrist: 15. Januar 2027</span></p>\n    </div>\n  </li>\n  <li>\n    <div>\n      <h3>In einem Arbeitskreis mitarbeiten</h3>\n      <p>In Arbeitskreisen bereiten wir Themen vor, zum Beispiel Mobilität, Digitalisierung oder Klimaschutz. Dafür musst du nicht Delegierte*r sein.</p>\n      <p><strong>So geht’s:</strong> Schreib uns, welches Thema dich interessiert. Wir laden dich zum nächsten Treffen ein.</p>\n    </div>\n  </li>\n  <li>\n    <div>\n      <h3>Für den Vorstand kandidieren</h3>\n      <p>Der Vorstand wird zu Beginn jeder Wahlperiode von der Vollversammlung gewählt. Kandidieren kannst du, wenn du Delegierte*r bist.</p>\n      <p><strong>So geht’s:</strong> Termine und Fristen stehen rechtzeitig unter <a href=\"/wahlen/\">Wahlen</a>. Die Kandidatur reichst du beim Wahlausschuss ein.</p>\n    </div>\n  </li>\n</ol>\n\n<h2>Du willst erst mal nur ein Thema loswerden?</h2>\n<p>Kein Problem. Schick uns dein Anliegen. Du musst dafür nicht im RSR sein und kannst auch anonym schreiben.</p>\n<p><a class=\"btn btn--gelb\" href=\"/anliegen/\">Anliegen einreichen</a></p>\n\n<h2>Schon Delegierte*r?</h2>\n<p>Im Selbstservice-Portal prüfst du deine Daten, entscheidest, ob dein Name auf der Homepage erscheinen darf, und beantragst Änderungen.</p>\n<p>[rsr_portal_button]</p>\n\n<h2>Häufige Fragen</h2>\n<div class=\"faq\">\n  <details><summary>Kostet das etwas?</summary><div><p>Nein. Die Mitarbeit im RSR ist ehrenamtlich und kostenlos. Fahrtkosten zu Sitzungen erstatten wir nach unserer Geschäftsordnung.</p></div></details>\n  <details><summary>Bekomme ich dafür frei?</summary><div><p>Sitzungen des RSR sind schulische Veranstaltungen der Schülervertretung. Sprich vorher mit deiner Schule. Auf Wunsch stellen wir eine Bescheinigung aus.</p></div></details>\n  <details><summary>Erscheint mein Name im Internet?</summary><div><p>Nur, wenn du zustimmst. Bist du unter 16, müssen auch deine Eltern zustimmen. Du kannst die Zustimmung jederzeit im Portal widerrufen.</p></div></details>\n  <details><summary>Muss ich gut reden können?</summary><div><p>Nein. Viele fangen ganz ohne Erfahrung an. Wir bieten Seminare an, in denen du Sitzungsleitung, Anträge und Reden übst.</p></div></details>\n</div>\n<p style=\"margin-top:24px\">Diese Seite gibt es auch in <a href=\"/leichte-sprache/\">Leichter Sprache</a>.</p>\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2>Drei Wege</h2>\n<ol class=\"schritte\">\n  <li>\n    <div>\n      <h3>Delegierte*r werden</h3>\n      <p>Jede Schule schickt Delegierte in den RSR. Gewählt werden sie vom Schülerrat deiner Schule, meist zu Beginn des Schuljahres.</p>\n      <p><strong>So geht’s:</strong> Sprich mit deinen Schulsprecherinnen und Schulsprechern oder der SV-Lehrkraft. Lass dich im Schülerrat aufstellen. Nach der Wahl meldet dich deine Schule an uns.</p>\n      <p><span class=\"frist\">Meldefrist: 15. Januar 2027</span></p>\n    </div>\n  </li>\n  <li>\n    <div>\n      <h3>In einem Arbeitskreis mitarbeiten</h3>\n      <p>In Arbeitskreisen bereiten wir Themen vor, zum Beispiel Mobilität, Digitalisierung oder Klimaschutz. Dafür musst du nicht Delegierte*r sein.</p>\n      <p><strong>So geht’s:</strong> Schreib uns, welches Thema dich interessiert. Wir laden dich zum nächsten Treffen ein.</p>\n    </div>\n  </li>\n  <li>\n    <div>\n      <h3>Für den Vorstand kandidieren</h3>\n      <p>Der Vorstand wird zu Beginn jeder Wahlperiode von der Vollversammlung gewählt. Kandidieren kannst du, wenn du Delegierte*r bist.</p>\n      <p><strong>So geht’s:</strong> Termine und Fristen stehen rechtzeitig unter <a href=\"/wahlen/\">Wahlen</a>. Die Kandidatur reichst du beim Wahlausschuss ein.</p>\n    </div>\n  </li>\n</ol>\n\n<h2>Du willst erst mal nur ein Thema loswerden?</h2>\n<p>Kein Problem. Schick uns dein Anliegen. Du musst dafür nicht im RSR sein und kannst auch anonym schreiben.</p>\n<p><a class=\"btn btn--gelb\" href=\"/anliegen/\">Anliegen einreichen</a></p>\n\n<h2>Schon Delegierte*r?</h2>\n<p>Im Selbstservice-Portal prüfst du deine Daten, entscheidest, ob dein Name auf der Homepage erscheinen darf, und beantragst Änderungen.</p>\n<p>[rsr_portal_button]</p>\n\n<h2>Häufige Fragen</h2>\n<div class=\"faq\">\n  <details><summary>Kostet das etwas?</summary><div><p>Nein. Die Mitarbeit im RSR ist ehrenamtlich und kostenlos. Fahrtkosten zu Sitzungen erstatten wir nach unserer Geschäftsordnung.</p></div></details>\n  <details><summary>Bekomme ich dafür frei?</summary><div><p>Sitzungen des RSR sind schulische Veranstaltungen der Schülervertretung. Sprich vorher mit deiner Schule. Auf Wunsch stellen wir eine Bescheinigung aus.</p></div></details>\n  <details><summary>Erscheint mein Name im Internet?</summary><div><p>Nur, wenn du zustimmst. Bist du unter 16, müssen auch deine Eltern zustimmen. Du kannst die Zustimmung jederzeit im Portal widerrufen.</p></div></details>\n  <details><summary>Muss ich gut reden können?</summary><div><p>Nein. Viele fangen ganz ohne Erfahrung an. Wir bieten Seminare an, in denen du Sitzungsleitung, Anträge und Reden übst.</p></div></details>\n</div>\n<p style=\"margin-top:24px\">Diese Seite gibt es auch in <a href=\"/leichte-sprache-mitmachen/\">Leichter Sprache</a>.</p>\n<p lang=\"en\">This page in English: <a href=\"/en-get-involved/\" hreflang=\"en\">Get involved</a></p>\n<!-- /wp:html -->"
   },
   {
     "slug": "anliegen",
@@ -80,6 +86,7 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n<div class=\"hinweis hinweis--info\">\n  <p class=\"hinweis__titel\">Auch anonym möglich</p>\n  <p>Wenn du anonym schreibst, speichern wir keinen Namen und keine E-Mail-Adresse. Wir können dir dann allerdings nicht antworten.</p>\n</div>\n[rsr_anliegen_formular]\n<h2>Was passiert mit meinem Anliegen?</h2>\n<ol>\n  <li>Der Vorstand liest dein Anliegen innerhalb von zwei Wochen.</li>\n  <li>Betrifft es viele Schulen, bringen wir es in die nächste Vollversammlung oder einen Arbeitskreis.</li>\n  <li>Betrifft es nur deine Schule, verweisen wir dich an deine Schülervertretung oder helfen mit Informationen.</li>\n</ol>\n<p>Wir löschen Anliegen nach 12 Monaten. Mehr dazu in der <a href=\"/datenschutz/\">Datenschutzerklärung</a>.</p>\n<!-- /wp:html -->"
   },
@@ -92,6 +99,7 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n<h2 class=\"sr-only\">Meldungen</h2>\n[rsr_news anzahl=\"20\" typ=\"news\"]\n<!-- /wp:html -->"
   },
@@ -104,8 +112,9 @@
     "klasse": "",
     "lang": "de",
     "foto": "rathaus-nacht",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n<div class=\"kachel\" style=\"margin-bottom:32px\">\n  <h2 style=\"margin:0\">Pressekontakt</h2>\n  <p>Vorstand des Regionsschülerrats Hannover<br>[rsr_mail art=\"presse\"]</p>\n  <p class=\"klein\">Wir antworten in der Regel innerhalb von zwei Werktagen. Interviews mit Vorstandsmitgliedern vermitteln wir gern.</p>\n</div>\n<h2>Pressemitteilungen</h2>\n[rsr_news anzahl=\"20\" typ=\"presse\"]\n<h2 style=\"margin-top:48px\">Pressekit</h2>\n[rsr_folgt feature=\"W9\" titel=\"Pressekit mit Logo und Fotos\" stufe=\"3\"]Logo, Fotos zur freien Verwendung und ein Kurzporträt des RSR stellen wir hier bereit. Bis dahin senden wir Ihnen alles auf Anfrage an die Presseadresse.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<div class=\"kachel\" style=\"margin-bottom:32px\">\n  <h2 style=\"margin:0\">Pressekontakt</h2>\n  <p>Vorstand des Regionsschülerrats Hannover<br>[rsr_mail art=\"presse\"]</p>\n  <p class=\"klein\">Wir antworten in der Regel innerhalb von zwei Werktagen. Interviews mit Vorstandsmitgliedern vermitteln wir gern.</p>\n</div>\n<h2>Pressemitteilungen</h2>\n[rsr_news anzahl=\"20\" typ=\"presse\"]\n\n<h2 id=\"pressekit\" style=\"margin-top:48px\">Pressekit</h2>\n<p>Logo, Kurzporträt, Fakten und Fotos für Ihre Berichterstattung über den Regionsschülerrat Hannover. Alles auf dieser Seite dürfen Sie für redaktionelle Zwecke verwenden.</p>\n\n<h3>Logo</h3>\n<p>Bitte verwenden Sie das Logo unverändert aus diesen Dateien: nicht verzerren, umfärben oder nachbauen, und rundherum eine Schutzzone von mindestens einem Viertel der Logobreite frei lassen.</p>\n[rsr_pressekit_logos]\n\n<h3>Kurzporträt</h3>\n<p>Diesen Text können Sie übernehmen und kürzen.</p>\n[rsr_kurzportraet]<p>Der Regionsschülerrat Hannover (RSR) ist die gewählte Vertretung der Schülerinnen und Schüler aller weiterführenden Schulen in der Region Hannover. Grundlage ist das Niedersächsische Schulgesetz. Jede Schule entsendet Delegierte in die Vollversammlung. Sie fasst Beschlüsse und wählt den Vorstand. Der RSR vertritt die Interessen der Schülerinnen und Schüler gegenüber der Region Hannover, der Landeshauptstadt und den Kommunen als Schulträgern, etwa bei Schülerbeförderung, Digitalisierung und Schulbau. Er arbeitet ehrenamtlich, unabhängig und überparteilich. Mehr unter regionsschuelerrat.de.</p>[/rsr_kurzportraet]\n\n<h3>Fakten</h3>\n[rsr_presse_fakten]\n\n<h3>Fotos zur Verwendung</h3>\n<p>Diese Fotos aus Hannover und der Region stehen unter freien Lizenzen. Bei CC BY und CC BY-SA ist die Nennung von Urheberin oder Urheber und Lizenz Pflicht, zum Beispiel „Foto: Spreng Ben, CC BY 2.0“. Fotos unter CC0 oder gemeinfreie Fotos können Sie ohne Nennung verwenden. Fotos von Vorstandsmitgliedern geben wir nur mit deren Einwilligung heraus, bitte fragen Sie an.</p>\n[rsr_pressefotos]\n\n<h3>Ansprechpartner</h3>\n<div class=\"kachel\">\n  <p><strong>Vorstand, Ressort Öffentlichkeitsarbeit</strong></p>\n  <p>[rsr_mail art=\"presse\"]</p>\n  <p class=\"klein\">Bitte schreiben Sie an die Funktionsadresse. Persönliche Kontaktdaten von Vorstandsmitgliedern geben wir nicht heraus, viele sind minderjährig.</p>\n</div>\n\n<h3>Akkreditierung und Anfragen</h3>\n<p>Sie möchten über eine Vollversammlung berichten, ein Interview führen oder Fotos bei einer Sitzung machen? Melden Sie sich bitte spätestens drei Werktage vorher an. Fotos und Aufnahmen von Schülerinnen und Schülern sind nur mit deren Einwilligung möglich.</p>\n<p><a class=\"btn\" href=\"/kontakt/\">Anfrage stellen</a></p>\n<!-- /wp:html -->"
   },
   {
     "slug": "kontakt",
@@ -116,32 +125,35 @@
     "klasse": "",
     "lang": "de",
     "foto": "innenstadt",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n<h2 class=\"sr-only\">Kontaktwege</h2>\n<div class=\"grid grid--2\" style=\"margin-bottom:48px\">\n  <div class=\"kachel\">\n    <h3>E-Mail</h3>\n    <p>Allgemein: [rsr_mail art=\"allgemein\"]<br>Vorstand: [rsr_mail art=\"vorstand\"]<br>Schulen: [rsr_mail art=\"schulen\"]<br>Presse: [rsr_mail art=\"presse\"]</p>\n  </div>\n  <div class=\"kachel\">\n    <h3>Post</h3>\n    <p>[rsr_anschrift]</p>\n  </div>\n</div>\n<p>Sie sind Schülerin oder Schüler und möchten ein Thema an den RSR geben? Nutzen Sie dafür das Formular <a href=\"/anliegen/\">Anliegen einreichen</a>, dort geht es auch anonym.</p>\n[rsr_kontakt_formular]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2 class=\"sr-only\">Kontaktwege</h2>\n<div class=\"grid grid--2\" style=\"margin-bottom:48px\">\n  <div class=\"kachel\">\n    <h3>E-Mail</h3>\n    <p>Allgemein: [rsr_mail art=\"allgemein\"]<br>Vorstand: [rsr_mail art=\"vorstand\"]<br>Schulen: [rsr_mail art=\"schulen\"]<br>Presse: [rsr_mail art=\"presse\"]</p>\n  </div>\n  <div class=\"kachel\">\n    <h3>Post</h3>\n    <p>[rsr_anschrift]</p>\n  </div>\n</div>\n<p lang=\"en\">This page in English: <a href=\"/en-contact/\" hreflang=\"en\">Contact</a></p>\n<p>Sie sind Schülerin oder Schüler und möchten ein Thema an den RSR geben? Nutzen Sie dafür das Formular <a href=\"/anliegen/\">Anliegen einreichen</a>, dort geht es auch anonym.</p>\n[rsr_kontakt_formular]\n<!-- /wp:html -->"
   },
   {
     "slug": "sitzungen",
     "titel": "Sitzungskalender",
     "kicker": "Termine",
-    "lead": "Alle Vollversammlungen und Vorstandssitzungen mit Datum, Ort und Tagesordnung.",
+    "lead": "Alle Vollversammlungen, Vorstandssitzungen und Arbeitskreise mit Datum, Ort und Tagesordnung. Mit dem Kalender-Abo hast du sie immer auf dem Handy.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"Z4\" titel=\"Sitzungskalender mit iCal-Abo\" stufe=\"2\"]Die kommenden Sitzungen erscheinen hier automatisch aus dem RSR-System, mit Tagesordnung und einem Kalender-Abo für dein Handy. Bis dahin findest du Termine unter <a href=\"/aktuelles/\">Aktuelles</a>.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<p>Vollversammlungen und Arbeitskreise sind öffentlich: Du kannst als Gast zuhören, auch wenn du keine Delegierte oder kein Delegierter bist. Vorstandssitzungen sind nicht öffentlich. Anliegen für den Vorstand kannst du jederzeit über <a href=\"/anliegen/\">Anliegen einreichen</a> schicken.</p>\n[rsr_sitzungen]\n<!-- /wp:html -->"
   },
   {
     "slug": "beschluesse",
     "titel": "Beschlussarchiv",
     "kicker": "Beschlüsse und Protokolle",
-    "lead": "Öffentliche Beschlüsse und Protokolle des RSR, durchsuchbar nach Jahr und Thema.",
+    "lead": "Öffentliche Beschlüsse des Regionsschülerrats Hannover, durchsuchbar nach Stichwort, Jahr und Thema.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"Z5\" titel=\"Beschlussarchiv\" stufe=\"3\"]Beschlüsse und freigegebene Protokolle kommen automatisch aus dem RSR-System, auf Wunsch mit signiertem PDF.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<p>Hier finden Sie alle öffentlichen Beschlüsse der Vollversammlung des RSR mit Wortlaut, Begründung und Abstimmungsergebnis. Viele Beschlüsse stehen zusätzlich als elektronisch signiertes PDF bereit. Protokolle der Sitzungen finden Sie im <a href=\"/sitzungen/\">Sitzungskalender</a>.</p>\n[rsr_beschluesse]\n<!-- /wp:html -->"
   },
   {
     "slug": "wahlen",
@@ -152,32 +164,35 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"Z6\" titel=\"Wahlen und Ergebnisse\" stufe=\"3\"]Termine, Fristen und Kandidierende (mit Einwilligung) erscheinen hier automatisch. Ergebnisse veröffentlichen wir nach Freigabe durch den Wahlausschuss.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<p>Im RSR wählt die Vollversammlung den Vorstand und die Delegierten für den Landesschülerrat. Die Wahlen leitet ein Wahlausschuss. Er prüft die Kandidaturen und gibt das Ergebnis frei.</p>\n[rsr_wahlen]\n<!-- /wp:html -->"
   },
   {
     "slug": "schul-eintragung",
     "titel": "Schul-Eintragung",
     "kicker": "Für Schulen",
-    "lead": "So melden Schulen ihre Delegierten für die Wahlperiode [rsr_wahlperiode].",
+    "lead": "So melden Schulen ihre Delegierten für die Wahlperiode [rsr_wahlperiode]: in vier Schritten, mit dem Schul-Code im RSR-System.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n<p>Jede weiterführende Schule in der Region Hannover meldet die vom Schülerrat gewählten Delegierten an den RSR. Die Meldung erfolgt durch die SV-Lehrkraft oder die Schulleitung mit dem Schul-Code, den die Schule per Post erhalten hat.</p>\n<p><span class=\"frist\">Frist: Freitag, 15. Januar 2027 · <span data-rsr-countdown=\"2027-01-15T23:59:00+01:00\">bis 15. Januar 2027</span></span></p>\n<h2>Ablauf</h2>\n<ol>\n  <li>Der Schülerrat Ihrer Schule wählt die Delegierten.</li>\n  <li>Sie öffnen die Schul-Eintragung im RSR-System und geben den Schul-Code ein.</li>\n  <li>Sie tragen die Delegierten ein. Die Delegierten erhalten danach eine E-Mail mit dem Link zum Selbstservice-Portal.</li>\n</ol>\n[rsr_folgt feature=\"Z7\" titel=\"Schul-Eintragung im RSR-System\" stufe=\"2\"]Der Einstieg zur Schul-Eintragung mit Schul-Code wird hier freigeschaltet, sobald die Funktion im RSR-System bereitsteht. Den Code geben Sie dann nur im RSR-System ein, nicht auf dieser Homepage. Fragen bis dahin an [rsr_mail art=\"schulen\"].[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2 class=\"sr-only\">Frist und Einstieg</h2>\n<p>Jede weiterführende Schule in der Region Hannover meldet die Delegierten, die ihr Schülerrat gewählt hat, an den Regionsschülerrat Hannover. Die Meldung übernimmt die SV-Lehrkraft oder die Schulleitung. Sie dauert etwa zehn Minuten.</p>\n[rsr_zugang_frist pfad=\"schul-eintragung\" text=\"Zur Schul-Eintragung im RSR-System\"]\n\n<h2>So läuft die Meldung</h2>\n<ol class=\"schritte\">\n  <li><div>\n    <h3>Schülerrat wählt die Delegierten</h3>\n    <p>Der Schülerrat Ihrer Schule wählt zu Beginn des Schuljahres die Delegierten und ihre Stellvertretungen für den RSR. Wie viele es sind, regelt unsere <a href=\"/dokumente/geschaeftsordnung.pdf\">Geschäftsordnung</a>.</p>\n  </div></li>\n  <li><div>\n    <h3>Schul-Code bereithalten</h3>\n    <p>Den Schul-Code hat Ihre Schule per Post vom RSR erhalten, adressiert an die Schulleitung. Er gilt für die ganze Wahlperiode.</p>\n  </div></li>\n  <li><div>\n    <h3>Im RSR-System eintragen</h3>\n    <p>Öffnen Sie die Schul-Eintragung im RSR-System, geben Sie dort den Schul-Code ein und tragen Sie die Delegierten ein. Auf dieser Homepage gibt es bewusst kein Feld für den Code.</p>\n  </div></li>\n  <li><div>\n    <h3>Delegierte bekommen eine E-Mail</h3>\n    <p>Jede eingetragene Person erhält eine E-Mail mit dem Link zum Selbstservice-Portal. Dort prüft sie ihre Daten und entscheidet, ob ihr Name auf der Homepage erscheinen darf.</p>\n  </div></li>\n</ol>\n\n<h2>Diese Angaben brauchen Sie</h2>\n<ul>\n  <li>Vorname und Name jeder und jedes Delegierten</li>\n  <li>Klasse oder Jahrgang</li>\n  <li>E-Mail-Adresse der oder des Delegierten (für den Portal-Link)</li>\n  <li>ob eine Einwilligung zur Veröffentlichung des Vornamens vorliegt; bei Schülerinnen und Schülern unter 16 Jahren zusätzlich die Einwilligung der Eltern</li>\n</ul>\n<div class=\"hinweis hinweis--info\">\n  <p class=\"hinweis__titel\">Nur im RSR-System</p>\n  <p>Diese Angaben tragen Sie ausschließlich im RSR-System ein, nicht auf dieser Homepage und nicht per E-Mail. Öffentlich erscheint nur, was die Delegierten freigeben: ohne Einwilligung nur die Rolle, nie Klasse oder E-Mail-Adresse.</p>\n</div>\n<p><a class=\"btn btn--rahmen\" href=\"/dokumente/zugaenge-infoblatt-schulen.pdf\" download>Infoblatt für Schulen (PDF, 1 Seite)</a></p>\n\n<h2>Häufige Fragen</h2>\n<div class=\"faq\">\n  <details><summary>Wir finden den Schul-Code nicht mehr.</summary><div><p>Schreiben Sie an [rsr_mail art=\"schulen\"], bitte von der Dienstadresse der Schule. Wir schicken den Code erneut per Post an die Schulleitung. Aus Sicherheitsgründen versenden wir Codes nicht per E-Mail oder Telefon.</p></div></details>\n  <details><summary>Wir schaffen die Frist nicht. Gibt es eine Verlängerung?</summary><div><p>Melden Sie sich vor Ablauf der Frist unter [rsr_mail art=\"schulen\"]. Wenn die Wahl im Schülerrat noch aussteht, verlängern wir die Frist für Ihre Schule in der Regel um zwei Wochen. Auch nach der Frist gemeldete Delegierte können an den Sitzungen teilnehmen.</p></div></details>\n  <details><summary>Eine Delegierte wechselt die Schule oder tritt zurück. Was tun?</summary><div><p>Tragen Sie die Änderung mit demselben Schul-Code im RSR-System ein. Das geht während der ganzen Wahlperiode. Die bisherige Person wird ausgetragen, die neue erhält eine E-Mail mit dem Portal-Link.</p></div></details>\n  <details><summary>Was passiert mit den Daten?</summary><div><p>Der RSR nutzt die Angaben, um zu Sitzungen einzuladen und die Delegierten zu erreichen. Auf der Homepage erscheint der Vorname nur mit Einwilligung, sonst nur die Rolle. Nach Ende der Amtszeit löschen wir die Daten nach den Fristen in unserer <a href=\"/datenschutz/\">Datenschutzerklärung</a>.</p></div></details>\n</div>\n\n<h2>Ihre Schule hat schon gemeldet?</h2>\n<div class=\"kachel kachel--link\">\n  <h3><a class=\"kachel__ziel\" href=\"/schulen/\">Stand im Schulverzeichnis prüfen</a></h3>\n  <p>Im Schulverzeichnis sehen Sie für jede Mitgliedsschule, ob für die Wahlperiode [rsr_wahlperiode] schon Delegierte gemeldet sind. Die Angabe aktualisiert sich automatisch nach der Eintragung.</p>\n</div>\n\n<h2>Kontakt für Schulen</h2>\n<p>Fragen zur Schul-Eintragung beantworten wir unter [rsr_mail art=\"schulen\"], in der Regel innerhalb von zwei Werktagen.</p>\n<!-- /wp:html -->"
   },
   {
     "slug": "check-in",
     "titel": "Check-in zur Sitzung",
     "kicker": "Für Delegierte",
-    "lead": "Bei Vollversammlungen checkst du mit dem QR-Code oder Link aus der Einladung ein.",
+    "lead": "Bei Vollversammlungen meldest du dich mit deinem persönlichen QR-Code an. Das dauert wenige Sekunden.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"Z9\" titel=\"Check-in zur Sitzung\" stufe=\"2\"]Hier findest du künftig den Einstieg zum Check-in im RSR-System. Den Code gibst du dort ein, nicht auf der Homepage.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2>So funktioniert der Check-in</h2>\n<div class=\"zg-checkin\">\n  <ol class=\"schritte\">\n    <li><div>\n      <h3>QR-Code scannen</h3>\n      <p>Den QR-Code findest du in deiner Einladung, als E-Mail oder im Selbstservice-Portal. Er hängt auch am Eingang des Sitzungsraums.</p>\n    </div></li>\n    <li><div>\n      <h3>Im RSR-System bestätigen</h3>\n      <p>Der Code öffnet den Check-in im RSR-System. Dein Code gehört nur dir. Gib ihn nicht weiter und check nicht für andere ein.</p>\n    </div></li>\n    <li><div>\n      <h3>Fertig</h3>\n      <p>Du siehst eine Bestätigung. Damit zählst du für die Beschlussfähigkeit und bekommst später deine Teilnahmebescheinigung.</p>\n    </div></li>\n  </ol>\n  [rsr_zugang_qr]\n</div>\n\n<h2>Zum Check-in</h2>\n<p>Hast du den QR-Code gerade nicht zur Hand? Dann öffne den Check-in direkt und melde dich dort an.</p>\n[rsr_zugang_button pfad=\"check-in\" text=\"Zum Check-in im RSR-System\" hinweis=\"Der Button öffnet das RSR-System. Deinen Code gibst du nur dort ein, nie auf dieser Homepage.\"]\n\n<h2>Kein Smartphone dabei?</h2>\n<p>Kein Problem. Am Eingang liegt eine Anwesenheitsliste. Trag dich dort ein; das Sitzungsteam überträgt die Liste ins RSR-System. Bring bitte deinen Schülerausweis mit.</p>\n\n<h2>Nächste Vollversammlung</h2>\n[rsr_zugang_naechste_sitzung]\n\n<h2>Häufige Fragen</h2>\n<div class=\"faq\">\n  <details><summary>Mein Code funktioniert nicht.</summary><div><p>Sprich das Sitzungsteam am Eingang an. Es kann dich auch ohne Code einchecken. Vorher kannst du im <a href=\"/rsr-portal\">Selbstservice-Portal</a> prüfen, ob deine Daten stimmen.</p></div></details>\n  <details><summary>Ich bin Stellvertretung. Kann ich einchecken?</summary><div><p>Ja. Wenn du für eine Delegierte oder einen Delegierten deiner Schule einspringst, checkst du mit deinem eigenen Code ein. Das RSR-System erkennt, dass du stimmberechtigt bist.</p></div></details>\n  <details><summary>Wird gespeichert, wann ich komme und gehe?</summary><div><p>Gespeichert wird nur, dass du an der Sitzung teilgenommen hast. Das brauchen wir für Beschlussfähigkeit, Fahrtkosten und Bescheinigungen. Mehr dazu in der <a href=\"/datenschutz/\">Datenschutzerklärung</a>.</p></div></details>\n</div>\n<!-- /wp:html -->"
   },
   {
     "slug": "abstimmungen",
@@ -188,68 +203,74 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"Z10\" titel=\"Code-Abstimmungen\" stufe=\"3\"]Der Einstieg zu laufenden Abstimmungen führt ins RSR-System. Ergebnisse erscheinen hier nach Abschluss.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<p>In Sitzungen und zwischen den Sitzungen stimmen die Delegierten mit einem Abstimmungs-Code ab. Abgestimmt wird im RSR-System, nicht auf dieser Homepage. Hier siehst du, was gerade läuft und wie abgeschlossene Abstimmungen ausgegangen sind.</p>\n[rsr_abstimmungen]\n<!-- /wp:html -->"
   },
   {
     "slug": "wer-vertritt-meine-schule",
     "titel": "Wer vertritt meine Schule?",
     "kicker": "Delegierte",
-    "lead": "Such deine Schule und sieh, wer sie im RSR vertritt.",
+    "lead": "Such deine Schule und sieh, wer sie in der Wahlperiode [rsr_wahlperiode] im Regionsschülerrat Hannover vertritt.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"Z2\" titel=\"Suche nach Delegierten\" stufe=\"2\"]Hier erscheinen die Delegierten jeder Schule mit Vornamen, Rolle und Amtszeit, aber nur mit Einwilligung. Ohne Einwilligung zeigen wir nur die Rolle. Welche Schulen Delegierte gemeldet haben, siehst du schon jetzt im <a href=\"/schulen/\">Schulverzeichnis</a>.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2 class=\"sr-only\">Schule auswählen</h2>\n[rsr_wer_vertritt]\n<div class=\"kachel zg-warum\">\n  <h3>Warum stehen nicht überall Namen?</h3>\n  <p>Viele Delegierte sind minderjährig. Ihren Vornamen zeigen wir nur, wenn sie zugestimmt haben, unter 16 Jahren auch ihre Eltern. Ohne Zustimmung siehst du nur die Rolle. Deine Schule fehlt oder es stimmt etwas nicht? Dann hilft dir deine SV weiter.</p>\n  <p class=\"kachel__link\"><a href=\"/schulen/\">Alle Schulen im Schulverzeichnis</a></p>\n</div>\n<!-- /wp:html -->"
   },
   {
     "slug": "wissen",
     "titel": "Wissen für SVen",
     "kicker": "Leitfäden und Vorlagen",
-    "lead": "Leitfäden, Vorlagen und Antworten zu Schülerrechten für Schulsprecherinnen und Schulsprecher.",
+    "lead": "Leitfäden, Vorlagen und Antworten zu deinen Rechten: für Schulsprecherinnen und Schulsprecher und alle, die in der Schülervertretung mitmachen.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"W3\" titel=\"Wissensbereich für Schülervertretungen\" stufe=\"2\"]Leitfäden zu NSchG und SchülerWO, Vorlagen für Einladungen und Protokolle und eine FAQ zu Schülerrechten kommen hierher.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2>Leitfäden</h2>\n<p>Schritt für Schritt erklärt, aus der Praxis von Schülervertretungen in der Region.</p>\n<div class=\"grid grid--2 mm-kacheln\">\n  <div class=\"kachel kachel--link\">\n    <span class=\"label\">Leitfaden</span>\n    <h3><a class=\"kachel__ziel\" href=\"/wissen-erste-sitzung/\">Deine erste Schülerratssitzung</a></h3>\n    <p>Von der Einladung über die Tagesordnung bis zum Protokoll.</p>\n  </div>\n  <div class=\"kachel kachel--link\">\n    <span class=\"label\">Leitfaden</span>\n    <h3><a class=\"kachel__ziel\" href=\"/wissen-antraege/\">Anträge schreiben</a></h3>\n    <p>Wie aus einer Idee ein Antrag wird, dem andere zustimmen können.</p>\n  </div>\n  <div class=\"kachel\">\n    <span class=\"label\">Leitfaden folgt</span>\n    <h3>Mitwirkung in der Gesamtkonferenz</h3>\n    <p>Schülervertreterinnen und Schülervertreter sind Mitglieder der Gesamtkonferenz. Bereitet euch vorher im Schülerrat vor: Lest die Tagesordnung, sprecht eure Position ab und stellt eigene Anträge rechtzeitig. Ein ausführlicher Leitfaden folgt.</p>\n  </div>\n</div>\n\n<h2>Vorlagen zum Herunterladen</h2>\n<p>Die Vorlagen sind Platzhalter im PDF-Format. Pass sie an deine Schule und eure Geschäftsordnung an.</p>\n<ul class=\"liste mm-downloads\">\n  <li><h3><a href=\"/dokumente/mitmachen-vorlage-einladung.pdf\">Einladung zur Schülerratssitzung</a></h3><p class=\"meta\">PDF, 1 Seite, Vorlage (Platzhalter)</p><p>Mit vorläufiger Tagesordnung und Antragsfrist.</p></li>\n  <li><h3><a href=\"/dokumente/mitmachen-vorlage-protokoll.pdf\">Protokoll</a></h3><p class=\"meta\">PDF, 1 Seite, Vorlage (Platzhalter)</p><p>Mit Anwesenheit, Beschlüssen, Abstimmungsergebnissen und Aufgaben.</p></li>\n  <li><h3><a href=\"/dokumente/mitmachen-vorlage-antrag.pdf\">Antrag</a></h3><p class=\"meta\">PDF, 1 Seite, Vorlage (Platzhalter)</p><p>Mit Antragstext, Begründung und weiterem Vorgehen.</p></li>\n</ul>\n\n<h2>Häufige Fragen zu Schülerrechten</h2>\n<div class=\"hinweis\">\n  <p class=\"hinweis__titel\">Beispieltext, vor Veröffentlichung prüfen</p>\n  <p>Die Antworten sind allgemein gehalten und ersetzen keine Rechtsberatung. Maßgeblich sind das Niedersächsische Schulgesetz (NSchG), die Wahlordnung für Schülervertretungen und die Geschäftsordnung deiner Schule. Im Zweifel frag deine SV-Lehrkraft, die Schulleitung oder uns.</p>\n</div>\n<div class=\"faq\">\n  <details><summary>Was darf die Schülervertretung?</summary><div><p>Die Schülervertretung vertritt die Interessen der Schülerinnen und Schüler gegenüber Schulleitung, Lehrkräften und Konferenzen. Sie kann sich eigene Themen setzen, Veranstaltungen planen und eigene Vorschläge in die Gremien der Schule einbringen. Grundlage ist das Niedersächsische Schulgesetz.</p></div></details>\n  <details><summary>Wer sitzt im Schülerrat?</summary><div><p>In der Regel die Klassensprecherinnen und Klassensprecher und in der Oberstufe die gewählten Vertretungen der Jahrgänge. Der Schülerrat wählt die Schulsprecherin oder den Schulsprecher. Wie genau gewählt wird, regelt die Wahlordnung für Schülervertretungen.</p></div></details>\n  <details><summary>Dürfen wir uns während der Unterrichtszeit treffen?</summary><div><p>Sitzungen der Schülervertretung sind in einem gewissen Umfang auch während der Unterrichtszeit möglich. Die Einzelheiten sprecht ihr am besten mit der Schulleitung ab und haltet sie fest, zum Beispiel in eurer Geschäftsordnung.</p></div></details>\n  <details><summary>Haben wir eine Stimme in der Gesamtkonferenz?</summary><div><p>Ja. Schülervertreterinnen und Schülervertreter sind stimmberechtigte Mitglieder der Gesamtkonferenz und weiterer Gremien wie Fachkonferenzen und Schulvorstand. Wie viele Sitze es gibt, hängt von der Größe der Schule ab. Bei einzelnen Themen, etwa Zeugnis- und Versetzungsfragen, gelten Ausnahmen.</p></div></details>\n  <details><summary>Muss uns die Schulleitung informieren?</summary><div><p>Die Schülervertretung hat ein Recht auf Information über Angelegenheiten der Schule, die die Schülerinnen und Schüler betreffen. Fragt konkret nach und bittet um Unterlagen rechtzeitig vor Konferenzen.</p></div></details>\n  <details><summary>Wer unterstützt uns?</summary><div><p>Ihr könnt eine Lehrkraft eures Vertrauens als Beratung wählen, oft SV-Lehrkraft genannt. Außerdem helfen der Regionsschülerrat Hannover und der Landesschülerrat Niedersachsen mit Informationen und Seminaren.</p></div></details>\n</div>\n\n<h2>Frage nicht dabei?</h2>\n<p>Schreib uns an [rsr_mail art=\"vorstand\"] oder komm zu einem unserer <a href=\"/veranstaltungen/\">Seminare</a>.</p>\n<!-- /wp:html -->"
   },
   {
     "slug": "positionen",
     "titel": "Positionen",
     "kicker": "Wofür wir stehen",
-    "lead": "Unsere Positionen und Kampagnen, jeweils mit Beschlusslage und Stand.",
+    "lead": "Die Positionen des Regionsschülerrats Hannover beruhen auf Beschlüssen der Vollversammlung. Hier sehen Sie je Thema, was wir fordern und wie weit die Umsetzung ist.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"W4\" titel=\"Positionen und Kampagnen\" stufe=\"3\"]Je Thema eine Seite mit Beschlusslage, Status und Verweis auf den Beschluss im Archiv.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2 class=\"sr-only\">Themen</h2>\n<p>Jede Position verweist auf den zugrunde liegenden Beschluss im <a href=\"/beschluesse/\">Beschlussarchiv</a>. Der Status zeigt, wie weit ein Thema ist:</p>\n<ul class=\"mm-legende\">\n  <li><span class=\"mm-status mm-status--beschlossen\"><span class=\"sr-only\">Status: </span>beschlossen</span> Die Vollversammlung hat die Position beschlossen, Gespräche beginnen.</li>\n  <li><span class=\"mm-status mm-status--in-beratung\"><span class=\"sr-only\">Status: </span>in Beratung</span> Zuständige Stellen beraten über unsere Forderungen.</li>\n  <li><span class=\"mm-status mm-status--umgesetzt\"><span class=\"sr-only\">Status: </span>umgesetzt</span> Die Forderung ist umgesetzt, wir verfolgen die Wirkung.</li>\n</ul>\n<div class=\"grid grid--2 mm-kacheln mm-positionen\">\n  <div class=\"kachel kachel--link\">\n    <span class=\"label\">Mobilität</span>\n    <h3><a class=\"kachel__ziel\" href=\"/position-schuelerbefoerderung/\">Schülerbeförderung</a></h3>\n    <p>Busse auch nach der 8. Stunde, damit Ganztag und AGs nicht am Fahrplan scheitern.</p>\n    <p class=\"mm-kachelfuss\"><span class=\"mm-status mm-status--beschlossen\"><span class=\"sr-only\">Status: </span>beschlossen</span> <span class=\"meta\">Beschluss vom 27. November 2026</span></p>\n  </div>\n  <div class=\"kachel kachel--link\">\n    <span class=\"label\">Digitalisierung</span>\n    <h3><a class=\"kachel__ziel\" href=\"/position-wlan/\">WLAN in allen Klassenräumen</a></h3>\n    <p>Stabiles WLAN in jedem Klassenraum bis 2028, nicht nur im Lehrerzimmer.</p>\n    <p class=\"mm-kachelfuss\"><span class=\"mm-status mm-status--in-beratung\"><span class=\"sr-only\">Status: </span>in Beratung</span> <span class=\"meta\">Beschluss vom 3. Juni 2026</span></p>\n  </div>\n  <div class=\"kachel kachel--link\">\n    <span class=\"label\">Klima</span>\n    <h3><a class=\"kachel__ziel\" href=\"/position-klimaschutz/\">Klimaschutz an Schulen</a></h3>\n    <p>Ein jährlicher Klimaschutz-Schulgipfel mit Region und Schulträgern.</p>\n    <p class=\"mm-kachelfuss\"><span class=\"mm-status mm-status--umgesetzt\"><span class=\"sr-only\">Status: </span>umgesetzt</span> <span class=\"meta\">Beschluss vom 20. November 2025</span></p>\n  </div>\n</div>\n<h2>Direkt zu den Beschlüssen</h2>\n<ul>\n  <li><a href=\"/beschluss-b-2026-07/\">Busverbindungen nach der 8. Stunde</a> (27. November 2026)</li>\n  <li><a href=\"/beschluss-b-2026-03/\">WLAN in allen Klassenräumen bis 2028</a> (3. Juni 2026)</li>\n  <li><a href=\"/beschluss-b-2025-11/\">Klimaschutz-Schulgipfel jährlich</a> (20. November 2025)</li>\n</ul>\n<h2>Kontakt</h2>\n<p>Für Gespräche über unsere Positionen erreichen Sie den Vorstand unter [rsr_mail art=\"vorstand\"], Medien wenden sich an [rsr_mail art=\"presse\"].</p>\n<!-- /wp:html -->"
   },
   {
     "slug": "veranstaltungen",
     "titel": "Veranstaltungen",
     "kicker": "Seminare und Aktionen",
-    "lead": "Seminare, Workshops und Aktionen des RSR außerhalb der Sitzungen.",
+    "lead": "Seminare, Workshops und Aktionen des RSR außerhalb der Sitzungen. Melde dich direkt hier an.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"W5\" titel=\"Veranstaltungen mit Anmeldung\" stufe=\"3\"]Hier kannst du dich künftig direkt zu Seminaren und Aktionen anmelden.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2>Nächste Termine</h2>\n[rsr_veranstaltungen]\n<h2>Gut zu wissen</h2>\n<div class=\"faq\">\n  <details><summary>Kostet die Teilnahme etwas?</summary><div><p>Nein. Unsere Veranstaltungen sind kostenlos. Fahrtkosten erstatten wir nach unserer Geschäftsordnung.</p></div></details>\n  <details><summary>Ich bin unter 16. Darf ich mitmachen?</summary><div><p>Ja. Du brauchst dafür das Einverständnis deiner Eltern. Die <a href=\"/dokumente/mitmachen-vorlage-einverstaendnis.pdf\">Vorlage für das Einverständnis</a> (PDF) lässt du unterschreiben und gibst sie bei der Veranstaltung ab.</p></div></details>\n  <details><summary>Bekomme ich dafür frei?</summary><div><p>Liegt eine Veranstaltung in der Unterrichtszeit, sprich vorher mit deiner Schule. Wir stellen dir gern eine Teilnahmebescheinigung aus.</p></div></details>\n  <details><summary>Was passiert mit meinen Angaben?</summary><div><p>Wir nutzen sie nur, um die Veranstaltung zu organisieren, und löschen sie 30 Tage danach. Mehr in der <a href=\"/datenschutz/\">Datenschutzerklärung</a>.</p></div></details>\n</div>\n<p style=\"margin-top:24px\">Keine Veranstaltung mehr verpassen: <a href=\"/newsletter/\">Newsletter abonnieren</a>.</p>\n<!-- /wp:html -->"
   },
   {
     "slug": "newsletter",
     "titel": "Newsletter",
     "kicker": "Immer informiert",
-    "lead": "Neuigkeiten aus dem RSR per E-Mail, getrennt für Schulen und für Schülerinnen und Schüler.",
+    "lead": "Neuigkeiten aus dem Regionsschülerrat Hannover per E-Mail, getrennt für Schulen und für Schülerinnen und Schüler. Etwa einmal im Monat, jederzeit abbestellbar.",
     "layout": "standard",
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n[rsr_folgt feature=\"W6\" titel=\"Newsletter mit Double-Opt-in\" stufe=\"2\"]Die Anmeldung folgt. Bis dahin findest du alle Neuigkeiten unter <a href=\"/aktuelles/\">Aktuelles</a>.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<h2>Zwei Newsletter zur Auswahl</h2>\n<div class=\"grid grid--2 mm-kacheln\">\n  <div class=\"kachel\">\n    <span class=\"label\">Für Schulen</span>\n    <h3>SV-Lehrkräfte und Schulleitungen</h3>\n    <p>Fristen für die Schul-Eintragung, Sitzungstermine, Beschlüsse mit Bedeutung für Schulen und Angebote für SV-Lehrkräfte.</p>\n  </div>\n  <div class=\"kachel\">\n    <span class=\"label\">Für Schüler*innen</span>\n    <h3>Schülerinnen und Schüler</h3>\n    <p>Seminare und Aktionen, neue Leitfäden, Ergebnisse aus den Vollversammlungen und Wege zum Mitmachen.</p>\n  </div>\n</div>\n\n<h2 id=\"anmelden\">Anmelden</h2>\n[rsr_newsletter_formular]\n\n<h2>So funktioniert die Anmeldung</h2>\n<p>Wir verwenden das Double-Opt-in-Verfahren. So stellen wir sicher, dass niemand eine fremde Adresse eintragen kann.</p>\n<ol class=\"schritte\">\n  <li><div><h3>Formular absenden</h3><p>Du wählst einen oder beide Newsletter und gibst deine E-Mail-Adresse an.</p></div></li>\n  <li><div><h3>Bestätigungsmail öffnen</h3><p>Du bekommst eine E-Mail mit einem Bestätigungslink. Erst wenn du darauf klickst, bist du angemeldet. Bestätigst du nicht innerhalb von 7 Tagen, löschen wir deine Adresse wieder.</p></div></li>\n  <li><div><h3>Newsletter lesen, jederzeit abmelden</h3><p>In jeder Ausgabe steht ein Abmeldelink. Ein Klick genügt, dann löschen wir deine Adresse.</p></div></li>\n</ol>\n\n<h2>Datenschutz</h2>\n<p>Wir speichern nur deine E-Mail-Adresse, die gewählten Newsletter und den Zeitpunkt der Bestätigung. Wir geben nichts weiter und messen nicht, ob du Mails öffnest. Mehr in der <a href=\"/datenschutz/\">Datenschutzerklärung</a>.</p>\n<p>Lieber ohne E-Mail? Alle Neuigkeiten stehen auch unter <a href=\"/aktuelles/\">Aktuelles</a>.</p>\n<!-- /wp:html -->"
   },
   {
     "slug": "en",
@@ -260,8 +281,9 @@
     "klasse": "",
     "lang": "en",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
-    "inhalt": "<!-- wp:html -->\n<p>We speak for students towards the Hanover Region, the school authorities and the Lower Saxony State Student Council. Every secondary school sends delegates. Together they form the general assembly, which elects a board.</p>\n<p>Contact: [rsr_mail art=\"allgemein\"]</p>\n[rsr_folgt feature=\"W8\" titel=\"More pages in English\" stufe=\"3\"]Core pages will be available in English, later also in other languages spoken in the region, such as Turkish, Arabic and Ukrainian.[/rsr_folgt]\n<!-- /wp:html -->"
+    "inhalt": "<!-- wp:html -->\n<nav class=\"sprachwahl\" aria-label=\"English pages\">\n  <ul class=\"sprachwahl__seiten\"><li><a href=\"/en/\" aria-current=\"page\">Overview</a></li><li><a href=\"/en-about/\">About us</a></li><li><a href=\"/en-get-involved/\">Get involved</a></li><li><a href=\"/en-contact/\">Contact</a></li></ul>\n  <p class=\"sprachwahl__de\" lang=\"de\">Auf Deutsch: <a href=\"/\" hreflang=\"de\">Startseite</a></p>\n</nav>\n<h2>Who we are</h2>\n<p>The Regionsschülerrat Hannover (RSR) is the elected student council for the whole Hanover Region. Every secondary school sends delegates. Together they form the general assembly, which takes decisions and elects a board. We speak for students towards the Hanover Region, the city of Hanover and the other municipalities that run the schools.</p>\n\n<h2>In English</h2>\n<ul class=\"grid grid--3 einstiege-en\">\n  <li class=\"kachel kachel--link\"><h3><a class=\"kachel__ziel\" href=\"/en-about/\">About us</a></h3><p>What the RSR does and how it is organised.</p></li>\n  <li class=\"kachel kachel--link\"><h3><a class=\"kachel__ziel\" href=\"/en-get-involved/\">Get involved</a></h3><p>Become a delegate, join a working group or raise an issue.</p></li>\n  <li class=\"kachel kachel--link\"><h3><a class=\"kachel__ziel\" href=\"/en-contact/\">Contact</a></h3><p>How to reach us. You can write to us in English.</p></li>\n</ul>\n\n<h2>More languages coming soon</h2>\n<p>We are preparing information in other languages spoken in the Hanover Region:</p>\n<ul class=\"sprachen-bald\">\n  <li><span lang=\"tr\">Türkçe</span> <span class=\"klein\">(Turkish)</span></li>\n  <li><span lang=\"ar\" dir=\"rtl\">العربية</span> <span class=\"klein\">(Arabic)</span></li>\n  <li><span lang=\"uk\">Українська</span> <span class=\"klein\">(Ukrainian)</span></li>\n</ul>\n<!-- /wp:html -->"
   },
   {
     "slug": "suche",
@@ -272,6 +294,7 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n[rsr_suche]\n<!-- /wp:html -->"
   },
@@ -284,6 +307,7 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n<p class=\"hinweis\">Entwurf mit Platzhaltern. Vor Veröffentlichung rechtlich prüfen und Angaben in eckigen Klammern ersetzen.</p>\n<h2>Angaben nach § 5 DDG</h2>\n<p>[rsr_anschrift]</p>\n<p>Vertreten durch den Vorstand, vertretungsberechtigt: [Name der vertretungsberechtigten Person]</p>\n<h2>Kontakt</h2>\n<p>E-Mail: [rsr_mail art=\"allgemein\"]</p>\n<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>\n<p>[Name, Anschrift]</p>\n<h2>Haftung für Links</h2>\n<p>Unsere Seiten enthalten Links zu Websites Dritter. Für deren Inhalte sind ausschließlich deren Betreiber verantwortlich.</p>\n<h2>Logo, Schrift und Karte</h2>\n<p>Logo: Regionsschülerrat Hannover. Schrift: Barlow von Jeremy Tribby, SIL Open Font License.</p>\n<p>Karte im Schulverzeichnis: Grenzen der Region Hannover und ihrer Städte und Gemeinden aus den Verwaltungsgrenzen der Overture Maps Foundation, die auf OpenStreetMap beruhen. © OpenStreetMap-Mitwirkende, Overture Maps Foundation, Lizenz: <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\">Open Database License (ODbL) 1.0</a>. Wir haben die Grenzen vereinfacht und als Grafik aufbereitet.</p>\n<h2>Bildnachweise</h2>\n<p>Die Fotos stammen von Wikimedia Commons. Sie stehen unter freien Lizenzen; bei Creative-Commons-Lizenzen mit „BY“ nennen wir die Urheberinnen und Urheber.</p>\n[rsr_bildnachweise]\n<!-- /wp:html -->"
   },
@@ -296,6 +320,7 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n<p class=\"hinweis\">Entwurf. Vor Veröffentlichung von der oder dem Datenschutzbeauftragten prüfen lassen.</p>\n<h2>Das Wichtigste in Kürze</h2>\n<ul>\n  <li>Diese Homepage setzt keine Cookies zu Werbe- oder Analysezwecken und nutzt kein Tracking.</li>\n  <li>Schriften liegen auf unserem Server. Es werden keine Daten an Google oder andere Anbieter übertragen.</li>\n  <li>Die Karte im Schulverzeichnis ist eine Grafik von unserem eigenen Server. Sie lädt nichts von anderen Anbietern.</li>\n  <li>Personen erscheinen nur mit dokumentierter Einwilligung, unter 16 Jahren zusätzlich der Erziehungsberechtigten.</li>\n</ul>\n<h2>Verantwortliche Stelle</h2>\n<p>[rsr_anschrift]<br>E-Mail: [rsr_mail art=\"datenschutz\"]</p>\n<h2>Aufruf der Website</h2>\n<p>Beim Aufruf verarbeitet der Webserver technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Server-Protokolle werden nach [7] Tagen gelöscht.</p>\n<h2>Karte im Schulverzeichnis</h2>\n<p>Die Karte der Mitgliedsschulen erzeugen wir auf unserem eigenen Server als Grafik. Beim Anzeigen werden keine Daten an Kartendienste oder andere Dritte übertragen. Die Kartengrundlage stammt aus OpenStreetMap-Daten (siehe Impressum).</p>\n<h2>Personen auf dieser Website</h2>\n<p>Namen und Fotos von Delegierten und Vorstandsmitgliedern stammen aus dem RSR-System. Sie erscheinen nur mit dokumentierter Einwilligung. Ohne Einwilligung zeigen wir nur die Rolle. Eine Einwilligung lässt sich jederzeit im Selbstservice-Portal widerrufen; die Daten verschwinden dann bei der nächsten Aktualisierung von dieser Website. Nach Ende der Amtszeit löschen wir Namen nach [Frist].</p>\n<h2>Kontaktformular und Anliegen</h2>\n<p>Wenn Sie uns über ein Formular schreiben, speichern wir Ihre Angaben, um das Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. e DSGVO bzw. lit. a). Anonyme Anliegen enthalten keinen Namen und keine E-Mail-Adresse. Wir löschen Nachrichten nach 12 Monaten. Zum Schutz vor Spam nutzen wir ein unsichtbares Feld und eine Zeitprüfung, keinen Dienst von Dritten.</p>\n<h2>Ihre Rechte</h2>\n<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine Einwilligung zu widerrufen. Sie können sich bei der Landesbeauftragten für den Datenschutz Niedersachsen beschweren.</p>\n<!-- /wp:html -->"
   },
@@ -308,7 +333,150 @@
     "klasse": "",
     "lang": "de",
     "foto": "",
+    "brotkrumen": [],
     "startseite": false,
     "inhalt": "<!-- wp:html -->\n<p class=\"hinweis\">Entwurf. Stand und Prüfergebnis nach dem Test vor Veröffentlichung eintragen.</p>\n<p>Der Regionsschülerrat Hannover ist bemüht, seine Website barrierefrei zugänglich zu machen. Grundlage sind die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) und die WCAG 2.1 auf Stufe AA.</p>\n<h2>Stand der Vereinbarkeit</h2>\n<p>Diese Website ist [vollständig / teilweise] mit den Anforderungen vereinbar. Geprüft wurde am [Datum] mit automatischen Tests (axe) sowie mit Tastatur und Screenreader.</p>\n<h2>Was wir umgesetzt haben</h2>\n<ul>\n  <li>Alle Funktionen sind mit der Tastatur bedienbar, der Fokus ist sichtbar.</li>\n  <li>Texte erreichen mindestens ein Kontrastverhältnis von 4,5:1.</li>\n  <li>Die Karte im Schulverzeichnis hat eine gleichwertige Tabelle. Jeder Punkt auf der Karte ist ein Link zur Zeile der Schule in der Tabelle; gemeldete und nicht gemeldete Schulen unterscheiden sich in der Form, nicht nur in der Farbe.</li>\n  <li>Über uns und Mitmachen gibt es in <a href=\"/leichte-sprache/\">Leichter Sprache</a>.</li>\n</ul>\n<h2>Nicht barrierefreie Inhalte</h2>\n<p>[Ältere PDF-Dokumente sind möglicherweise nicht vollständig barrierefrei.]</p>\n<h2>Barriere melden</h2>\n<p>Ist Ihnen eine Barriere aufgefallen? Schreiben Sie an [rsr_mail art=\"allgemein\"]. Wir antworten innerhalb von zwei Wochen.</p>\n<h2>Schlichtungsverfahren</h2>\n<p>Erhalten Sie keine zufriedenstellende Antwort, können Sie sich an die Schlichtungsstelle nach dem Niedersächsischen Behindertengleichstellungsgesetz wenden. [Kontaktdaten der Schlichtungsstelle]</p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "wissen-erste-sitzung",
+    "titel": "Deine erste Schülerratssitzung",
+    "kicker": "Leitfaden",
+    "lead": "So bereitest du die erste Sitzung des Schülerrats vor, leitest sie und sorgst dafür, dass danach etwas passiert.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "de",
+    "foto": "",
+    "brotkrumen": [
+      [
+        "/wissen/",
+        "Wissen für SVen"
+      ]
+    ],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<h2>Vor der Sitzung</h2>\n<ol class=\"schritte\">\n  <li><div><h3>Termin und Raum klären</h3><p>Sprich den Termin mit der Schulleitung und deiner SV-Lehrkraft ab. Such einen Raum, in den alle passen.</p></div></li>\n  <li><div><h3>Tagesordnung aufstellen</h3><p>Sammle Themen: Was liegt an, was haben Klassen gemeldet? Am Anfang stehen Begrüßung, Beschlussfähigkeit und Tagesordnung, am Ende Verschiedenes.</p></div></li>\n  <li><div><h3>Rechtzeitig einladen</h3><p>Schick die Einladung mit Tagesordnung an alle Mitglieder des Schülerrats. Welche Frist gilt, steht in eurer Geschäftsordnung. Unsere <a href=\"/dokumente/mitmachen-vorlage-einladung.pdf\">Vorlage für die Einladung</a> hilft dir dabei.</p></div></li>\n  <li><div><h3>Aufgaben verteilen</h3><p>Lege fest, wer die Sitzung leitet, wer Protokoll schreibt und wer die Redeliste führt.</p></div></li>\n</ol>\n\n<h2>In der Sitzung</h2>\n<ol class=\"schritte\">\n  <li><div><h3>Eröffnen</h3><p>Begrüße alle, stelle fest, wie viele stimmberechtigte Mitglieder da sind, und lass die Tagesordnung bestätigen.</p></div></li>\n  <li><div><h3>Redeliste führen</h3><p>Wer etwas sagen will, meldet sich und kommt der Reihe nach dran. Achte darauf, dass nicht immer dieselben reden.</p></div></li>\n  <li><div><h3>Klar abstimmen</h3><p>Lies vor jeder Abstimmung den genauen Text vor. Zähle Ja, Nein und Enthaltungen und sag das Ergebnis laut.</p></div></li>\n  <li><div><h3>Pünktlich schließen</h3><p>Fasse am Ende zusammen, wer bis wann was erledigt.</p></div></li>\n</ol>\n\n<h2>Nach der Sitzung</h2>\n<ol class=\"schritte\">\n  <li><div><h3>Protokoll verschicken</h3><p>Das Protokoll geht innerhalb einer Woche an alle. Nutze unsere <a href=\"/dokumente/mitmachen-vorlage-protokoll.pdf\">Vorlage für das Protokoll</a>.</p></div></li>\n  <li><div><h3>Ergebnisse in die Klassen bringen</h3><p>Die Klassensprecherinnen und Klassensprecher berichten in ihren Klassen. Häng die Beschlüsse am SV-Brett aus.</p></div></li>\n  <li><div><h3>Dranbleiben</h3><p>Prüf vor der nächsten Sitzung, ob die Aufgaben erledigt sind, und setz offene Punkte wieder auf die Tagesordnung.</p></div></li>\n</ol>\n<p><a href=\"/wissen/\">Zurück zu Wissen für SVen</a></p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "wissen-antraege",
+    "titel": "Anträge schreiben",
+    "kicker": "Leitfaden",
+    "lead": "Ein guter Antrag sagt genau, was passieren soll, und erklärt, warum. So schreibst du einen, dem andere zustimmen können.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "de",
+    "foto": "",
+    "brotkrumen": [
+      [
+        "/wissen/",
+        "Wissen für SVen"
+      ]
+    ],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<h2>Schritt für Schritt</h2>\n<ol class=\"schritte\">\n  <li><div><h3>Ziel klären</h3><p>Was genau soll sich ändern? Schreib es in einem Satz auf. „Mehr Mülleimer“ ist zu ungenau, „Zwei zusätzliche Mülleimer auf dem Schulhof bis zu den Osterferien“ ist klar.</p></div></li>\n  <li><div><h3>Das richtige Gremium finden</h3><p>Manches entscheidet der Schülerrat selbst, anderes die Gesamtkonferenz, der Schulvorstand oder der Schulträger. Frag im Zweifel deine SV-Lehrkraft.</p></div></li>\n  <li><div><h3>Antragstext schreiben</h3><p>Beginne mit „Der Schülerrat möge beschließen:“ und schreib dann, was passieren soll, wer handeln soll und bis wann.</p></div></li>\n  <li><div><h3>Begründen</h3><p>Erkläre kurz, warum der Antrag nötig ist. Fakten helfen: Wie viele sind betroffen? Was kostet es, wer könnte es bezahlen?</p></div></li>\n  <li><div><h3>Unterstützung suchen</h3><p>Sprich vorher mit anderen. Wer schon vor der Sitzung überzeugt ist, stimmt eher zu und hilft bei Fragen.</p></div></li>\n  <li><div><h3>Rechtzeitig einreichen</h3><p>Reich den Antrag vor der Antragsfrist ein, damit er auf die Tagesordnung kommt. Unsere <a href=\"/dokumente/mitmachen-vorlage-antrag.pdf\">Vorlage für Anträge</a> hat alle Teile schon drin.</p></div></li>\n</ol>\n\n<h2>In der Sitzung</h2>\n<ul>\n  <li>Stell den Antrag kurz vor, in höchstens zwei Minuten.</li>\n  <li>Hör dir Gegenargumente an. Änderungsanträge sind normal und oft eine Chance, mehr Zustimmung zu bekommen.</li>\n  <li>Achte darauf, dass vor der Abstimmung der endgültige Text vorgelesen wird.</li>\n</ul>\n\n<h2>Nach dem Beschluss</h2>\n<p>Ein Beschluss ist erst der Anfang. Schreib auf, wer ihn weitergibt, zum Beispiel an die Gesamtkonferenz oder die Schulleitung, und frag nach einigen Wochen nach dem Stand.</p>\n<p>Betrifft dein Thema viele Schulen in der Region? Dann schick es als <a href=\"/anliegen/\">Anliegen an den RSR</a>.</p>\n<p><a href=\"/wissen/\">Zurück zu Wissen für SVen</a></p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "position-schuelerbefoerderung",
+    "titel": "Schülerbeförderung",
+    "kicker": "Position · Mobilität",
+    "lead": "Wer bis zur 8. oder 9. Stunde Unterricht hat, muss auch danach nach Hause kommen. Der Regionsschülerrat Hannover fordert passende Busverbindungen in der ganzen Region.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "de",
+    "foto": "",
+    "brotkrumen": [
+      [
+        "/positionen/",
+        "Positionen"
+      ]
+    ],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<p class=\"mm-positionskopf\"><span class=\"mm-status mm-status--beschlossen\"><span class=\"sr-only\">Status: </span>beschlossen</span> <span class=\"meta\">Thema: Mobilität</span></p>\n<h2>Beschlusslage</h2>\n<p>Die Vollversammlung des RSR hat am 27. November 2026 beschlossen, sich für Busverbindungen nach der 8. Unterrichtsstunde an allen weiterführenden Schulen der Region einzusetzen. Anlass waren zahlreiche Anliegen aus Schulen im Umland, an denen nach 15 Uhr über eine Stunde lang kein Bus fährt.</p>\n<p><a href=\"/beschluss-b-2026-07/\">Zum Beschluss „Busverbindungen nach der 8. Stunde“ vom 27. November 2026</a></p>\n<h2>Was wir fordern</h2>\n<ul>\n  <li>An jedem Schultag mindestens eine Abfahrt innerhalb von 20 Minuten nach Ende der 8. Stunde an jeder weiterführenden Schule.</li>\n  <li>Fahrpläne werden mit den Schulen abgestimmt, bevor sie sich ändern, nicht danach.</li>\n  <li>Schülervertretungen können Lücken im Fahrplan an einer festen Stelle bei der Region melden.</li>\n</ul>\n<h2>Stand und Zeitplan</h2>\n<p>Aktueller Stand: <strong>beschlossen</strong>.</p>\n<ol class=\"mm-zeitleiste\">\n  <li><p class=\"mm-zeitleiste__wann\">September 2026</p><p>Umfrage unter den Delegierten: Fahrplanlücken an 23 Schulen gemeldet (Beispielzahl).</p></li>\n  <li><p class=\"mm-zeitleiste__wann\">27. November 2026</p><p>Beschluss der Vollversammlung.</p></li>\n  <li class=\"ist-aktuell\"><p class=\"mm-zeitleiste__wann\">Dezember 2026 <span class=\"tag\">Aktueller Schritt</span></p><p>Übergabe der Forderungen an die Region Hannover als Aufgabenträger des Nahverkehrs.</p></li>\n  <li><p class=\"mm-zeitleiste__wann\">Frühjahr 2027</p><p>Gespräch mit der Region zum Fahrplanwechsel.</p></li>\n</ol>\n<h2>Kontakt</h2>\n<p>Fragen zu dieser Position beantwortet der Vorstand unter [rsr_mail art=\"vorstand\"]. Für Medienanfragen nutzen Sie bitte [rsr_mail art=\"presse\"].</p>\n<p><a href=\"/positionen/\">Alle Positionen</a></p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "position-wlan",
+    "titel": "WLAN in allen Klassenräumen",
+    "kicker": "Position · Digitalisierung",
+    "lead": "Digitale Bildung braucht ein Netz, das im Unterricht funktioniert. Der Regionsschülerrat Hannover fordert WLAN in allen Klassenräumen bis 2028.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "de",
+    "foto": "",
+    "brotkrumen": [
+      [
+        "/positionen/",
+        "Positionen"
+      ]
+    ],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<p class=\"mm-positionskopf\"><span class=\"mm-status mm-status--in-beratung\"><span class=\"sr-only\">Status: </span>in Beratung</span> <span class=\"meta\">Thema: Digitalisierung</span></p>\n<h2>Beschlusslage</h2>\n<p>Die Vollversammlung hat am 3. Juni 2026 beschlossen, dass sich der RSR bei den Schulträgern in der Region für leistungsfähiges WLAN in allen Klassenräumen bis Ende 2028 einsetzt. Die Schulträger beraten derzeit über ihre Haushalte und Förderanträge.</p>\n<p><a href=\"/beschluss-b-2026-03/\">Zum Beschluss „WLAN in allen Klassenräumen bis 2028“ vom 3. Juni 2026</a></p>\n<h2>Was wir fordern</h2>\n<ul>\n  <li>WLAN in jedem Klassen- und Fachraum, ausgelegt auf eine ganze Klasse gleichzeitig.</li>\n  <li>Ein verbindlicher Zeitplan je Schulträger, öffentlich einsehbar.</li>\n  <li>Ansprechpersonen für Störungen an jeder Schule, damit Probleme nicht wochenlang liegen bleiben.</li>\n</ul>\n<h2>Stand und Zeitplan</h2>\n<p>Aktueller Stand: <strong>in Beratung</strong>.</p>\n<ol class=\"mm-zeitleiste\">\n  <li><p class=\"mm-zeitleiste__wann\">3. Juni 2026</p><p>Beschluss der Vollversammlung.</p></li>\n  <li><p class=\"mm-zeitleiste__wann\">Herbst 2026</p><p>Schreiben an alle Schulträger in der Region, Antworten von 14 Trägern (Beispielzahl).</p></li>\n  <li class=\"ist-aktuell\"><p class=\"mm-zeitleiste__wann\">Winter 2026/2027 <span class=\"tag\">Aktueller Schritt</span></p><p>Beratung in den Haushalten der Schulträger.</p></li>\n  <li><p class=\"mm-zeitleiste__wann\">Ende 2028</p><p>Ziel: WLAN in allen Klassenräumen.</p></li>\n</ol>\n<h2>Kontakt</h2>\n<p>Fragen zu dieser Position beantwortet der Vorstand unter [rsr_mail art=\"vorstand\"]. Für Medienanfragen nutzen Sie bitte [rsr_mail art=\"presse\"].</p>\n<p><a href=\"/positionen/\">Alle Positionen</a></p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "position-klimaschutz",
+    "titel": "Klimaschutz an Schulen",
+    "kicker": "Position · Klima",
+    "lead": "Schulen in der Region haben viele gute Klimaschutz-Ideen. Der Regionsschülerrat Hannover bringt sie einmal im Jahr mit Region und Schulträgern an einen Tisch.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "de",
+    "foto": "",
+    "brotkrumen": [
+      [
+        "/positionen/",
+        "Positionen"
+      ]
+    ],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<p class=\"mm-positionskopf\"><span class=\"mm-status mm-status--umgesetzt\"><span class=\"sr-only\">Status: </span>umgesetzt</span> <span class=\"meta\">Thema: Klima</span></p>\n<h2>Beschlusslage</h2>\n<p>Die Vollversammlung hat am 20. November 2025 beschlossen, jährlich einen Klimaschutz-Schulgipfel zu veranstalten. Der erste Gipfel hat im Frühjahr 2026 stattgefunden, der nächste ist geplant.</p>\n<p><a href=\"/beschluss-b-2025-11/\">Zum Beschluss „Klimaschutz-Schulgipfel jährlich“ vom 20. November 2025</a></p>\n<h2>Was wir fordern</h2>\n<ul>\n  <li>Ein fester jährlicher Termin, zu dem Region und Schulträger Rückmeldung zu den Vorschlägen der Schulen geben.</li>\n  <li>Energiedaten der Schulgebäude werden den Schulen zugänglich gemacht.</li>\n  <li>Schulen, die Klimaschutz-Projekte umsetzen, werden dabei unterstützt.</li>\n</ul>\n<h2>Stand und Zeitplan</h2>\n<p>Aktueller Stand: <strong>umgesetzt</strong>.</p>\n<ol class=\"mm-zeitleiste\">\n  <li><p class=\"mm-zeitleiste__wann\">20. November 2025</p><p>Beschluss der Vollversammlung.</p></li>\n  <li><p class=\"mm-zeitleiste__wann\">Frühjahr 2026</p><p>Erster Klimaschutz-Schulgipfel.</p></li>\n  <li class=\"ist-aktuell\"><p class=\"mm-zeitleiste__wann\">18. März 2027 <span class=\"tag\">Aktueller Schritt</span></p><p>Zweiter Klimaschutz-Schulgipfel, Anmeldung unter Veranstaltungen.</p></li>\n</ol>\n<h2>Kontakt</h2>\n<p>Fragen zu dieser Position beantwortet der Vorstand unter [rsr_mail art=\"vorstand\"]. Für Medienanfragen nutzen Sie bitte [rsr_mail art=\"presse\"].</p>\n<p><a href=\"/positionen/\">Alle Positionen</a></p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "en-about",
+    "titel": "About us",
+    "kicker": "Who we are",
+    "lead": "The Regional Student Council Hanover is the elected representation of students at all secondary schools in the Hanover Region.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "en",
+    "foto": "",
+    "brotkrumen": [],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<nav class=\"sprachwahl\" aria-label=\"English pages\">\n  <ul class=\"sprachwahl__seiten\"><li><a href=\"/en/\">Overview</a></li><li><a href=\"/en-about/\" aria-current=\"page\">About us</a></li><li><a href=\"/en-get-involved/\">Get involved</a></li><li><a href=\"/en-contact/\">Contact</a></li></ul>\n  <p class=\"sprachwahl__de\" lang=\"de\">Auf Deutsch: <a href=\"/ueber-uns/\" hreflang=\"de\">Über uns</a></p>\n</nav>\n<h2>What we do</h2>\n<p>The Lower Saxony Education Act (Niedersächsisches Schulgesetz, NSchG) provides for student councils beyond the individual school. In the Hanover Region, this is the Regionsschülerrat.</p>\n<ul>\n  <li>We represent students towards the Hanover Region, the city of Hanover and the municipalities that run the schools.</li>\n  <li>We are consulted on issues that affect many schools, such as school planning, school transport and equipment.</li>\n  <li>We elect representatives for the Lower Saxony State Student Council.</li>\n  <li>We support student councils at schools with knowledge, templates and exchange.</li>\n</ul>\n\n<h2>How we are organised</h2>\n<h3>General assembly</h3>\n<p>The student council of every secondary school elects delegates. All delegates together form the general assembly. It is the highest body of the RSR, debates motions and takes decisions. It meets several times per school year.</p>\n<h3>Board</h3>\n<p>At the start of each term, the general assembly elects the board. The board runs day-to-day business, prepares the meetings and represents the RSR in public.</p>\n<h3>Working groups</h3>\n<p>In working groups, delegates and other interested students prepare topics such as transport, digital learning or climate protection.</p>\n\n<h2>Independent and non-partisan</h2>\n<p>The RSR is not tied to any political party. We speak for students, not for organisations. Our rules of procedure are available in German: <a href=\"/dokumente/geschaeftsordnung.pdf\" hreflang=\"de\">Geschäftsordnung (PDF, German)</a>.</p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "en-get-involved",
+    "titel": "Get involved",
+    "kicker": "Your way into the RSR",
+    "lead": "You want things to change at schools in the region? Here are three ways to get involved.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "en",
+    "foto": "",
+    "brotkrumen": [],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<nav class=\"sprachwahl\" aria-label=\"English pages\">\n  <ul class=\"sprachwahl__seiten\"><li><a href=\"/en/\">Overview</a></li><li><a href=\"/en-about/\">About us</a></li><li><a href=\"/en-get-involved/\" aria-current=\"page\">Get involved</a></li><li><a href=\"/en-contact/\">Contact</a></li></ul>\n  <p class=\"sprachwahl__de\" lang=\"de\">Auf Deutsch: <a href=\"/mitmachen/\" hreflang=\"de\">Mitmachen</a></p>\n</nav>\n<h2>Three ways</h2>\n<ol class=\"schritte\">\n  <li>\n    <div>\n      <h3>Become a delegate</h3>\n      <p>Every school sends delegates to the RSR. They are elected by the student council of your school, usually at the start of the school year. Talk to your head students or the teacher who supports the student council.</p>\n      <p><span class=\"frist\">Registration deadline: 15 January 2027</span></p>\n    </div>\n  </li>\n  <li>\n    <div>\n      <h3>Join a working group</h3>\n      <p>Working groups prepare topics such as transport, digital learning or climate protection. You do not need to be a delegate. Tell us which topic interests you and we will invite you to the next meeting.</p>\n    </div>\n  </li>\n  <li>\n    <div>\n      <h3>Run for the board</h3>\n      <p>The board is elected by the general assembly at the start of each term. If you are a delegate, you can stand as a candidate.</p>\n    </div>\n  </li>\n</ol>\n\n<h2>Just want to raise an issue?</h2>\n<p>You do not have to be part of the RSR. Send us your issue, anonymously if you like. The form is in German, but you can also write to us in English by email: [rsr_mail art=\"allgemein\"]</p>\n<p><a class=\"btn\" href=\"/anliegen/\" hreflang=\"de\">Raise an issue (form in German)</a></p>\n\n<h2>Frequently asked questions</h2>\n<div class=\"faq\">\n  <details><summary>Does it cost anything?</summary><div><p>No. Working in the RSR is voluntary and free of charge.</p></div></details>\n  <details><summary>Will my name appear online?</summary><div><p>Only if you agree. If you are under 16, your parents must agree as well. You can withdraw your consent at any time.</p></div></details>\n  <details><summary>Do I need to speak German well?</summary><div><p>Meetings are held in German, but nobody expects perfect German. Ask us if you need support.</p></div></details>\n</div>\n\n<h2>More languages coming soon</h2>\n<p>We are preparing information in other languages spoken in the Hanover Region:</p>\n<ul class=\"sprachen-bald\">\n  <li><span lang=\"tr\">Türkçe</span> <span class=\"klein\">(Turkish)</span></li>\n  <li><span lang=\"ar\" dir=\"rtl\">العربية</span> <span class=\"klein\">(Arabic)</span></li>\n  <li><span lang=\"uk\">Українська</span> <span class=\"klein\">(Ukrainian)</span></li>\n</ul>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "en-contact",
+    "titel": "Contact",
+    "kicker": "Write to us",
+    "lead": "Questions for the RSR? Write to us by email. You are welcome to write in English.",
+    "layout": "standard",
+    "klasse": "",
+    "lang": "en",
+    "foto": "",
+    "brotkrumen": [],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<nav class=\"sprachwahl\" aria-label=\"English pages\">\n  <ul class=\"sprachwahl__seiten\"><li><a href=\"/en/\">Overview</a></li><li><a href=\"/en-about/\">About us</a></li><li><a href=\"/en-get-involved/\">Get involved</a></li><li><a href=\"/en-contact/\" aria-current=\"page\">Contact</a></li></ul>\n  <p class=\"sprachwahl__de\" lang=\"de\">Auf Deutsch: <a href=\"/kontakt/\" hreflang=\"de\">Kontakt</a></p>\n</nav>\n<h2 class=\"sr-only\">Ways to contact us</h2>\n<div class=\"grid grid--2\">\n  <div class=\"kachel\">\n    <h3>Email</h3>\n    <p>General: [rsr_mail art=\"allgemein\"]<br>Board: [rsr_mail art=\"vorstand\"]<br>Schools: [rsr_mail art=\"schulen\"]<br>Press: [rsr_mail art=\"presse\"]</p>\n  </div>\n  <div class=\"kachel\">\n    <h3>Post</h3>\n    <p>[rsr_anschrift]</p>\n  </div>\n</div>\n<p style=\"margin-top:32px\">We reply within two weeks. Our <a href=\"/kontakt/\" hreflang=\"de\">contact form</a> and our <a href=\"/datenschutz/\" hreflang=\"de\">privacy policy</a> are in German.</p>\n<!-- /wp:html -->"
+  },
+  {
+    "slug": "leichte-sprache-mitmachen",
+    "titel": "Mitmachen in Leichter Sprache",
+    "kicker": "Mitmachen",
+    "lead": "Hier erklären wir in Leichter Sprache: Wie kannst du beim Regions·schüler·rat mit·machen?",
+    "layout": "standard",
+    "klasse": "leichte-sprache",
+    "lang": "de",
+    "foto": "",
+    "brotkrumen": [],
+    "startseite": false,
+    "inhalt": "<!-- wp:html -->\n<h2>Du kannst mit·machen</h2>\n<p>Der Regions·schüler·rat ist für alle Schülerinnen und Schüler da.</p>\n<p>Die Abkürzung ist: RSR.</p>\n<p>Du kannst beim RSR mit·machen.</p>\n<p>Es gibt 3 Wege.</p>\n\n<h2>Weg 1: Delegierte oder Delegierter werden</h2>\n<p>Jede Schule schickt Schülerinnen und Schüler in den RSR.</p>\n<p>Diese Personen heißen: Delegierte.</p>\n<p>Der Schüler·rat an deiner Schule wählt die Delegierten.</p>\n<p>Die Wahl ist meistens am Anfang vom Schul·jahr.</p>\n<p>Sprich mit den Schul·sprechern an deiner Schule.</p>\n<p>Sag: Ich will Delegierte oder Delegierter werden.</p>\n\n<h2>Weg 2: In einer Arbeits·gruppe mit·machen</h2>\n<p>Im RSR gibt es Arbeits·gruppen.</p>\n<p>Eine Arbeits·gruppe redet über ein Thema.</p>\n<p>Zum Beispiel über Busse zur Schule.</p>\n<p>Dafür musst du nicht Delegierte oder Delegierter sein.</p>\n<p>Schreib uns eine E-Mail.</p>\n<p>Schreib: Welches Thema findest du wichtig?</p>\n<p>Dann laden wir dich ein.</p>\n\n<h2>Weg 3: Im Vorstand mit·machen</h2>\n<p>Der Vorstand ist eine kleine Gruppe.</p>\n<p>Der Vorstand kümmert sich um die Arbeit vom RSR.</p>\n<p>Die Delegierten wählen den Vorstand.</p>\n<p>Du kannst in den Vorstand.</p>\n<p>Dafür musst du Delegierte oder Delegierter sein.</p>\n\n<h2>Du willst nur etwas sagen?</h2>\n<p>Das geht auch.</p>\n<p>Schick uns eine Nachricht.</p>\n<p>Zum Beispiel: Das stört mich an meiner Schule.</p>\n<p>Du musst dafür nicht im RSR sein.</p>\n<p>Du musst nicht deinen Namen sagen.</p>\n<p><a class=\"btn\" href=\"/anliegen/\">Nachricht schicken</a></p>\n\n<h2>Kostet das Geld?</h2>\n<p>Nein.</p>\n<p>Mit·machen im RSR kostet kein Geld.</p>\n\n<h2>Steht mein Name im Internet?</h2>\n<p>Nur wenn du Ja sagst.</p>\n<p>Bist du jünger als 16 Jahre?</p>\n<p>Dann müssen auch deine Eltern Ja sagen.</p>\n\n<h2>Wie erreiche ich den RSR?</h2>\n<p>Schreib eine E-Mail an: [rsr_mail art=\"allgemein\"]</p>\n\n<h2>Mehr lesen</h2>\n<p>Was ist der RSR?</p>\n<p>Das steht auf der Seite: <a href=\"/leichte-sprache/\">Leichte Sprache</a>.</p>\n<p>Diese Seite gibt es auch in Alltags·sprache: <a href=\"/mitmachen/\">Mitmachen</a>.</p>\n<!-- /wp:html -->"
   }
 ]

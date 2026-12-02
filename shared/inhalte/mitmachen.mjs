@@ -243,7 +243,7 @@ ${positionen.map((p) => `  <li><a href="/beschluss-${p.beschluss}/">${p.beschlus
 <h2>Gut zu wissen</h2>
 <div class="faq">
   <details><summary>Kostet die Teilnahme etwas?</summary><div><p>Nein. Unsere Veranstaltungen sind kostenlos. Fahrtkosten erstatten wir nach unserer Geschäftsordnung.</p></div></details>
-  <details><summary>Ich bin unter 16. Darf ich mitmachen?</summary><div><p>Ja. Du brauchst dafür das Einverständnis deiner Eltern. Das unterschriebene Formular gibst du bei der Veranstaltung ab. Die Vorlage schicken wir dir mit der Anmeldebestätigung.</p></div></details>
+  <details><summary>Ich bin unter 16. Darf ich mitmachen?</summary><div><p>Ja. Du brauchst dafür das Einverständnis deiner Eltern. Die <a href="/dokumente/mitmachen-vorlage-einverstaendnis.pdf">Vorlage für das Einverständnis</a> (PDF) lässt du unterschreiben und gibst sie bei der Veranstaltung ab.</p></div></details>
   <details><summary>Bekomme ich dafür frei?</summary><div><p>Liegt eine Veranstaltung in der Unterrichtszeit, sprich vorher mit deiner Schule. Wir stellen dir gern eine Teilnahmebescheinigung aus.</p></div></details>
   <details><summary>Was passiert mit meinen Angaben?</summary><div><p>Wir nutzen sie nur, um die Veranstaltung zu organisieren, und löschen sie 30 Tage danach. Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p></div></details>
 </div>

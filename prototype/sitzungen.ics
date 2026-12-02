@@ -1,0 +1,172 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Regionsschuelerrat Hannover//Sitzungskalender//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sitzungen des Regionsschülerrats Hannover
+X-WR-TIMEZONE:Europe/Berlin
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:s-2026-09-vv@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20260925T170000
+DTEND;TZID=Europe/Berlin:20260925T200000
+SUMMARY:Vollversammlung im September
+LOCATION:Haus der Region\, Sitzungssaal\, Hildesheimer Straße 20\, 30169 H
+ annover
+DESCRIPTION:Vollversammlung (öffentlich)\n\nTagesordnung:\n1. Begrüßung 
+ und Feststellung der Beschlussfähigkeit\n2. Haushalt 2027 des RSR\n3. Ant
+ rag: Gemeinsame Abiturfeier aller Schulen der Region\n4. Berichte aus den 
+ Arbeitskreisen\n5. Verschiedenes
+CATEGORIES:Vollversammlung
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2026-09-vv
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2026-11-vv@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20261127T170000
+DTEND;TZID=Europe/Berlin:20261127T200000
+SUMMARY:Vollversammlung im November
+LOCATION:Haus der Region\, Sitzungssaal\, Hildesheimer Straße 20\, 30169 H
+ annover
+DESCRIPTION:Vollversammlung (öffentlich)\n\nTagesordnung:\n1. Begrüßung 
+ und Feststellung der Beschlussfähigkeit\n2. Antrag: Busverbindungen nach 
+ der 8. Stunde\n3. Antrag: Trinkwasserspender in allen Schulen\n4. Wahl der
+  Delegierten zum Landesschülerrat\n5. Verschiedenes
+CATEGORIES:Vollversammlung
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2026-11-vv
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2026-12-vs@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20261208T173000
+DTEND;TZID=Europe/Berlin:20261208T193000
+SUMMARY:Vorstandssitzung im Dezember
+LOCATION:Haus der Region\, Raum 112\, Hildesheimer Straße 20\, 30169 Hanno
+ ver
+DESCRIPTION:Vorstandssitzung (nicht öffentlich)\n\nTagesordnung:\n1. Nachb
+ ereitung der Vollversammlung\n2. Gespräch mit der Regionsverwaltung zum N
+ ahverkehrsplan\n3. Planung des Klimaschutz-Schulgipfels 2027
+CATEGORIES:Vorstandssitzung
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2026-12-vs
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2026-12-ak-mobil@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20261215T160000
+DTEND;TZID=Europe/Berlin:20261215T173000
+SUMMARY:Arbeitskreis Mobilität
+LOCATION:Neues Rathaus\, Raum 204\, Trammplatz 2\, 30159 Hannover
+DESCRIPTION:Arbeitskreis (öffentlich)\n\nTagesordnung:\n1. Rückmeldungen 
+ der Schulen zu Busverbindungen\n2. Vorbereitung der Stellungnahme zum Nahv
+ erkehrsplan
+CATEGORIES:Arbeitskreis
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2026-12-ak-mobil
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2027-01-vs@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20270112T173000
+DTEND;TZID=Europe/Berlin:20270112T193000
+SUMMARY:Vorstandssitzung im Januar
+LOCATION:Haus der Region\, Raum 112\, Hildesheimer Straße 20\, 30169 Hanno
+ ver
+DESCRIPTION:Vorstandssitzung (nicht öffentlich)\n\nTagesordnung:\n1. Vorbe
+ reitung der Vollversammlung im Februar\n2. Termine für die Vorstandswahl\
+ n3. Finanzen
+CATEGORIES:Vorstandssitzung
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2027-01-vs
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2027-01-ak-digital@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20270120T160000
+DTEND;TZID=Europe/Berlin:20270120T173000
+SUMMARY:Arbeitskreis Digitalisierung
+LOCATION:Haus der Region\, Raum 015\, Hildesheimer Straße 20\, 30169 Hanno
+ ver
+DESCRIPTION:Arbeitskreis (öffentlich)\n\nTagesordnung:\n1. Stand WLAN-Ausb
+ au an den Schulen\n2. Umfrage zu Leihgeräten\n3. Verschiedenes
+CATEGORIES:Arbeitskreis
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2027-01-ak-digital
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2027-02-vv@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20270205T170000
+DTEND;TZID=Europe/Berlin:20270205T200000
+SUMMARY:Vollversammlung im Februar
+LOCATION:Haus der Region\, Sitzungssaal\, Hildesheimer Straße 20\, 30169 H
+ annover
+DESCRIPTION:Vollversammlung (öffentlich)\n\nTagesordnung:\n1. Begrüßung 
+ und Feststellung der Beschlussfähigkeit\n2. Bericht des Vorstands\n3. Ste
+ llungnahme zum Nahverkehrsplan\n4. Vorstellung des Wahlausschusses für di
+ e Vorstandswahl\n5. Verschiedenes
+CATEGORIES:Vollversammlung
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2027-02-vv
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2027-02-vs@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20270216T173000
+DTEND;TZID=Europe/Berlin:20270216T193000
+SUMMARY:Vorstandssitzung im Februar
+LOCATION:Haus der Region\, Raum 112\, Hildesheimer Straße 20\, 30169 Hanno
+ ver
+DESCRIPTION:Vorstandssitzung (nicht öffentlich)\n\nTagesordnung:\n1. Nachb
+ ereitung der Vollversammlung\n2. Übergabe an den neuen Vorstand vorbereit
+ en
+CATEGORIES:Vorstandssitzung
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2027-02-vs
+END:VEVENT
+BEGIN:VEVENT
+UID:s-2027-03-vv@regionsschuelerrat.de
+DTSTAMP:20261202T112718Z
+DTSTART;TZID=Europe/Berlin:20270313T100000
+DTEND;TZID=Europe/Berlin:20270313T150000
+SUMMARY:Vollversammlung mit Vorstandswahl
+LOCATION:Neues Rathaus\, Hodlersaal\, Trammplatz 2\, 30159 Hannover
+DESCRIPTION:Vollversammlung (öffentlich)\n\nTagesordnung:\n1. Begrüßung 
+ und Feststellung der Beschlussfähigkeit\n2. Rechenschaftsbericht des Vors
+ tands\n3. Vorstellung der Kandidierenden\n4. Wahl des Vorstands für 2027/
+ 2028\n5. Verschiedenes
+CATEGORIES:Vollversammlung
+CLASS:PUBLIC
+TRANSP:OPAQUE
+URL:https://regionsschuelerrat.de/sitzungen/#sitzung-s-2027-03-vv
+END:VEVENT
+END:VCALENDAR
