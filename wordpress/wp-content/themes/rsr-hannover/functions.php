@@ -478,10 +478,10 @@ function rsr_icon_theme( string $name ): string {
 }
 
 /** Seitenkopf mit Brotkrumen, Dachzeile, Titel, Vorspann. */
-function rsr_seitenkopf( string $titel, string $kicker = '', string $lead = '', array $krumen = array(), $foto = '' ): void {
+function rsr_seitenkopf( string $titel, string $kicker = '', string $lead = '', array $krumen = array(), $foto = '', string $lang = 'de' ): void {
 	$foto_html = $foto ? rsr_foto_html( $foto, '', 'eager' ) : ''; // Medien-ID (Beitragsbild) oder alter Foto-Schlüssel.
-	echo '<div class="seitenkopf' . ( $foto_html ? ' mit-foto' : '' ) . '">' . $foto_html . '<div class="wrap"><nav class="brotkrumen" aria-label="Brotkrumen"><ol>'; // phpcs:ignore
-	printf( '<li><a href="%s">Startseite</a></li>', esc_url( home_url( '/' ) ) );
+	echo '<div class="seitenkopf' . ( $foto_html ? ' mit-foto' : '' ) . '">' . $foto_html . '<div class="wrap"><nav class="brotkrumen" aria-label="' . ( 'en' === $lang ? 'Breadcrumb' : 'Brotkrumen' ) . '"><ol>'; // phpcs:ignore
+	printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( '/' ) ), 'en' === $lang ? 'Home' : 'Startseite' );
 	foreach ( $krumen as $url => $text ) {
 		printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $text ) );
 	}

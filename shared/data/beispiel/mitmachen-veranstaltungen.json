@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "seminar-sitzungen-leiten",
+    "titel": "Seminar: Sitzungen leiten (Beispiel)",
+    "art": "Seminar",
+    "beginn": "2027-01-23T10:00",
+    "ende": "2027-01-23T16:00",
+    "ort": "Haus der Region, Hildesheimer Straße 20, Hannover",
+    "zielgruppe": "Schulsprecher*innen und Delegierte",
+    "plaetze": 24,
+    "belegt": 17,
+    "teaser": "Tagesordnung, Redeliste, Abstimmungen: An einem Tag übst du, eine Schülerratssitzung sicher zu leiten.",
+    "text": "<p>Du leitest bald deine erste Sitzung oder willst sicherer werden? In diesem Seminar spielen wir eine Schülerratssitzung von der Einladung bis zum Protokoll durch.</p><h3>Programm</h3><ul><li>Einladung und Tagesordnung</li><li>Redeliste, Zeitplan und schwierige Situationen</li><li>Anträge, Änderungsanträge und Abstimmungen</li><li>Protokoll und Aufgaben nach der Sitzung</li></ul><p>Mittagessen und Getränke stellen wir. Fahrtkosten erstatten wir nach unserer Geschäftsordnung.</p>"
+  },
+  {
+    "slug": "workshop-antraege",
+    "titel": "Workshop: Anträge, die durchkommen (Beispiel)",
+    "art": "Workshop",
+    "beginn": "2027-02-10T15:00",
+    "ende": "2027-02-10T18:00",
+    "ort": "Jugendzentrum (Beispiel), Hannover-Linden",
+    "zielgruppe": "Alle Schüler*innen ab Klasse 7",
+    "plaetze": 16,
+    "belegt": 16,
+    "teaser": "Wie aus einer Idee ein Antrag wird, dem Schülerrat und Gesamtkonferenz zustimmen.",
+    "text": "<p>Gemeinsam schreiben wir Anträge zu euren eigenen Themen. Bring gern eine Idee aus deiner Schule mit.</p><p>Der Workshop baut auf unserem Leitfaden <a href=\"/wissen-antraege/\">Anträge schreiben</a> auf.</p>"
+  },
+  {
+    "slug": "klimaschutz-schulgipfel-2027",
+    "titel": "Klimaschutz-Schulgipfel 2027 (Beispiel)",
+    "art": "Aktion",
+    "beginn": "2027-03-18T09:00",
+    "ende": "2027-03-18T15:00",
+    "ort": "Haus der Region, Hildesheimer Straße 20, Hannover",
+    "zielgruppe": "Schüler*innen, SV-Lehrkräfte und Schulleitungen",
+    "plaetze": 120,
+    "belegt": 41,
+    "teaser": "Schulen aus der ganzen Region stellen Klimaschutz-Projekte vor und sprechen mit Region und Schulträgern.",
+    "text": "<p>Der Schulgipfel geht auf einen Beschluss der Vollversammlung zurück. Am Vormittag stellen Schulen ihre Projekte vor, am Nachmittag diskutieren wir mit Vertreterinnen und Vertretern von Region und Schulträgern.</p><p>Mehr zum Hintergrund: <a href=\"/position-klimaschutz/\">unsere Position zum Klimaschutz</a>.</p>"
+  },
+  {
+    "slug": "einstiegsseminar-neue-sven",
+    "titel": "Einstiegsseminar für neue SVen (Beispiel)",
+    "art": "Seminar",
+    "beginn": "2027-04-17T10:00",
+    "ende": "2027-04-17T15:00",
+    "ort": "Schulzentrum (Beispiel), Barsinghausen",
+    "zielgruppe": "Neue Schulsprecher*innen und SV-Mitglieder",
+    "plaetze": 30,
+    "belegt": 3,
+    "teaser": "Was darf die SV, wer hilft dir, wie fängst du an? Der Einstieg für alle, die neu in der Schülervertretung sind.",
+    "text": "<p>Wir erklären die wichtigsten Rechte der Schülervertretung, zeigen unsere Vorlagen und vernetzen dich mit SVen aus deiner Gegend.</p><p>Zur Vorbereitung: <a href=\"/wissen/\">Wissen für SVen</a>.</p>"
+  }
+]

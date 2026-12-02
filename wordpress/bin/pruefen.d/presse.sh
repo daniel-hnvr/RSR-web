@@ -1,1 +1,4 @@
 # Prüfungen des Bereichs „presse“ (wird von bin/pruefen.sh eingebunden). Stil: pruefe "Text" 'grep -q … <<<"$(curl -fsS …)"'
+pruefe "Pressekit: /presse/ verlinkt die Logo-Dateien (navy und weiß, SVG und PNG)" 'P="$(curl -fsS "$WP_URL/presse/")"; grep -q "rsr-logo-navy.svg\" download" <<<"$P" && grep -q "rsr-logo-navy.png\" download" <<<"$P" && grep -q "rsr-logo-weiss.svg\" download" <<<"$P" && grep -q "rsr-logo-weiss.png\" download" <<<"$P"'
+pruefe "Englische Seiten tragen lang=\"en\" (/en/, /en-about/, /en-get-involved/, /en-contact/)" '( for s in en en-about en-get-involved en-contact; do grep -E -q "<(div|main)[^>]* lang=\"en\"" <<<"$(curl -fsS "$WP_URL/$s/")" || exit 1; done )'
+pruefe "Weitere Sprachen auf /en/ mit eigener Sprachauszeichnung (Arabisch rechts nach links)" 'grep -q "lang=\"ar\" dir=\"rtl\"" <<<"$(curl -fsS "$WP_URL/en/")"'

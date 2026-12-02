@@ -1,0 +1,15 @@
+[
+  { "rsr_id": "k-2027-01", "wahl_rsr_id": "w-2027-vorstand", "amt": "Vorsitz", "schule": "Muster-Gymnasium Linden", "reihenfolge": 1, "einwilligung_name": true, "anzeigename": "Lena M. (Beispiel)" },
+  { "rsr_id": "k-2027-02", "wahl_rsr_id": "w-2027-vorstand", "amt": "Vorsitz", "schule": "Muster-IGS Lehrte", "reihenfolge": 2, "einwilligung_name": true, "anzeigename": "Emir D. (Beispiel)" },
+  { "rsr_id": "k-2027-03", "wahl_rsr_id": "w-2027-vorstand", "amt": "Stellvertretender Vorsitz", "schule": "Muster-KGS Garbsen", "reihenfolge": 3, "einwilligung_name": false, "anzeigename": "NICHT ANZEIGEN – Testdatensatz ohne Einwilligung" },
+  { "rsr_id": "k-2027-04", "wahl_rsr_id": "w-2027-vorstand", "amt": "Stellvertretender Vorsitz", "schule": "Muster-BBS Wunstorf", "reihenfolge": 4, "einwilligung_name": true, "anzeigename": "Clara B. (Beispiel)" },
+  { "rsr_id": "k-2027-05", "wahl_rsr_id": "w-2027-vorstand", "amt": "Finanzen", "schule": "Muster-Gymnasium Burgdorf", "reihenfolge": 5, "einwilligung_name": true, "anzeigename": "Mia S. (Beispiel)" },
+  { "rsr_id": "k-2026-01", "wahl_rsr_id": "w-2026-vorstand", "amt": "Vorsitz", "schule": "Muster-Gymnasium Linden", "reihenfolge": 1, "stimmen": 27, "gewaehlt": true, "einwilligung_name": true, "anzeigename": "Lena M. (Beispiel)" },
+  { "rsr_id": "k-2026-02", "wahl_rsr_id": "w-2026-vorstand", "amt": "Vorsitz", "schule": "Muster-Realschule Laatzen", "reihenfolge": 2, "stimmen": 15, "gewaehlt": false, "einwilligung_name": true, "anzeigename": "Paul R. (Beispiel)" },
+  { "rsr_id": "k-2026-03", "wahl_rsr_id": "w-2026-vorstand", "amt": "Vorsitz", "schule": "Muster-KGS Springe", "reihenfolge": 3, "stimmen": 3, "gewaehlt": false, "einwilligung_name": false, "anzeigename": "NICHT ANZEIGEN – Testdatensatz ohne Einwilligung" },
+  { "rsr_id": "k-2026-04", "wahl_rsr_id": "w-2026-vorstand", "amt": "Finanzen", "schule": "Muster-Gymnasium Burgdorf", "reihenfolge": 4, "stimmen": 40, "gewaehlt": true, "einwilligung_name": true, "anzeigename": "Mia S. (Beispiel)" },
+  { "rsr_id": "k-2026-05", "wahl_rsr_id": "w-2026-vorstand", "amt": "Finanzen", "schule": "Muster-IGS List", "reihenfolge": 5, "stimmen": 5, "gewaehlt": false, "einwilligung_name": true, "anzeigename": "Tom H. (Beispiel)" },
+  { "rsr_id": "k-2026-06", "wahl_rsr_id": "w-2026-lsr", "amt": "Delegierte zum Landesschülerrat", "schule": "Muster-IGS List", "reihenfolge": 1, "stimmen": 30, "gewaehlt": true, "einwilligung_name": true, "anzeigename": "Sara A. (Beispiel)" },
+  { "rsr_id": "k-2026-07", "wahl_rsr_id": "w-2026-lsr", "amt": "Delegierte zum Landesschülerrat", "schule": "Muster-Gymnasium Isernhagen", "reihenfolge": 2, "stimmen": 22, "gewaehlt": true, "einwilligung_name": true, "anzeigename": "Ben W. (Beispiel)" },
+  { "rsr_id": "k-2026-08", "wahl_rsr_id": "w-2026-lsr", "amt": "Delegierte zum Landesschülerrat", "schule": "Muster-Oberschule Neustadt", "reihenfolge": 3, "stimmen": 12, "gewaehlt": false, "einwilligung_name": true, "anzeigename": "Ida F. (Beispiel)" }
+]

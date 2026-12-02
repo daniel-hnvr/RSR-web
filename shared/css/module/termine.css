@@ -1,1 +1,80 @@
 /* Stile des Bereichs „termine“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */
+
+/* ---------- Z4 Sitzungskalender ---------- */
+.sitzungen { list-style: none; padding: 0; margin: 0 0 var(--space-8); display: grid; gap: var(--space-4); }
+.sitzung { display: grid; grid-template-columns: 64px 1fr; gap: var(--space-4); background: var(--bg-flaeche); padding: var(--space-6); margin: 0; scroll-margin-top: var(--space-6); }
+.sitzung:target { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.sitzung__datum { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-himmel); color: var(--ueberschrift); height: 64px; text-align: center; }
+.sitzung__datum strong { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1; }
+.sitzung__datum span { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sitzung__text { min-width: 0; }
+.sitzung__text > * { margin: 0 0 var(--space-2); }
+.sitzung__text > :last-child { margin-bottom: 0; }
+.sitzung__text h3 { margin: var(--space-1) 0 var(--space-2); }
+.sitzung__zeit { font-weight: 700; color: var(--ueberschrift); }
+.sitzung__to { margin-top: var(--space-3); }
+.sitzung__to summary { cursor: pointer; font-weight: 700; color: var(--link); display: inline-flex; gap: var(--space-2); align-items: baseline; min-height: 24px; }
+.sitzung__to summary::after { content: "+"; font-family: var(--font-display); font-size: 22px; line-height: 1; }
+.sitzung__to[open] summary::after { content: "–"; }
+.sitzung__to ol { margin: var(--space-2) 0 0; padding-left: var(--space-6); }
+.sitzungen--vergangen .sitzung { background: var(--bg); outline: 1px solid var(--linie); outline-offset: -1px; }
+.sitzungen--vergangen .sitzung:target { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.sitzungen--vergangen .sitzung__datum { background: var(--bg-flaeche); color: var(--text-neben); }
+@media (max-width: 480px) {
+  .sitzung { grid-template-columns: 1fr; padding: var(--space-4); }
+  .sitzung__datum { flex-direction: row; gap: var(--space-2); height: auto; width: max-content; padding: var(--space-1) var(--space-3); }
+  .sitzung__datum strong { font-size: 22px; }
+}
+
+.termine-abo { margin-top: var(--space-6); }
+.termine-abo__zeile { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.termine-abo__zeile input { flex: 1 1 260px; font-size: 15px; }
+
+/* ---------- Z5 Beschlussarchiv ---------- */
+@media (min-width: 800px) {
+  .termine-filter { grid-template-columns: 1fr 1fr; }
+  .termine-filter .feld:first-child, .termine-filter .btn-reihe { grid-column: 1 / -1; }
+}
+.beschluesse > li[hidden] { display: none; }
+.beschluss__ergebnis { margin: 0; }
+.beschluss h3 { margin-top: var(--space-8); }
+.beschluss__titel { margin-bottom: var(--space-4); }
+.beschluss__pdf { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.beschluss__signiert::before { content: "✓ "; }
+.beschluss__zurueck { margin-top: var(--space-8); }
+
+/* ---------- Z6 Wahlen ---------- */
+.zeitleiste { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; gap: 2px; background: var(--linie); }
+@media (min-width: 640px) { .zeitleiste { grid-template-columns: repeat(3, 1fr); } }
+.zeitleiste > li { margin: 0; background: var(--bg-flaeche); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); align-items: flex-start; }
+.zeitleiste .label { color: var(--link); }
+.zeitleiste strong { color: var(--ueberschrift); }
+.zeitleiste .frist { font-size: 14px; }
+.kandidaturen { list-style: none; padding: 0; margin: 0 0 var(--space-4); border-top: 1px solid var(--linie); }
+.kandidaturen > li { margin: 0; padding: var(--space-3) 0; border-bottom: 1px solid var(--linie); font-weight: 700; color: var(--ueberschrift); }
+.kandidaturen .klein { display: block; font-weight: 400; }
+.kandidaturen .nebentext { font-weight: 500; }
+
+/* Ergebnis-Tabellen mit Balken: Zahl steht immer als Text daneben, Balken nur zur Orientierung */
+.ergebnis-tabelle { margin-bottom: var(--space-6); }
+.ergebnis-tabelle caption { font-size: 18px; }
+.ergebnis-tabelle td:nth-child(2) { font-variant-numeric: tabular-nums; }
+.ergebnis-tabelle__anteil { min-width: 180px; white-space: nowrap; }
+.balken { display: inline-block; vertical-align: middle; width: calc(100% - 56px); max-width: 220px; height: 14px; background: var(--bg-flaeche); outline: 1px solid var(--linie); outline-offset: -1px; margin-right: var(--space-2); }
+.balken__wert { display: block; height: 100%; background: var(--ueberschrift); }
+.balken__zahl { display: inline-block; min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+.ist-gewaehlt th, .ist-gewaehlt td:last-child { font-weight: 700; color: var(--ueberschrift); }
+@media (max-width: 599px) {
+  .ergebnis-tabelle th, .ergebnis-tabelle td { padding: var(--space-2); }
+  .ergebnis-tabelle__anteil { min-width: 120px; }
+}
+
+/* ---------- Z10 Abstimmungen ---------- */
+.termine-einstieg { margin: var(--space-6) 0 var(--space-2); }
+.termine-system-hinweis { margin: 0 0 var(--space-6); }
+.abstimmung__ende { font-weight: 700; color: var(--ueberschrift); }
+
+@media print {
+  .sitzung__to > ol { display: block; }
+  .termine-abo, .termine-filter { display: none; }
+}

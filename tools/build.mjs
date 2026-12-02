@@ -345,9 +345,9 @@ function fotoHtml(name, klasse = '', laden = 'lazy') {
 </figure>`;
 }
 
-function seitenkopf({ titel, kicker, lead, foto, brotkrumen = [] }) {
+function seitenkopf({ titel, kicker, lead, foto, lang = 'de', brotkrumen = [] }) {
   return `<div class="seitenkopf${foto ? ' mit-foto' : ''}">${foto ? fotoHtml(foto, '', 'eager') : ''}<div class="wrap">
-  <nav class="brotkrumen" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li>${brotkrumen.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><span aria-current="page">${esc(titel)}</span></li></ol></nav>
+  <nav class="brotkrumen" aria-label="${lang === 'en' ? 'Breadcrumb' : 'Brotkrumen'}"><ol><li><a href="/">${lang === 'en' ? 'Home' : 'Startseite'}</a></li>${brotkrumen.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}<li><span aria-current="page">${esc(titel)}</span></li></ol></nav>
   ${kicker ? `<p class="kicker">${esc(kicker)}</p>` : ''}
   <h1>${esc(titel)}</h1>
   ${lead ? `<p class="lead">${lead}</p>` : ''}

@@ -1,0 +1,5 @@
+[
+  { "rsr_id": "w-2027-vorstand", "titel": "Vorstandswahl 2027/2028", "gremium": "Vollversammlung", "datum": "2027-03-13", "frist": "2027-02-19", "status": "kandidatur", "beschreibung": "Die Vollversammlung wählt den Vorstand für die Wahlperiode 2027/2028: Vorsitz, zwei Stellvertretungen, Finanzen, Öffentlichkeitsarbeit und Beisitz. Kandidieren können alle Delegierten der Mitgliedsschulen.", "ergebnis_freigegeben": false },
+  { "rsr_id": "w-2026-vorstand", "titel": "Vorstandswahl 2026/2027", "gremium": "Vollversammlung", "datum": "2026-06-03", "frist": "2026-05-15", "status": "abgeschlossen", "beschreibung": "Wahl des Vorstands für die Wahlperiode 2026/2027.", "ergebnis_freigegeben": true, "ergebnis": "45 Delegierte haben abgestimmt. Alle Ämter wurden im ersten Wahlgang besetzt." },
+  { "rsr_id": "w-2026-lsr", "titel": "Wahl der Delegierten zum Landesschülerrat", "gremium": "Vollversammlung", "datum": "2026-11-27", "frist": "2026-11-13", "status": "abgeschlossen", "beschreibung": "Wahl von zwei Delegierten, die den RSR Hannover im Landesschülerrat Niedersachsen vertreten.", "ergebnis_freigegeben": false }
+]

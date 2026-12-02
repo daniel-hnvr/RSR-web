@@ -189,7 +189,8 @@ const basisSeiten = [
 <p><a class="btn btn--rahmen" href="/dokumente/geschaeftsordnung.pdf">Geschäftsordnung (PDF)</a></p>
 
 <h2>Unabhängig und überparteilich</h2>
-<p>Der RSR ist an keine Partei gebunden. Wir sprechen für die Schülerinnen und Schüler, nicht für Organisationen. Diese Seite gibt es auch in <a href="/leichte-sprache/" lang="de">Leichter Sprache</a>.</p>`,
+<p>Der RSR ist an keine Partei gebunden. Wir sprechen für die Schülerinnen und Schüler, nicht für Organisationen. Diese Seite gibt es auch in <a href="/leichte-sprache/" lang="de">Leichter Sprache</a>.</p>
+<p lang="en">This page in English: <a href="/en-about/" hreflang="en">About us</a></p>`,
   },
 
   /* ------------------------------------------------------------------ */
@@ -307,7 +308,8 @@ const basisSeiten = [
   <details><summary>Erscheint mein Name im Internet?</summary><div><p>Nur, wenn du zustimmst. Bist du unter 16, müssen auch deine Eltern zustimmen. Du kannst die Zustimmung jederzeit im Portal widerrufen.</p></div></details>
   <details><summary>Muss ich gut reden können?</summary><div><p>Nein. Viele fangen ganz ohne Erfahrung an. Wir bieten Seminare an, in denen du Sitzungsleitung, Anträge und Reden übst.</p></div></details>
 </div>
-<p style="margin-top:24px">Diese Seite gibt es auch in <a href="/leichte-sprache/">Leichter Sprache</a>.</p>`,
+<p style="margin-top:24px">Diese Seite gibt es auch in <a href="/leichte-sprache-mitmachen/">Leichter Sprache</a>.</p>
+<p lang="en">This page in English: <a href="/en-get-involved/" hreflang="en">Get involved</a></p>`,
   },
 
   /* ------------------------------------------------------------------ */
@@ -368,6 +370,7 @@ ${folgt('W9', 'Pressekit mit Logo und Fotos', 3, 'Logo, Fotos zur freien Verwend
     <p>[rsr_anschrift]</p>
   </div>
 </div>
+<p lang="en">This page in English: <a href="/en-contact/" hreflang="en">Contact</a></p>
 <p>Sie sind Schülerin oder Schüler und möchten ein Thema an den RSR geben? Nutzen Sie dafür das Formular <a href="/anliegen/">Anliegen einreichen</a>, dort geht es auch anonym.</p>
 [rsr_kontakt_formular]`,
   },

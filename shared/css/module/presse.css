@@ -1,1 +1,55 @@
 /* Stile des Bereichs „presse“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */
+
+/* ---------- Pressekit: Logos ---------- */
+.pressekit-logos { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; gap: var(--space-4); }
+.pressekit-logos > li { margin: 0; }
+.pressekit-logo { display: grid; gap: var(--space-4); background: var(--bg-flaeche); padding: var(--space-4); }
+@media (min-width: 560px) { .pressekit-logo { grid-template-columns: 200px 1fr; align-items: center; } }
+/* Vorschau mit Schutzzone (¼ der Logobreite) als Innenabstand */
+.pressekit-logo__vorschau { display: flex; align-items: center; justify-content: center; padding: 30px; }
+.pressekit-logo__vorschau img { width: 120px; height: auto; display: block; }
+/* navy-Logo immer auf Weiß, weißes Logo immer auf Navy – in beiden Modi */
+.pressekit-logo--navy .pressekit-logo__vorschau { background: var(--weiss); }
+.pressekit-logo--weiss .pressekit-logo__vorschau { background: var(--navy); }
+.pressekit-logo__text h3 { margin: 0 0 var(--space-1); }
+.pressekit-logo__text .klein { margin: 0 0 var(--space-2); }
+.pressekit-downloads { list-style: none; padding: 0; margin: 0; }
+.pressekit-downloads a { font-weight: 700; }
+.pressekit-downloads a .klein { font-weight: 400; }
+
+/* ---------- Kurzporträt ---------- */
+.kurzportraet { background: var(--bg-himmel); padding: var(--space-6); margin: 0 0 var(--space-6); }
+.kurzportraet__text > :last-child { margin-bottom: 0; }
+.kurzportraet__aktion { margin: var(--space-4) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.kurzportraet__aktion .klein { color: var(--text); }
+
+/* ---------- Fakten ---------- */
+.fakten { margin: 0 0 var(--space-6); border-top: 1px solid var(--linie); }
+.fakten > div { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--linie); }
+@media (min-width: 560px) { .fakten > div { grid-template-columns: 200px 1fr; gap: var(--space-4); } }
+.fakten dt { font-weight: 700; color: var(--ueberschrift); }
+.fakten dd { margin: 0; }
+
+/* ---------- Pressefotos ---------- */
+.pressefotos { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; gap: var(--space-6); }
+@media (min-width: 560px) { .pressefotos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pressefotos > li { margin: 0; }
+.pressefoto { background: var(--bg-flaeche); display: flex; flex-direction: column; }
+.pressefoto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.pressefoto__text { padding: var(--space-4); }
+.pressefoto__text p { margin: 0 0 var(--space-2); }
+.pressefoto__text p:last-child { margin-bottom: 0; }
+.pressefoto__titel { font-weight: 700; color: var(--ueberschrift); overflow-wrap: anywhere; }
+
+/* ---------- Englische Seiten: Sprachwahl ---------- */
+.sprachwahl { background: var(--bg-flaeche); padding: var(--space-3) var(--space-4); margin: 0 0 var(--space-8); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-6); }
+.sprachwahl__seiten { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.sprachwahl__seiten li { margin: 0; }
+.sprachwahl__seiten a[aria-current="page"] { color: var(--ueberschrift); font-weight: 700; text-decoration: none; border-bottom: 3px solid currentColor; }
+.sprachwahl__de { margin: 0; font-weight: 700; }
+
+.einstiege-en { list-style: none; padding: 0; margin: 0 0 var(--space-6); }
+.einstiege-en > li { margin: 0; }
+.sprachen-bald { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.sprachen-bald li { margin: 0; background: var(--bg-flaeche); padding: var(--space-2) var(--space-4); font-size: 20px; }
+.sprachen-bald .klein { font-size: 12px; }

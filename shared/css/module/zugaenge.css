@@ -1,1 +1,57 @@
 /* Stile des Bereichs „zugaenge“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */
+
+/* ---------- Einstieg ins RSR-System (Z7, Z9) ---------- */
+.zg-einstieg { margin: var(--space-6) 0 var(--space-2); }
+.zg-einstieg .btn { font-size: 18px; }
+.zg-einstieg__hinweis { color: var(--text-neben); margin-bottom: var(--space-6); }
+.bg-navy .zg-einstieg__hinweis { color: inherit; margin-bottom: 0; }
+.zg-prototyp { display: block; margin-top: var(--space-1); font-style: italic; }
+
+/* ---------- Meldefrist mit Countdown (Z7) ---------- */
+.zg-frist { padding: var(--space-8) var(--space-6); margin: var(--space-6) 0 var(--space-8); }
+@media (min-width: 700px) { .zg-frist { padding: var(--space-8); } }
+.zg-frist p { margin: 0 0 var(--space-2); }
+.zg-frist__datum { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.1; }
+.zg-frist__countdown { font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 1; text-transform: uppercase; }
+@media (max-width: 480px) { .zg-frist__countdown { font-size: 36px; } }
+
+/* ---------- Wer vertritt meine Schule? (Z2) ---------- */
+.filter.zg-schulwahl { grid-template-columns: 1fr; margin-bottom: var(--space-6); }
+.zg-schulwahl .ergebnis-info { margin: 0; }
+.zg-schulwahl .btn-reihe { justify-self: start; }
+.zg-schulliste { list-style: none; padding: 0; margin: 0 0 var(--space-6); max-height: 22rem; overflow-y: auto; border-top: 1px solid var(--linie); }
+.zg-schulliste li { margin: 0; border-bottom: 1px solid var(--linie); }
+.zg-schulliste a { display: block; padding: var(--space-3) var(--space-2); text-decoration: none; color: var(--ueberschrift); font-weight: 500; }
+.zg-schulliste a:hover { background: var(--bg-himmel); text-decoration: underline; }
+.zg-schulliste .klein { color: var(--text-neben); font-weight: 400; }
+.zg-vertretung { background: var(--bg-flaeche); padding: var(--space-6); margin: 0 0 var(--space-6); }
+.zg-vertretung > h2 { margin-top: 0; }
+.zg-vertretung .hinweis { margin-bottom: 0; }
+.zg-delegierte { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.zg-delegierte__eintrag { background: var(--bg); padding: var(--space-4); margin: 0; }
+.zg-delegierte__eintrag .label { color: var(--link); }
+.zg-delegierte__eintrag h3 { margin: var(--space-1) 0; }
+.zg-delegierte__eintrag .meta { margin: 0; }
+.zg-delegierte__anonym { color: var(--text-neben); font-style: italic; }
+.zg-warum { margin-top: var(--space-8); }
+
+/* ---------- Check-in (Z9) ---------- */
+.zg-checkin { display: grid; gap: var(--space-6); align-items: start; }
+@media (min-width: 760px) { .zg-checkin { grid-template-columns: 1fr 200px; } }
+.zg-qr { margin: 0; background: var(--bg-flaeche); padding: var(--space-4); max-width: 240px; }
+.zg-qr__svg { display: block; width: 100%; height: auto; color: var(--text); }
+.zg-qr__grund { fill: var(--bg); }
+.zg-qr__module { fill: currentColor; }
+.zg-qr__band { fill: var(--bg-himmel); }
+.zg-qr__text { fill: var(--ueberschrift); font-family: var(--font-display); font-weight: 800; font-size: 3.2px; letter-spacing: .1em; }
+.zg-qr figcaption { margin-top: var(--space-2); color: var(--text-neben); }
+.zg-sitzung h3 { margin-top: var(--space-2); }
+
+/* ---------- Kennzahlen (Z11) ---------- */
+@media (min-width: 900px) { .zg-zahlen { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+.zg-zahl--anteil .klein { margin: var(--space-2) 0 0; color: var(--text-neben); }
+.zg-balken { height: 10px; background: var(--bg); margin-top: var(--space-3); outline: 1px solid var(--linie); }
+.zg-balken__wert { height: 100%; background: var(--ueberschrift); }
+
+/* hidden gilt auch für Elemente mit eigenem display (.feld, .btn-reihe) */
+.zg-schulwahl [hidden], .zg-schulliste[hidden], .zg-schulliste [hidden], .zg-vertretungen [hidden] { display: none; }

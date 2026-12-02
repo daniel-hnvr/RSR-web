@@ -1,1 +1,56 @@
-/* Stile des Bereichs „mitmachen“. Nur Rollen-Tokens (--bg, --text, --ueberschrift …), damit hell und dunkel funktionieren. */
+/* Stile des Bereichs „mitmachen“ (W3–W6). Nur Rollen-Tokens, damit hell und dunkel funktionieren. */
+
+/* Kachelraster in schmalen Seiten (.prose) */
+.mm-kacheln { margin: 0 0 var(--space-8); }
+.mm-kacheln .kachel { position: relative; }
+.mm-kacheln .label { color: var(--link); }
+.mm-kachelfuss { margin-top: auto !important; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: baseline; }
+
+/* Downloads */
+.mm-downloads h3 { font-size: 18px; line-height: 24px; }
+.mm-downloads h3 a { color: var(--link); text-decoration: underline; }
+.mm-downloads .meta { margin-bottom: var(--space-2); }
+.mm-downloads p:last-child { margin-bottom: 0; }
+
+/* W4 Status: Text plus Form des Symbols (nicht nur Farbe) */
+.mm-status { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ueberschrift); white-space: nowrap; }
+.mm-status::before { content: ""; width: 12px; height: 12px; flex: none; box-sizing: border-box; }
+.mm-status--beschlossen::before { border: 2px solid var(--ueberschrift); }                     /* leeres Quadrat */
+.mm-status--in-beratung::before { background: linear-gradient(90deg, var(--ueberschrift) 50%, transparent 50%); border: 2px solid var(--ueberschrift); } /* halb */
+.mm-status--umgesetzt::before { background: var(--ueberschrift); }                              /* voll */
+.mm-legende { list-style: none; padding: 0; margin: 0 0 var(--space-8); }
+.mm-legende li { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: baseline; }
+.mm-legende .mm-status { min-width: 9.5em; }
+.mm-positionskopf { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; background: var(--bg-flaeche); padding: var(--space-3) var(--space-4); }
+.mm-positionskopf .meta { margin: 0; }
+
+/* Zeitleiste (Positionen) */
+.mm-zeitleiste { list-style: none; padding: 0; margin: 0 0 var(--space-6); }
+.mm-zeitleiste > li { position: relative; padding: 0 0 var(--space-4) var(--space-8); margin: 0; }
+.mm-zeitleiste > li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--ueberschrift); background: var(--bg); }
+.mm-zeitleiste > li::after { content: ""; position: absolute; left: 6px; top: 20px; bottom: 0; width: 2px; background: var(--linie); }
+.mm-zeitleiste > li:last-child::after { display: none; }
+.mm-zeitleiste > li.ist-aktuell::before { background: var(--ueberschrift); }
+.mm-zeitleiste p { margin: 0; }
+.mm-zeitleiste__wann { font-weight: 700; color: var(--ueberschrift); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; }
+
+/* W5 Veranstaltungen */
+.mm-veranstaltungen .meta { margin-bottom: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: baseline; }
+.mm-eckdaten { margin: 0 0 var(--space-6); display: grid; gap: var(--space-3); background: var(--bg-flaeche); padding: var(--space-4) var(--space-6); }
+.mm-eckdaten > div { display: grid; gap: var(--space-1); }
+@media (min-width: 560px) { .mm-eckdaten > div { grid-template-columns: 7em 1fr; gap: var(--space-4); } }
+.mm-eckdaten dt { font-weight: 700; color: var(--ueberschrift); }
+.mm-eckdaten dd { margin: 0; }
+.mm-eckdaten--kompakt { margin: var(--space-3) 0 0; padding: var(--space-3) var(--space-4); font-size: 15px; line-height: 22px; }
+.mm-plaetze { display: flex; flex-direction: column; gap: var(--space-1); max-width: 280px; }
+.mm-plaetze__text { font-weight: 700; }
+.mm-plaetze__balken { display: block; height: 8px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--linie); }
+.mm-plaetze__balken > span { display: block; height: 100%; background: var(--ueberschrift); }
+.mm-veranstaltung .formular .hinweis { margin-bottom: var(--space-6); }
+.mm-zurueck { margin-top: var(--space-8); }
+
+/* W6 Newsletter */
+[data-rsr-newsletter] fieldset.feld { min-width: 0; }
+[data-rsr-newsletter] fieldset.feld .wahl { margin-top: 0; }
+[data-rsr-newsletter] fieldset.feld legend { margin-bottom: var(--space-2); }
+.mm-ergebnis .btn { margin-top: var(--space-2); }
